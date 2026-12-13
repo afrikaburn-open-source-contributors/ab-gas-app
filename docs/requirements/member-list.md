@@ -2,21 +2,26 @@
 
 Parent: [Requirements](requirements.md)
 
-People are listed by role. Names of people outside the project are not published;
-use their role.
+People are listed by role. People outside the project are not named; use their role.
 
 ## Product owners
+
+Decide product questions. They don't work in this repository; engineers record their
+decisions.
+
 | Name | Role |
 | --- | --- |
-| Finlay (Fin) | Product owner. Wrote the v1.0 scope pack |
-| Graeme | Product owner. Project liaison |
+| Finlay (Fin) | Wrote the v1.0 scope pack |
+| Graeme | Project liaison; Container and Gas project lead |
 
 ## Maintainers
+
 | Name | Role |
 | --- | --- |
-| Beyers | Maintainer. Interprets the requirements and builds the app |
+| Beyers | Interprets the requirements, writes the specifications, builds the app |
 
 ## Stakeholders
+
 | Who | Interest |
 | --- | --- |
 | Stefan | Gas initiative lead; answers several open questions |
@@ -24,3 +29,4 @@ use their role.
 | Gas24 | The supplier: prices, tags, payments, invoices, returns, refunds |
 | AfrikaBurn safety | The 100 kg rule and the gas terms (G6, G21) |
 | Theme camps (and possibly artworks and mutant vehicles, G3) | Order, pay and receive gas |
+| Ryan, maintainer of the AfrikaBurn Contributors App | The shared login, camp registry and supplier accounts (G19, S1, S2) |

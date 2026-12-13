@@ -5,7 +5,7 @@
 | **Category**           | Security                                                               |
 | **Doc status**         | Draft                                                                  |
 | **Normative language** | RFC 2119 / RFC 8174 applies                                            |
-| **Requirement IDs**    | Partial — `PRIV-*`, `ACCESS-*`, `AUDIT-*`                               |
+| **Requirement IDs**    | Partial — `PRIV-*`, `ACCESS-*`, `AUDIT-*`                              |
 | **Owner / Updated**    | Repo maintainers, 2026-12-13                                           |
 
 _Not legal advice. Have someone with a POPIA mandate review this before real data is
@@ -17,14 +17,18 @@ hold, why, who sees it and for how long, and what to do when something goes wron
 
 ## What the app will hold
 
+"Not stated" in the last column means the requirements don't say yet; it is a question for
+the product owners, not a gap to fill with a guess.
+
 | Data | About whom | Why | Who sees it | Kept for |
 | --- | --- | --- | --- | --- |
-| Name, email | Camp Leads, alternates, Camp Gas Leads | Accounts, notifications | Their camp's leads; Fuel Management | While the account exists |
-| Phone number | Camp Leads, alternates, Camp Gas Leads | Reaching the camp during deliveries | The person; their camp's leads; Fuel Management; the crew (Camp Gas Leads only); Gas24 (Camp Gas Lead only) (PRIV-004) | While the account exists |
+| Name, email | Camp Leads, alternates, Camp Gas Leads | Accounts, notifications | Their camp's leads; Fuel Management; the crew and Gas24 see the Camp Gas Lead's name; Gas24 may see the Camp Lead's name and email (RQ1) | Not stated |
+| Phone number | Camp Leads, alternates, Camp Gas Leads | Reaching the camp during deliveries | The person; their camp's leads; Fuel Management; the crew (Camp Gas Leads only); Gas24 (Camp Gas Lead only) (PRIV-004) | Not stated |
 | Signatures and photos at handover | Camp Gas Leads, anyone in frame | Proof of handover (RULE-003) | Fuel Management; the camp | **Proposed:** 2 editions (PRIV-006) |
 | Bank details | Camp Leads asking for an EFT refund | Paying the refund | Gas24 finance only (ACCESS-007) | Until the refund is paid; **Proposed:** 60 days at most (PRIV-002) |
 | Orders, payments, statements | Camps, and the people who placed them | The service, and accounting | The camp; Fuel Management; Gas24 | As long as Gas24 and AfrikaBurn need them for accounting (to confirm, PRIV-006) |
-| Gas24 user accounts | Gas24 staff | Their access | AfrikaBurn admins | While the account exists |
+| Gas24 user accounts | Gas24 staff | Their access | Fuel Management can see who they are (`07-gas24.md` §7.1); AfrikaBurn admins | Not stated |
+| Gas24 driver's name and signature (or photo) at the return handover | Gas24's driver | Proof of the return to Gas24 (`06-on-site.md` §6.8) | Fuel Management; Gas24 | Not stated |
 
 No ID or passport numbers. No card details, ever.
 
@@ -38,7 +42,7 @@ record the outcome as a decision record.
 
 ## Third parties
 
-- **Gas24** receives, for camps that ordered, the order, payments, tags, returns and statements, and the Camp Gas Lead's name and number. Gas24 finance also receives bank details for EFT refunds. This is a transfer to a third party, and the privacy notice at ordering says so (PRIV-005). Gas24 is responsible for the payments and refunds it processes.
+- **Gas24** receives, for camps that ordered, the order, payments, tags, returns and statements, and the Camp Gas Lead's name and number. The pack's Gas24 flows also give it the Camp Lead's name and email, which its overview rules out (open question RQ1). Gas24 finance also receives bank details for EFT refunds. This is a transfer to a third party, and the privacy notice at ordering says so (PRIV-005). Gas24 is responsible for the payments and refunds it processes.
 - **Gas24's payment gateway**, if used (G1), handles card details. The app never sees them.
 - The hosting and email providers `ENG-001` chooses will process data on the operator's behalf.
 
@@ -85,6 +89,9 @@ The repository is public, so treat it as published.
 3. Notify per s22.
 4. Fix with a regression test, and record what happened.
 
-### A device with queued offline data is lost
+### A device with offline data is lost
 
 A crew phone holds every camp's code, ERF and Camp Gas Lead contact for the edition, plus queued sign-offs. Revoke its session as soon as the loss is known, so it cannot sync. Queued actions that never synced are lost: re-enter them from paper as overrides marked "entered from paper" (OFFLINE-012), so statements stay right. How long data stays on a device, and whether it is encrypted there, is part of `ENG-001`.
+
+The data on the lost phone is personal information that may now be in someone else's hands:
+**assess it under s22** (above), the same as any other compromise.

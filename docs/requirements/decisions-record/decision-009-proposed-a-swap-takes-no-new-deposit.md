@@ -1,13 +1,14 @@
 # Decision 009: A swap takes no new deposit
 Date: 2026-11-25
-Owner: Fin
+Recorded by: Fin, in the v1.0 scope pack, as a working answer
+Decided by: — (proposed; to be taken to the product owners for feedback)
 Status: proposed
-Source: pack W7, standing in for G16 ([`DECISIONS.md`](../../sources/scope/DECISIONS.md))
+Source: pack W7, standing in for G16 ([`DECISIONS.md`](../scope/DECISIONS.md))
 Related: BRIEF-003, RULE-005
 
 > **Proposed.** This is the working answer the v1.0 scope pack and its wireframes
-> assume. It is not decided: the product owners accept, change or reject it once the
-> open question it stands in for is answered.
+> assume. It is not decided: an engineer takes it to the product owners, and records
+> whether they accept, change or reject it.
 
 ## Context
 
@@ -23,5 +24,5 @@ Payment before each top-up delivery.
 
 ## Consequences
 
-- Used in the pricing rules in [`02-data-model.md`](../../sources/scope/02-data-model.md) and wireframes B2, B4.
+- Used in the pricing rules in [`02-data-model.md`](../scope/02-data-model.md) and wireframes B2, B4.
 - **K5:** a camp can owe Gas24 money after the event (top-ups bigger than deposits plus credit). The statement shows an amount due, and Gas24 collects it.

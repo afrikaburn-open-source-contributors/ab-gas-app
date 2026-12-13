@@ -1,13 +1,14 @@
 # Decision 011: No tags and no deliveries for unpaid orders
 Date: 2026-11-25
-Owner: Fin
+Recorded by: Fin, in the v1.0 scope pack, as a working answer
+Decided by: — (proposed; to be taken to the product owners for feedback)
 Status: proposed
-Source: pack W9, standing in for G13, R10 ([`DECISIONS.md`](../../sources/scope/DECISIONS.md))
+Source: pack W9, standing in for G13, R10 ([`DECISIONS.md`](../scope/DECISIONS.md))
 Related: YEAR-003, BRIEF-006
 
 > **Proposed.** This is the working answer the v1.0 scope pack and its wireframes
-> assume. It is not decided: the product owners accept, change or reject it once the
-> open question it stands in for is answered.
+> assume. It is not decided: an engineer takes it to the product owners, and records
+> whether they accept, change or reject it.
 
 ## Context
 
@@ -23,4 +24,4 @@ Deliver and invoice afterwards.
 
 ## Consequences
 
-- Used in [`03-status-rules.md`](../../sources/scope/03-status-rules.md) track B and wireframe E1.
+- Used in [`03-status-rules.md`](../scope/03-status-rules.md) track B and wireframe E1.

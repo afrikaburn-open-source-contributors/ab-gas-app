@@ -1,13 +1,14 @@
 # Decision 004: Tracked payment mode first
 Date: 2026-11-25
-Owner: Fin
+Recorded by: Fin, in the v1.0 scope pack, as a working answer
+Decided by: — (proposed; to be taken to the product owners for feedback)
 Status: proposed
-Source: pack W2, standing in for G1, R12 ([`DECISIONS.md`](../../sources/scope/DECISIONS.md))
+Source: pack W2, standing in for G1, R12 ([`DECISIONS.md`](../scope/DECISIONS.md))
 Related: BRIEF-001, MONEY-005, MONEY-007
 
 > **Proposed.** This is the working answer the v1.0 scope pack and its wireframes
-> assume. It is not decided: the product owners accept, change or reject it once the
-> open question it stands in for is answered.
+> assume. It is not decided: an engineer takes it to the product owners, and records
+> whether they accept, change or reject it.
 
 ## Context
 
@@ -23,4 +24,4 @@ A gateway from the start, as the brief asks. Not possible until G1 is answered.
 
 ## Consequences
 
-- Used in [`07-gas24.md`](../../sources/scope/07-gas24.md) §7.4 and wireframes D1, E2.
+- Used in [`07-gas24.md`](../scope/07-gas24.md) §7.4 and wireframes D1, E2.

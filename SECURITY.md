@@ -23,7 +23,7 @@ This is a volunteer project: expect an acknowledgement in days rather than hours
 
 There is no deployment yet. When there is, it will hold real people's data, and:
 
-- never create accounts, camps, orders or requests on it to test a theory;
+- never create accounts or any other records on it to test a theory;
 - never try to reach another person's data there, even to show that you can;
 - never run scanners, fuzzers or load tests against it;
 - if you stumble into someone else's data by accident, stop, don't save it, and report it.
@@ -36,7 +36,7 @@ Anything that lets someone:
 
 - read another camp's order, statement, contact details or bank details
 - reach bank details from any role other than Gas24 finance
-- make Gas24 see more than its own business (camps without an order, members other than the Camp Gas Lead)
+- make Gas24 see more than its own business (camps without an order, or camp members' details beyond what the requirements allow)
 - take a camp over 100 kg, or load a damaged cylinder, by getting around the checks
 - change a price, payment status, statement or refund without the right role, or change a statement after sign-off
 - replay or forge a queued offline action so the server applies it twice, or for the wrong person

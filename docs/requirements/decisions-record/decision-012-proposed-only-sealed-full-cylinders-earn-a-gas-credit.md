@@ -1,13 +1,14 @@
 # Decision 012: Only sealed-full cylinders earn a gas credit
 Date: 2026-11-25
-Owner: Fin
+Recorded by: Fin, in the v1.0 scope pack, as a working answer
+Decided by: — (proposed; to be taken to the product owners for feedback)
 Status: proposed
-Source: pack W10, standing in for G17, R8 ([`DECISIONS.md`](../../sources/scope/DECISIONS.md))
+Source: pack W10, standing in for G17, R8 ([`DECISIONS.md`](../scope/DECISIONS.md))
 Related: BRIEF-004, BRIEF-005
 
 > **Proposed.** This is the working answer the v1.0 scope pack and its wireframes
-> assume. It is not decided: the product owners accept, change or reject it once the
-> open question it stands in for is answered.
+> assume. It is not decided: an engineer takes it to the product owners, and records
+> whether they accept, change or reject it.
 
 ## Context
 
@@ -23,4 +24,4 @@ Not recorded in the v1.0 scope pack beyond the open question itself.
 
 ## Consequences
 
-- Used in the pricing rules in [`02-data-model.md`](../../sources/scope/02-data-model.md) and wireframe D6.
+- Used in the pricing rules in [`02-data-model.md`](../scope/02-data-model.md) and wireframe D6.
