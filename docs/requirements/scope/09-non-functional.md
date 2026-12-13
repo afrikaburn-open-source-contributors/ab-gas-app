@@ -1,6 +1,6 @@
 # 09 — Non-functional requirements
 
-Most of this matches the Container App ([`ab-container-app: 09-non-functional.md`](https://github.com/afrikaburn-open-source-contributors/ab-container-app/blob/main/scope/09-non-functional.md)).
+Most of this matches the Container App ([`ab-container-app: 09-non-functional.md`](https://github.com/afrikaburn-open-source-contributors/ab-container-app/blob/main/docs/requirements/scope/09-non-functional.md)).
 The differences for gas are money-related data, an outside supplier, and safety.
 
 ## Devices and browsers

@@ -1,0 +1,32 @@
+# Member list
+
+Parent: [Requirements](requirements.md)
+
+People are listed by role. People outside the project are not named; use their role.
+
+## Product owners
+
+Decide product questions. They don't work in this repository; engineers record their
+decisions.
+
+| Name | Role |
+| --- | --- |
+| Finlay (Fin) | Wrote the v1.0 scope pack |
+| Graeme | Project liaison; Container and Gas project lead |
+
+## Maintainers
+
+| Name | Role |
+| --- | --- |
+| Beyers | Interprets the requirements, writes the specifications, builds the app |
+
+## Stakeholders
+
+| Who | Interest |
+| --- | --- |
+| Stefan | Gas initiative lead; answers several open questions |
+| AfrikaBurn Fuel Management | Runs gas on site; uses the admin and crew apps; answers operational questions |
+| Gas24 | The supplier: prices, tags, payments, invoices, returns, refunds |
+| AfrikaBurn safety | The 100 kg rule and the gas terms (G6, G21) |
+| Theme camps (and possibly artworks and mutant vehicles, G3) | Order, pay and receive gas |
+| Ryan, maintainer of the AfrikaBurn Contributors App | The shared login, camp registry and supplier accounts (G19, S1, S2) |

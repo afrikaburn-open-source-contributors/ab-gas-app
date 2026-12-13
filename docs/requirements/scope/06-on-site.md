@@ -15,7 +15,7 @@ with a gas view (S1).
 
 ## 6.1 How sync works on site
 
-The rules are the Container App's ([`ab-container-app: 06-on-site.md`](https://github.com/afrikaburn-open-source-contributors/ab-container-app/blob/main/scope/06-on-site.md)
+The rules are the Container App's ([`ab-container-app: 06-on-site.md`](https://github.com/afrikaburn-open-source-contributors/ab-container-app/blob/main/docs/requirements/scope/06-on-site.md)
 §6.1), applied to gas.
 
 **Where there's a connection**

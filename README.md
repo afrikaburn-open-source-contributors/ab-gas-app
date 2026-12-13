@@ -1,25 +1,47 @@
 # AfrikaBurn Gas App
 
-An app to run central gas supply to AfrikaBurn camps: camps order and pay Gas24 before the event, Gas24 tags
-every cylinder, AfrikaBurn's Fuel Management team delivers, swaps and collects cylinders on site (offline), and
-every camp gets a final statement covering deposits, credits and refunds. No camp may hold more than 100 kg of
-gas at any time.
+An app to run central gas supply to AfrikaBurn camps. Camps order and pay Gas24
+before the event, and Gas24 tags every cylinder. AfrikaBurn's Fuel Management team
+delivers, swaps and collects cylinders on site with offline tools (there is no
+signal), and every camp gets a final statement covering deposits, credits and
+refunds. No camp may hold more than 100 kg of gas at any time.
 
-**Status: scoping.** There is no code here yet. This repository holds the build scope.
+**Status: requirements and decisions.** There is no code yet.
 
 ## Start here
 
-- [`scope/README.md`](scope/README.md): the build scope, how to read it, and the suggested build order.
-- [`scope/DECISIONS.md`](scope/DECISIONS.md): requirements from the brief, working answers and open questions.
-  It overrides the rest of the scope.
-- [`scope/10-developer-questions.md`](scope/10-developer-questions.md): questions for whoever builds it.
-- [`scope/reference/gas-project-app-brief-nov-2026.md`](scope/reference/gas-project-app-brief-nov-2026.md): the
-  original brief.
+| If you want to… | Read |
+| --- | --- |
+| Understand what the app must do | [`docs/requirements/requirements.md`](docs/requirements/requirements.md) |
+| See what's decided, proposed and still open | [`docs/requirements/decisions-record.md`](docs/requirements/decisions-record.md) |
+| Read the original brief | [`docs/requirements/scope/reference/gas-project-app-brief-nov-2026.md`](docs/requirements/scope/reference/gas-project-app-brief-nov-2026.md) |
+| Read the scope, flows and wireframes | [`docs/requirements/scope/`](docs/requirements/scope/README.md) (frozen) |
+| Write or review a specification | [`docs/specifications/`](docs/specifications/README.md) |
+| Answer the developer questions (stack, hosting, offline) | [`docs/engineering-decisions/`](docs/engineering-decisions/README.md) |
+| Contribute | [`CONTRIBUTING.md`](CONTRIBUTING.md), then [`docs/README.md`](docs/README.md) |
+| Work on it as an AI agent | [`AGENTS.md`](AGENTS.md) |
+
+The wireframes are HTML files in `docs/requirements/scope/`. Download one and open it in a
+browser.
+
+## How it is run
+
+Self-governing ([`GOVERNANCE.md`](GOVERNANCE.md)): the product owners decide what the
+app does, a maintainer interprets that into specifications and builds it. People:
+[`MAINTAINERS.md`](MAINTAINERS.md).
+
+**Never put real personal data in this repository**, and bank details never in any
+form. Security and privacy problems are reported privately: [`SECURITY.md`](SECURITY.md).
 
 ## Related
 
-- [ab-container-app](https://github.com/afrikaburn-open-source-contributors/ab-container-app): the Container App
-  scope. Both apps need the same offline field tooling (`DECISIONS.md` S1).
-- [ab-contributors-app](https://github.com/afrikaburn-open-source-contributors/ab-contributors-app): the
-  AfrikaBurn Contributors App (Quagga Portal), whose login, camps, roles and supplier accounts this app may
-  share (`DECISIONS.md` S2, S4).
+- [`ab-container-app`](https://github.com/afrikaburn-open-source-contributors/ab-container-app):
+  the Container App, whose offline patterns this app reuses (open question S1).
+- [`ab-contributors-app`](https://github.com/afrikaburn-open-source-contributors/ab-contributors-app):
+  the AfrikaBurn Contributors App, a possible source of sign-in, camps and supplier
+  accounts (S2, S4, G19).
+
+## Licence
+
+None chosen yet (open question L1). The repository is public but not yet licensed
+for reuse.

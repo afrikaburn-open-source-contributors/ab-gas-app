@@ -18,7 +18,7 @@ It's written for the developer building it. It describes **what** the app must d
 follow. **How** to build it (stack, hosting, libraries) is yours to propose. See
 [`10-developer-questions.md`](10-developer-questions.md).
 
-The Container App ([`ab-container-app`](https://github.com/afrikaburn-open-source-contributors/ab-container-app/blob/main/scope/README.md)) solves many of the same
+The Container App ([`ab-container-app`](https://github.com/afrikaburn-open-source-contributors/ab-container-app/blob/main/docs/requirements/scope/README.md)) solves many of the same
 problems: offline field work, sync at a wifi point, sign-off on the crew's device, a board that shows "as of"
 times. This spec reuses those patterns and says so where it does. If both apps are built by the same team,
 build the shared parts once (S1).
