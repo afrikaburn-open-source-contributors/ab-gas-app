@@ -1,13 +1,14 @@
-# Decision 013: A cylinder not returned by the deadline keeps its deposit
+# Decision 013: Gas24 keeps the deposit on a cylinder not returned by the deadline
 Date: 2026-11-25
-Owner: Fin
+Recorded by: Fin, in the v1.0 scope pack, as a working answer
+Decided by: — (proposed; to be taken to the product owners for feedback)
 Status: proposed
-Source: pack W11, standing in for G10 ([`DECISIONS.md`](../../sources/scope/DECISIONS.md))
+Source: pack W11, standing in for G10 ([`DECISIONS.md`](../scope/DECISIONS.md))
 Related: BRIEF-003, YEAR-007
 
 > **Proposed.** This is the working answer the v1.0 scope pack and its wireframes
-> assume. It is not decided: the product owners accept, change or reject it once the
-> open question it stands in for is answered.
+> assume. It is not decided: an engineer takes it to the product owners, and records
+> whether they accept, change or reject it.
 
 ## Context
 
@@ -23,4 +24,4 @@ Not recorded in the v1.0 scope pack beyond the open question itself.
 
 ## Consequences
 
-- Used in [`05-fuel-management.md`](../../sources/scope/05-fuel-management.md) §5.7 and wireframe D5.
+- Used in [`05-fuel-management.md`](../scope/05-fuel-management.md) §5.7 and wireframe D5.
