@@ -38,8 +38,8 @@ form. Security and privacy problems are reported privately: [`SECURITY.md`](SECU
 - [`ab-container-app`](https://github.com/afrikaburn-open-source-contributors/ab-container-app):
   the Container App, whose offline patterns this app reuses (open question S1).
 - [`ab-contributors-app`](https://github.com/afrikaburn-open-source-contributors/ab-contributors-app):
-  the AfrikaBurn Contributors App, a possible source of sign-in, camps and supplier
-  accounts (S2, S4, G19).
+  the AfrikaBurn Contributors App, the source of sign-in and camp data
+  ([ENG-002](docs/engineering-decisions/eng-002-accepted-sign-in-and-camp-data-from-the-contributors-app.md)), and possibly of supplier accounts (S4).
 
 ## Licence
 

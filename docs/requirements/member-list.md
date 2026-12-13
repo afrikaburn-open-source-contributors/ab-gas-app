@@ -29,4 +29,4 @@ decisions.
 | Gas24 | The supplier: prices, tags, payments, invoices, returns, refunds |
 | AfrikaBurn safety | The 100 kg rule and the gas terms (G6, G21) |
 | Theme camps (and possibly artworks and mutant vehicles, G3) | Order, pay and receive gas |
-| Ryan, maintainer of the AfrikaBurn Contributors App | The shared login, camp registry and supplier accounts (G19, S1, S2) |
+| Ryan, maintainer of the AfrikaBurn Contributors App | The shared login and camp data ([ENG-002](../engineering-decisions/eng-002-accepted-sign-in-and-camp-data-from-the-contributors-app.md)); supplier accounts and the shared field app (S1, S2, S4) |
