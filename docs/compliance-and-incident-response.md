@@ -22,7 +22,7 @@ the product owners, not a gap to fill with a guess.
 
 | Data | About whom | Why | Who sees it | Kept for |
 | --- | --- | --- | --- | --- |
-| Name, email | Camp Leads, alternates, Camp Gas Leads | Accounts, notifications | Their camp's leads; Fuel Management; the crew and Gas24 see the Camp Gas Lead's name; Gas24 may see the Camp Lead's name and email (RQ1) | Not stated |
+| Name, email | Camp Leads, alternates, Camp Gas Leads | Accounts, notifications | Their camp's leads; Fuel Management; the crew and Gas24 see the Camp Gas Lead's name; Gas24 also sees the Camp Lead's name and email (CON-004) | Not stated |
 | Phone number | Camp Leads, alternates, Camp Gas Leads | Reaching the camp during deliveries | The person; their camp's leads; Fuel Management; the crew (Camp Gas Leads only); Gas24 (Camp Gas Lead only) (PRIV-004) | Not stated |
 | Signatures and photos at handover | Camp Gas Leads, anyone in frame | Proof of handover (RULE-003) | Fuel Management; the camp | **Proposed:** 2 editions (PRIV-006) |
 | Bank details | Camp Leads asking for an EFT refund | Paying the refund | Gas24 finance only (ACCESS-007) | Until the refund is paid; **Proposed:** 60 days at most (PRIV-002) |
@@ -42,7 +42,7 @@ record the outcome as a decision record.
 
 ## Third parties
 
-- **Gas24** receives, for camps that ordered, the order, payments, tags, returns and statements, and the Camp Gas Lead's name and number. The pack's Gas24 flows also give it the Camp Lead's name and email, which its overview rules out (open question RQ1). Gas24 finance also receives bank details for EFT refunds. This is a transfer to a third party, and the privacy notice at ordering says so (PRIV-005). Gas24 is responsible for the payments and refunds it processes.
+- **Gas24** receives, for camps that ordered, the order, payments, tags, returns and statements, the Camp Gas Lead's name and number, and the Camp Lead's name and email (CON-004). Gas24 finance also receives bank details for EFT refunds. This is a transfer to a third party, and the privacy notice at ordering says so (PRIV-005). Gas24 is responsible for the payments and refunds it processes.
 - **Gas24's payment gateway**, if used (G1), handles card details. The app never sees them.
 - The hosting and email providers `ENG-001` chooses will process data on the operator's behalf.
 

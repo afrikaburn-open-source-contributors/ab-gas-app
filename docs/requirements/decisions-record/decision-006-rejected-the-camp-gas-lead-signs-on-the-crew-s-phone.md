@@ -18,7 +18,7 @@ The brief says the Camp Gas Lead confirms the exchange "in the app". On site the
 
 Recorded 2026-12-15 by Beyers (maintainer).
 
-- Graeme answered **No**. Fuel Management has the Camp Gas Lead sign "on their phone of a dedicated tablet". Whose device that means is open (⚠ RQ3).
+- Graeme answered **No**: Fuel Management has the camp leads sign "on thoer phone of [sic] a dedicated tablet". Whose device, and which lead, is open (⚠ RQ3).
 - He agreed that **a photo can replace a refused signature**.
 
 ## Alternatives considered
@@ -26,6 +26,8 @@ Recorded 2026-12-15 by Beyers (maintainer).
 Sign-off in the camp's own app, as the brief describes.
 
 ## Consequences
+
+The working answer was rejected, so these no longer apply; they are kept as the pack had them.
 
 - Matches the Container App's choice to confirm delivery on the driver's device.
 - Used in [`06-on-site.md`](../scope/06-on-site.md) §6.5 and wireframe C5.

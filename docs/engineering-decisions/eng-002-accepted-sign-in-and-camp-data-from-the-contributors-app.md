@@ -53,11 +53,14 @@ The Container App takes the same approach, recorded from its side as its own ENG
 - Risks:
   - **Timing.** The Contributors App's own record of its integration with the Container
     App (its Decision 016, proposed) does not yet treat it as 2027 work. What this app
-    does if the link isn't ready in time is still open; the pack's fallback is a
-    spreadsheet import (S2).
-  - **Coverage.** Which kinds of project may order gas is open (G3). It isn't confirmed
-    that the Contributors App holds artworks and mutant vehicles.
-  - **The Camp Gas Lead's account.** If decision 014 (proposed) is accepted, the Camp Gas
+    does if the link isn't ready in time: Graeme's answer is that it waits for the link
+    ([decision 029](../requirements/decisions-record/decision-029-proposed-the-app-waits-for-the-contributors-app-link.md),
+    proposed), so the pack's spreadsheet fallback (S2) is in question until that is confirmed.
+  - **Coverage.** Every kind of project may order gas
+    ([decision 017](../requirements/decisions-record/decision-017-accepted-every-kind-of-project-can-order-gas.md)). It
+    isn't confirmed that the Contributors App holds artworks and mutant vehicles.
+  - **The Camp Gas Lead's account.** With
+    [decision 014](../requirements/decisions-record/decision-014-accepted-the-camp-gas-lead-has-an-account.md) accepted, the Camp Gas
     Lead's account is a Contributors App account (ROLE-002).
   - **Users will notice this.** Camp leads sign in with their Contributors App account.
     Under [`GOVERNANCE.md`](../../GOVERNANCE.md) §Who decides what, the product owners

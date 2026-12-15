@@ -18,7 +18,7 @@ The brief asks for rules on cylinders not returned or kept by participants. Open
 
 Recorded 2026-12-15 by Beyers (maintainer).
 
-- Graeme answered yes, with a change: a cylinder can go back to Gas24 **at any time** for its deposit, also in person after the event. Superseded by [decision 016](decision-016-accepted-a-cylinder-can-go-back-to-gas24-at-any-time-for-its-deposit.md).
+- Graeme answered yes, with a change: a cylinder can go back to Gas24 **at any time** for its deposit, also in person after the event. The change removes the return deadline, so the new rule is its own record. Superseded by [decision 016](decision-016-accepted-a-cylinder-can-go-back-to-gas24-at-any-time-for-its-deposit.md).
 
 ## Alternatives considered
 

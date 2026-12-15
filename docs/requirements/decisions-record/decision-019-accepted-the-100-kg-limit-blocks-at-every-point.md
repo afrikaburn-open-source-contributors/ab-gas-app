@@ -21,4 +21,4 @@ The 100 kg limit **blocks** at every point the table lists, including loading an
 ## Consequences
 
 - SAFETY-001 and BRIEF-002 change. The table in `02` is restated when the data model is specified.
-- With no top-ups ([decision 015](decision-015-accepted-no-top-ups-the-order-is-held-at-the-depot-and-delivered-to-a-schedule.md)), the schedule is where a camp's daily numbers are checked against the limit.
+- With no top-ups ([decision 015](decision-015-accepted-no-top-ups-the-order-is-held-at-the-compound-and-the-camp-sets-its-daily-numbers.md)), whether a change to a camp's daily numbers is also checked against the limit is a follow-up of decision 015.

@@ -12,7 +12,7 @@ Open question RQ1 noted that the pack's overview lets Gas24 see only the Camp Ga
 
 ## Decision
 
-Gas24 sees the **Camp Gas Lead's details** and the **Camp Lead's name and email**.
+Gas24 sees the **Camp Gas Lead's name and number** (the form's "details"; PRIV-004 limits Gas24 to the Camp Gas Lead's phone number) and the **Camp Lead's name and email**.
 
 ## Alternatives considered
 

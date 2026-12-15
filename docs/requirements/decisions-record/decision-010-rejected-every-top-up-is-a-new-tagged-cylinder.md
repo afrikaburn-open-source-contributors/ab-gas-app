@@ -18,13 +18,15 @@ Open question **G9** (owners: Gas24 and Fuel Management): is every top-up a new 
 
 Recorded 2026-12-15 by Beyers (maintainer).
 
-- Graeme answered **No**: "no top ups". See [decision 015](decision-015-accepted-no-top-ups-the-order-is-held-at-the-depot-and-delivered-to-a-schedule.md).
+- Graeme answered **No**: "no top ups". See [decision 015](decision-015-accepted-no-top-ups-the-order-is-held-at-the-compound-and-the-camp-sets-its-daily-numbers.md).
 
 ## Alternatives considered
 
 Re-issuing collected part-used or sealed cylinders during the event.
 
 ## Consequences
+
+The working answer was rejected, so these no longer apply; they are kept as the pack had them. K4 still applies to camps' own cylinders, which now count ([decision 003](decision-003-accepted-how-the-100-kg-limit-is-counted.md)).
 
 - Defines the cylinder track in [`03-status-rules.md`](../scope/03-status-rules.md) track C.
 - **K4** (with decision 003): see decision 003.

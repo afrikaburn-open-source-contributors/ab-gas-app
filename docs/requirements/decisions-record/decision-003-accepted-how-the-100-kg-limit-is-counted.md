@@ -10,9 +10,9 @@ Related: BRIEF-002, CON-003, SAFETY-001, SCOPE-011, SCOPE-015
 
 The brief fixes a 100 kg limit per camp at all times (B2) but not how it is counted. Open question **G6** (owner: Fuel Management / AfrikaBurn safety): does a part-used or empty cylinder count fully, and do camps' own cylinders count?
 
-## Decision
+## Decision (as proposed)
 
-The 100 kg limit counts the **nominal size of every cylinder** the camp holds, plus any loaded on a vehicle for that camp, full, part-used or empty. **Camps' own cylinders count too**, and the camp declares them when it orders. Where the limit blocks: [decision 019](decision-019-accepted-the-100-kg-limit-blocks-at-every-point.md).
+The 100 kg limit counts the **nominal size of every cylinder** the camp holds, plus any loaded on a vehicle for that camp, full, part-used or empty. Camps' own cylinders aren't counted.
 
 ## Product-owner answer
 
@@ -21,6 +21,10 @@ Recorded 2026-12-15 by Beyers (maintainer).
 - Graeme agreed that part-used and empty cylinders count at their full nominal size.
 - He changed one part: **camps' own cylinders count too**, and are declared when ordering. The working answer left them out.
 
+## Decision (as accepted)
+
+The 100 kg limit counts the **nominal size of every cylinder** the camp holds, plus any loaded on a vehicle for that camp, full, part-used or empty. **Camps' own cylinders count too**, and the camp declares them when it orders. Where the limit blocks: [decision 019](decision-019-accepted-the-100-kg-limit-blocks-at-every-point.md).
+
 ## Alternatives considered
 
 Not recorded in the v1.0 scope pack beyond the open question itself.
@@ -28,4 +32,4 @@ Not recorded in the v1.0 scope pack beyond the open question itself.
 ## Consequences
 
 - Used in the data model ([`02-data-model.md`](../scope/02-data-model.md) "The 100 kg rule") and wireframes A3, B2, C4.
-- **K4** (with decision 010): a camp can be over 100 kg at a stop because its own count was stale or it has extra cylinders. The crew cannot hand over cylinders that would take it over; they raise an exception.
+- **K4** (first noted with decision 010, now rejected): a camp can be over 100 kg at a stop because its own count was stale or it has extra cylinders. The crew cannot hand over cylinders that would take it over; they raise an exception.

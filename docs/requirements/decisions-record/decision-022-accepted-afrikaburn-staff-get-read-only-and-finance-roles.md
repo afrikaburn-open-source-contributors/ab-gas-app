@@ -21,6 +21,8 @@ Both apps have a **read-only** role (sees everything, changes nothing) and a **f
 ## Consequences
 
 - ROLE-007 is no longer Proposed. ROLE-008 is added.
+- "Sees everything" stops at bank details, which only Gas24 finance sees (ACCESS-004, ACCESS-007, PRIV-002).
+- The finance role is AfrikaBurn's, not Gas24's finance role (ROLE-005).
 
 ## Follow-up
 
