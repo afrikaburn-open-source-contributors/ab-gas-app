@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for being here. This repository is for the AfrikaBurn Gas App, the app that runs central gas supply to AfrikaBurn camps: ordering and paying Gas24 before the event, tagging every cylinder, on-site delivery, swaps and collection with offline tools, and a final statement for every camp. It is
+Thanks for being here. This repository is for the AfrikaBurn Gas App, the app that runs central gas supply to AfrikaBurn camps: ordering and paying Gas24 before the event, tagging every cylinder, on-site delivery and collection with offline tools, and a final statement for every camp. It is
 volunteer-built and open source.
 
 **It is at the requirements stage. There is no code yet.** The most useful work right now

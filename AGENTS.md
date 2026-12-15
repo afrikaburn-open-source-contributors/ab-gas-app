@@ -33,7 +33,7 @@ If you find a security or privacy problem, report it privately: [`SECURITY.md`](
 
 ## What this is
 
-The AfrikaBurn Gas App, the app that runs central gas supply to AfrikaBurn camps: ordering and paying Gas24 before the event, tagging every cylinder, on-site delivery, swaps and collection with offline tools, and a final statement for every camp.
+The AfrikaBurn Gas App, the app that runs central gas supply to AfrikaBurn camps: ordering and paying Gas24 before the event, tagging every cylinder, on-site delivery and collection with offline tools, and a final statement for every camp.
 
 ```
 docs/requirements/scope/    the v1.0 scope pack: requirements, frozen, cited by file and section
@@ -122,10 +122,10 @@ Carried over from `ab-contributors-app`. These are engineering choices, not requ
 
 ### Specific to this app
 
-15. **The 100 kg limit is enforced, not advised** (BRIEF-002, CON-003), at the points `02-data-model.md` "The 100 kg rule" lists. The pack's own table only warns at loading and flags at receipt; until that is settled (open question RQ2), follow the table and don't strengthen it.
+15. **The 100 kg limit is enforced, not advised** (BRIEF-002, CON-003), at the points `02-data-model.md` "The 100 kg rule" lists. It blocks at every point, including loading and receiving a request, where the pack's own table only warned ([decision 019](docs/requirements/decisions-record/decision-019-accepted-the-100-kg-limit-blocks-at-every-point.md)).
 16. **The app never holds or moves money.** It records payments, statuses and references; Gas24 takes payments and makes refunds (BRIEF-001, MONEY-006).
-17. **Bank details are encrypted at rest, visible to Gas24 finance only, and never logged**: the audit log records that they existed, never what they were (PRIV-002, ACCESS-007). Collecting them only at refund time is a proposed decision (decision 005), not yet settled.
-18. **Gas24 sees only its own business**: camps that ordered, and only the fields the requirements allow (CON-004, ACCESS-003). The pack disagrees with itself about the Camp Lead's name and email (open question RQ1); build for the stricter reading until it is decided.
+17. **Bank details are encrypted at rest, visible to Gas24 finance only, and never logged**: the audit log records that they existed, never what they were (PRIV-002, ACCESS-007). Collecting them only at refund time is [decision 005](docs/requirements/decisions-record/decision-005-accepted-bank-details-only-at-refund-time.md); collecting them up front as well is not decided.
+18. **Gas24 sees only its own business**: camps that ordered, and only the fields the requirements allow (CON-004, ACCESS-003). That is the Camp Gas Lead's name and number and the Camp Lead's name and email ([decision 020](docs/requirements/decisions-record/decision-020-accepted-gas24-also-sees-the-camp-lead-s-name-and-email.md)).
 19. **Weights are nominal** (the cylinder's size, such as 19 kg; the range is open question G20), never measured (SAFETY-004).
 20. **A statement does not change after sign-off** ([`10-developer-questions.md`](docs/requirements/scope/10-developer-questions.md) question 12).
 21. **A phone cannot sign out with actions still queued** (OFFLINE-008).
