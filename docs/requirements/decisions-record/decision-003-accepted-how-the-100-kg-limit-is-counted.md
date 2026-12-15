@@ -1,22 +1,25 @@
 # Decision 003: How the 100 kg limit is counted
 Date: 2026-11-25
 Recorded by: Fin, in the v1.0 scope pack, as a working answer
-Decided by: — (proposed; to be taken to the product owners for feedback)
-Status: proposed
+Decided by: Graeme (Container and Gas project lead), Tally form "Gas App: product questions", answer 3.5, submitted 2026-12-14
+Status: accepted
 Source: pack W1, standing in for G6, R5 ([`DECISIONS.md`](../scope/DECISIONS.md))
-Related: BRIEF-002, CON-003, SAFETY-001, SCOPE-011
-
-> **Proposed.** This is the working answer the v1.0 scope pack and its wireframes
-> assume. It is not decided: an engineer takes it to the product owners, and records
-> whether they accept, change or reject it.
+Related: BRIEF-002, CON-003, SAFETY-001, SCOPE-011, SCOPE-015
 
 ## Context
 
 The brief fixes a 100 kg limit per camp at all times (B2) but not how it is counted. Open question **G6** (owner: Fuel Management / AfrikaBurn safety): does a part-used or empty cylinder count fully, and do camps' own cylinders count?
 
-## Decision (proposed)
+## Decision
 
-The 100 kg limit counts the **nominal size of every cylinder** the camp holds, plus any loaded on a vehicle for that camp, full, part-used or empty. Camps' own cylinders aren't counted.
+The 100 kg limit counts the **nominal size of every cylinder** the camp holds, plus any loaded on a vehicle for that camp, full, part-used or empty. **Camps' own cylinders count too**, and the camp declares them when it orders. Where the limit blocks: [decision 019](decision-019-accepted-the-100-kg-limit-blocks-at-every-point.md).
+
+## Product-owner answer
+
+Recorded 2026-12-15 by Beyers (maintainer).
+
+- Graeme agreed that part-used and empty cylinders count at their full nominal size.
+- He changed one part: **camps' own cylinders count too**, and are declared when ordering. The working answer left them out.
 
 ## Alternatives considered
 

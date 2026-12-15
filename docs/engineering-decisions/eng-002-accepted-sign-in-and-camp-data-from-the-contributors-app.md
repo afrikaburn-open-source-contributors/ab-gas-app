@@ -2,7 +2,7 @@
 Date: 2026-12-13
 Owner: Beyers (maintainer)
 Status: accepted
-Related: open questions G19 and S2 ([decisions record](../requirements/decisions-record.md)), SCOPE-009, COST-004, ROLE-002, [decision 014](../requirements/decisions-record/decision-014-proposed-the-camp-gas-lead-has-an-account.md) (proposed)
+Related: open questions G19 and S2 ([decisions record](../requirements/decisions-record.md)), SCOPE-009, COST-004, ROLE-002, [decision 014](../requirements/decisions-record/decision-014-accepted-the-camp-gas-lead-has-an-account.md)
 
 ## Context
 

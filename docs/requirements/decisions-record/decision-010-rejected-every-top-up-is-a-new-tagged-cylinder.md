@@ -1,22 +1,24 @@
 # Decision 010: Every top-up is a new tagged cylinder
 Date: 2026-11-25
 Recorded by: Fin, in the v1.0 scope pack, as a working answer
-Decided by: — (proposed; to be taken to the product owners for feedback)
-Status: proposed
+Decided by: Graeme (Container and Gas project lead), Tally form "Gas App: product questions", answer 3.9, submitted 2026-12-14
+Status: rejected
 Source: pack W8, standing in for G9, R4 ([`DECISIONS.md`](../scope/DECISIONS.md))
 Related: SCOPE-012, BRIEF-007, AUDIT-001
-
-> **Proposed.** This is the working answer the v1.0 scope pack and its wireframes
-> assume. It is not decided: an engineer takes it to the product owners, and records
-> whether they accept, change or reject it.
 
 ## Context
 
 Open question **G9** (owners: Gas24 and Fuel Management): is every top-up a new tagged cylinder, and can a part-used or sealed-full cylinder go out again?
 
-## Decision (proposed)
+## Decision (as proposed)
 
 **Every top-up is a new tagged cylinder** for that camp. Collected cylinders (empty, part-used or sealed full) go back to the compound and then to Gas24. Nothing goes out again to a camp in the same edition.
+
+## Product-owner answer
+
+Recorded 2026-12-15 by Beyers (maintainer).
+
+- Graeme answered **No**: "no top ups". See [decision 015](decision-015-accepted-no-top-ups-the-order-is-held-at-the-depot-and-delivered-to-a-schedule.md).
 
 ## Alternatives considered
 

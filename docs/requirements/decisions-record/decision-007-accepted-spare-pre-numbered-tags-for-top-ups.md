@@ -1,22 +1,25 @@
 # Decision 007: Spare pre-numbered tags for top-ups
 Date: 2026-11-25
 Recorded by: Fin, in the v1.0 scope pack, as a working answer
-Decided by: — (proposed; to be taken to the product owners for feedback)
-Status: proposed
+Decided by: Graeme (Container and Gas project lead), Tally form "Gas App: product questions", answer 3.7, submitted 2026-12-14
+Status: accepted
 Source: pack W5, standing in for G4, R3 ([`DECISIONS.md`](../scope/DECISIONS.md))
-Related: BRIEF-007, SCOPE-003
-
-> **Proposed.** This is the working answer the v1.0 scope pack and its wireframes
-> assume. It is not decided: an engineer takes it to the product owners, and records
-> whether they accept, change or reject it.
+Related: BRIEF-007, SCOPE-003, [decision 015](decision-015-accepted-no-top-ups-the-order-is-held-at-the-depot-and-delivered-to-a-schedule.md)
 
 ## Context
 
 Gas24 tags each camp's order before the event, but top-ups ordered during the event can't be tagged in Gas24's yard. Open question **G4** (owners: Gas24 and Fuel Management) covers tag format, printing and the top-up option.
 
-## Decision (proposed)
+## Decision
 
-**Spare pre-numbered tags for top-ups.** Gas24 prints each camp's pack with its order tags plus spares (DHA 7, DHA 8…). The crew links a spare to a full cylinder when loading it.
+Tags are **tie-on** and **printed by Gas24**, with **no QR code**. Each camp's pack has its order tags plus **4 spares**, and there is a pool of **40** blank spares. Extra cylinders get handwritten tags.
+
+## Product-owner answer
+
+Recorded 2026-12-15 by Beyers (maintainer).
+
+- Graeme answered: **tie-on** tags, **printed by Gas24**, **no QR code**. **4 spare tags per camp**, plus **40** in a pool. Extra cylinders get **handwritten** tags.
+- There are no top-ups ([decision 015](decision-015-accepted-no-top-ups-the-order-is-held-at-the-depot-and-delivered-to-a-schedule.md)), so the spares serve extra cylinders, such as extra Gas24 stock given to a camp.
 
 ## Alternatives considered
 

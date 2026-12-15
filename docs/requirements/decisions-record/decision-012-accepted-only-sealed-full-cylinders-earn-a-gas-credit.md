@@ -1,22 +1,25 @@
 # Decision 012: Only sealed-full cylinders earn a gas credit
 Date: 2026-11-25
 Recorded by: Fin, in the v1.0 scope pack, as a working answer
-Decided by: — (proposed; to be taken to the product owners for feedback)
-Status: proposed
+Decided by: Graeme (Container and Gas project lead), Tally form "Gas App: product questions", answer 3.15, submitted 2026-12-14
+Status: accepted
 Source: pack W10, standing in for G17, R8 ([`DECISIONS.md`](../scope/DECISIONS.md))
 Related: BRIEF-004, BRIEF-005
-
-> **Proposed.** This is the working answer the v1.0 scope pack and its wireframes
-> assume. It is not decided: an engineer takes it to the product owners, and records
-> whether they accept, change or reject it.
 
 ## Context
 
 The brief credits unused sealed gas less 15% (B4). Open question **G17** (owner: Gas24): sealed full only? At the price paid? Is the 15% on the gas value only?
 
-## Decision (proposed)
+## Decision
 
 **Only sealed-full cylinders earn a gas credit,** at the gas price the camp paid, less 15%. Part-used and empty cylinders earn the deposit back only.
+
+## Product-owner answer
+
+Recorded 2026-12-15 by Beyers (maintainer).
+
+- Graeme agreed that only sealed-full cylinders earn a gas credit, and that empty cylinders earn back a set deposit.
+- He answered **No** to the 15% being taken from the gas value only, yet his note takes the 15% from the gas refund. The basis of the 15% stays open (⚠ G17).
 
 ## Alternatives considered
 
