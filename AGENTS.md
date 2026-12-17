@@ -16,8 +16,10 @@ truth below. It never overrides them.
 
 ## Read this first
 
-1. **There is no code and no deployment yet.** Most work right now is documentation:
-   restating requirements, writing specifications, recording decisions.
+1. **There is no app code and no deployment of the app yet.** Most work right now is
+   documentation: restating requirements, writing specifications, recording decisions. The
+   clickable demo in [`prototype/`](prototype/README.md) is a throwaway for the product
+   owners, not the app ([ENG-003](docs/engineering-decisions/eng-003-proposed-a-clickable-demo-on-github-pages.md)).
 2. **Real personal data never enters this repository.** None is held yet. Once ordering opens, the app will hold camp contacts' details and, for some refunds, bank details. None of it is ever copied into this repository, and bank details never appear here in any form, masked or not. Fixtures, examples,
    screenshots and test data are always fictional (§Cast).
 3. **The repository is public.** Anything committed is published, and stays in the history
@@ -41,6 +43,7 @@ docs/requirements/          requirements.md (PREFIX-NNN IDs), decision records, 
 docs/specifications/        airtight specifications, one per piece of work
 docs/engineering-decisions/ ENG-NNN: stack, hosting, subsystem design (ENG-001 = stack, not yet written)
 scripts/                    check-commit-title.sh, check-docs.py, and their tests
+prototype/                  the clickable demo for the product owners (ENG-003), not the app
 ```
 
 ## Requirements and specifications
@@ -71,9 +74,19 @@ scripts/check-commit-title.test.sh && scripts/check-docs.test.sh        # test t
 git config core.hooksPath .githooks                                     # check commits as you write them
 ```
 
-There is no build, test or lint gate yet. **When code arrives, the pull request that
-introduces it adds the gate command here and runs it in CI**, after `ENG-001` (stack and
-hosting) is accepted.
+The clickable demo ([`prototype/`](prototype/README.md)) has its own commands. CI runs
+`pnpm check` on every pull request, and tests the feedback backend's rules and function
+([`prototype/firebase/`](prototype/firebase/README.md)).
+
+```bash
+cd prototype && pnpm install --frozen-lockfile   # install the demo's pinned dependencies
+pnpm dev                                         # run it at http://localhost:3100
+pnpm check                                       # types, tests, static build (CI runs it)
+```
+
+The app itself has no build, test or lint gate yet. **When app code arrives, the pull
+request that introduces it adds the gate command here and runs it in CI**, after `ENG-001`
+(stack and hosting) is accepted.
 
 ## Hard rules
 
@@ -86,12 +99,15 @@ hosting) is accepted.
 3. **No secrets, no real personal data, no raw exports**, in any file, issue or pull request.
    `.gitignore` blocks spreadsheet files at the repository root and `.env*` files as a
    backstop, not as the control.
-4. **No dependency without a reason written down.** This repository installs nothing today.
-   The first dependency comes with the stack decision (`ENG-001`); each one after is a
-   deliberate choice: check the package, its publisher and its age. GitHub Actions are
-   pinned to a commit, not a tag.
+4. **No dependency without a reason written down.** The app installs nothing yet; its
+   first dependency comes with the stack decision (`ENG-001`). The demo in `prototype/` has
+   its own, with their reasons in [ENG-003](docs/engineering-decisions/eng-003-proposed-a-clickable-demo-on-github-pages.md)
+   and, for the feedback backend,
+   [ENG-004](docs/engineering-decisions/eng-004-proposed-product-owner-feedback-through-firebase.md).
+   Each one is a deliberate choice: check the package, its publisher and its age. GitHub
+   Actions are pinned to a commit, not a tag.
 
-### From the requirements (once code exists)
+### From the requirements (once app code exists)
 
 5. **Access is checked on the server, on every request**, and the access tests are written
    first, with negative cases (`requirements.md` §Access control). Hiding something in the
@@ -107,7 +123,7 @@ hosting) is accepted.
 10. **Collect the minimum personal data**, and show it only to the roles the requirements
     name (§Personal data).
 
-### Engineering practice (once code exists)
+### Engineering practice (once app code exists)
 
 Carried over from `ab-contributors-app`. These are engineering choices, not requirements;
 `ENG-001` may revise them.
@@ -197,7 +213,8 @@ gh pr create --body-file .github/PULL_REQUEST_TEMPLATE/<type>.md
 
 - **Titles are Conventional Commits**, checked in CI: `docs(requirements): record the
   payment-mode decision`. Lowercase, imperative, no full stop, 72 characters at most.
-  Scopes: `requirements` · `specs` · `eng` · `repo` (optional for repo-wide changes). Full
+  Scopes: `requirements` · `specs` · `eng` · `repo` (optional for repo-wide changes) ·
+  `prototype` (the clickable demo). Full
   rules: [`CONTRIBUTING.md`](CONTRIBUTING.md).
 - Pull requests are squash-merged; the title becomes the commit on `main`.
 

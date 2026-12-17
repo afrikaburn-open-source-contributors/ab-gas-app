@@ -26,8 +26,17 @@ the product owners' decisions, and build the app.
 
 ## Infrastructure custody
 
-Nothing is deployed yet. When it is, list here who can recover each account and secret.
-[`GOVERNANCE.md`](GOVERNANCE.md) requires at least two people for each.
+| Item | Who can recover it | Notes |
+| --- | --- | --- |
+| Clickable demo on GitHub Pages | Maintainers with admin on this repository | Built by `.github/workflows/pages.yml`; no secrets, no real data |
+
+The demo's feedback backend, the Firebase project `ab-gas-demo` and its GitHub App, is
+added here when a maintainer creates it
+([ENG-004](docs/engineering-decisions/eng-004-proposed-product-owner-feedback-through-firebase.md)
+§Follow-up).
+
+The app itself is not deployed yet. When it is, list here who can recover each account and
+secret. [`GOVERNANCE.md`](GOVERNANCE.md) requires at least two people for each.
 
 ## Becoming a maintainer
 

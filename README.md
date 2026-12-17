@@ -6,7 +6,9 @@ delivers and collects cylinders on site with offline tools (there is no
 signal), and every camp gets a final statement covering deposits, credits and
 refunds. No camp may hold more than 100 kg of gas at any time.
 
-**Status: requirements and decisions.** There is no code yet.
+**Status: requirements and decisions.** There is no app code yet. A throwaway clickable
+demo for product owners lives in [`prototype/`](prototype/README.md) and is published on
+GitHub Pages ([ENG-003](docs/engineering-decisions/eng-003-proposed-a-clickable-demo-on-github-pages.md)).
 
 ## Start here
 
@@ -16,6 +18,7 @@ refunds. No camp may hold more than 100 kg of gas at any time.
 | See what's decided, proposed and still open | [`docs/requirements/decisions-record.md`](docs/requirements/decisions-record.md) |
 | Read the original brief | [`docs/requirements/scope/reference/gas-project-app-brief-nov-2026.md`](docs/requirements/scope/reference/gas-project-app-brief-nov-2026.md) |
 | Read the scope, flows and wireframes | [`docs/requirements/scope/`](docs/requirements/scope/README.md) (frozen) |
+| Click through a demo of the app, with sample data | [`prototype/`](prototype/README.md) |
 | Write or review a specification | [`docs/specifications/`](docs/specifications/README.md) |
 | Answer the developer questions (stack, hosting, offline) | [`docs/engineering-decisions/`](docs/engineering-decisions/README.md) |
 | Contribute | [`CONTRIBUTING.md`](CONTRIBUTING.md), then [`docs/README.md`](docs/README.md) |

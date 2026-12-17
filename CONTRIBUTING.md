@@ -3,7 +3,8 @@
 Thanks for being here. This repository is for the AfrikaBurn Gas App, the app that runs central gas supply to AfrikaBurn camps: ordering and paying Gas24 before the event, tagging every cylinder, on-site delivery and collection with offline tools, and a final statement for every camp. It is
 volunteer-built and open source.
 
-**It is at the requirements stage. There is no code yet.** The most useful work right now
+**It is at the requirements stage. There is no app code yet.** (The clickable demo in
+[`prototype/`](prototype/README.md) is a throwaway for product owners, not the app.) The most useful work right now
 is reading the requirements and pointing at what is missing, ambiguous or contradictory.
 Writing a specification, or answering one of the developer questions in the scope pack, is
 the next most useful.
@@ -46,6 +47,7 @@ docs/engineering-decisions/ how we build it: stack, hosting, subsystem design
 docs/compliance-and-incident-response.md   POPIA and incident runbooks
 docs/triage.md              how issues are labelled
 scripts/                    check-commit-title.sh, check-docs.py, and their tests
+prototype/                  the clickable demo for product owners, not the app
 AGENTS.md                   the operating guide for AI agents (humans welcome too)
 ```
 
@@ -110,6 +112,7 @@ type(scope): imperative subject
 | `specs`        | `docs/specifications/`                                                |
 | `eng`          | `docs/engineering-decisions/`                                         |
 | `repo`         | root files, `.github/`, scripts, other docs                           |
+| `prototype`    | `prototype/`: the clickable demo for product owners, not the app      |
 
 Several: comma-separate, most-affected first (`docs(requirements,specs): …`). When code
 arrives, its workspaces become scopes too, added in the same pull request that creates
@@ -118,7 +121,8 @@ them.
 ### Enforcement
 
 [`scripts/check-commit-title.sh`](scripts/check-commit-title.sh) holds the rules. It has no
-dependencies, on purpose: this repository installs nothing.
+dependencies, on purpose: the checks for docs and commits install nothing. Only the demo
+in `prototype/` has packages.
 
 | where | what | |
 | --- | --- | --- |
@@ -159,10 +163,11 @@ gh pr create --body-file .github/PULL_REQUEST_TEMPLATE/<type>.md
 python3 scripts/check-docs.py        # links, requirement IDs, the index
 scripts/check-docs.test.sh           # if you changed check-docs.py
 scripts/check-commit-title.test.sh   # if you changed check-commit-title.sh
+cd prototype && pnpm check           # if you changed the demo: types, tests, static build
 ```
 
-When code arrives, its gate command is added to [`AGENTS.md`](AGENTS.md) §Commands by the
-same pull request that introduces it, and runs in CI.
+When app code arrives, its gate command is added to [`AGENTS.md`](AGENTS.md) §Commands by
+the same pull request that introduces it, and runs in CI.
 
 ## Review
 
