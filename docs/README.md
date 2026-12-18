@@ -6,7 +6,7 @@
 | **Doc status**         | Active                              |
 | **Normative language** | RFC 2119 / RFC 8174 applies         |
 | **Requirement IDs**    | N/A — index and conventions         |
-| **Owner / Updated**    | Repo maintainers, 2026-12-13        |
+| **Owner / Updated**    | Repo maintainers, 2026-12-17        |
 
 This file is the index and the rulebook for everything under `docs/`. If you are
 about to read, write or change a doc in this folder, start here.
@@ -47,6 +47,12 @@ requirements (pack + requirements.md + decisions)  →  specifications  →  eng
 what and why, user-story level                         airtight: what      how it is built
                                                         exactly to build
 ```
+
+The clickable demo in [`../prototype/`](../prototype/README.md) sits outside this chain.
+It acts out the requirements for the product owners, with sample data, and needs no
+specification; it is not the app and doesn't say what the app does
+([ENG-003](engineering-decisions/eng-003-proposed-a-clickable-demo-on-github-pages.md)).
+Where it and a requirement or specification differ, the demo is wrong.
 
 ## Precedence
 

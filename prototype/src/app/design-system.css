@@ -1,0 +1,297 @@
+/* AfrikaBurn Gas v1 — component styles (from AfrikaBurn Containers v3, same family). Reads only the tokens in tokens.css.
+   Themes: .t-light (Day), .t-dark (Night ops), .t-onsite (sun) on a root, or data-theme on <html>.
+   Density: phones are comfortable by default; add .gx-dense on the dashboard root for 36px controls and 14px text.
+   Type: the phone's own font for reading (no download), Barlow Semi Condensed for what you scan:
+   titles, buttons, cylinder tags, kg and money figures (two files, 46 KB, cached once). */
+.gx{font:400 16px/24px var(--font-text);color:var(--ink);-webkit-font-smoothing:antialiased}
+.gx *,.gx *::before,.gx *::after{box-sizing:border-box}
+.gx :focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.gx h1{margin:0;font:700 26px/30px var(--font-display);letter-spacing:-.005em}
+.gx h2{margin:0;font:700 20px/24px var(--font-display)}
+.gx h3{margin:0;font:600 17px/22px var(--font-text)}
+.gx-dense,.skin-coord{--tap-min:var(--tap-dense);font-size:14px;line-height:20px}
+.gx-dense h1{font-size:30px;line-height:34px}
+.gx-num{font-variant-numeric:tabular-nums}
+
+/* Button: verb first, one primary per screen */
+.gx-btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);min-height:var(--tap-min);padding:0 var(--space-4);border-radius:var(--radius-md);border:1.5px solid transparent;font:600 17px/20px var(--font-display);letter-spacing:.01em;text-decoration:none;cursor:pointer;background:var(--primary);color:var(--on-primary)}
+.gx-btn:hover{filter:brightness(1.08)}
+.gx-btn:active{filter:brightness(.92)}
+.gx-btn--secondary{background:var(--surface);color:var(--ink);border-color:var(--line-strong)}
+.gx-btn--ghost{background:transparent;color:var(--primary-ink);padding:0 var(--space-2)}
+.gx-btn--danger{background:var(--danger);color:var(--on-danger)}
+.gx-btn--block{width:100%}
+.gx-btn[disabled],.gx-btn[aria-disabled=true]{background:var(--surface-muted);color:var(--ink-muted);border-color:var(--line);cursor:not-allowed;filter:none}
+.gx-btn-reason{display:block;margin-top:var(--space-1);font-size:13px;line-height:18px;color:var(--ink-muted)}
+.gx-btn--big{min-height:var(--tap-onsite);border-radius:var(--radius-lg);font-size:21px;line-height:24px;font-weight:700}
+.gx-btn svg{width:20px;height:20px;flex:none}
+.gx-dense .gx-btn,.skin-coord .gx-btn{font-size:15px;padding:0 var(--space-3)}
+
+/* Cylinder tag: the signature. A tie-on manila tag with its string hole: the camp code, then the
+   cylinder's number of the order's total ("DHA 3/8"). Spares carry no total ("DHA 9"). Tags have no QR code (decision 007). */
+.gx-cyl{position:relative;display:inline-flex;align-items:baseline;gap:5px;vertical-align:middle;padding:0 8px 0 20px;border:1.5px solid var(--on-tag);border-radius:2px var(--radius-sm) var(--radius-sm) 2px;background:var(--tag);color:var(--on-tag);font:700 15px/20px var(--font-display);letter-spacing:.05em;font-variant-numeric:tabular-nums;white-space:nowrap;clip-path:polygon(9px 0,100% 0,100% 100%,9px 100%,0 calc(100% - 7px),0 7px)}
+.gx-cyl::before{content:"";position:absolute;left:6px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--on-tag)}
+.gx-cyl b{font-weight:600;letter-spacing:.02em}
+.gx-cyl small{font:600 11px/20px var(--font-text);letter-spacing:0;opacity:.8}
+.gx-cyl--spare{background:repeating-linear-gradient(135deg,var(--tag) 0 6px,color-mix(in srgb,var(--tag) 70%,var(--surface)) 6px 9px)}
+.gx-cyl--hand{font-family:var(--font-text);font-style:italic;font-weight:600}
+.gx-cyl--xl{font-size:44px;line-height:52px;padding:0 16px 0 44px;border-width:3px;clip-path:polygon(20px 0,100% 0,100% 100%,20px 100%,0 calc(100% - 16px),0 16px)}
+.gx-cyl--xl::before{left:12px;width:16px;height:16px;margin-top:-8px;box-shadow:inset 0 0 0 3px var(--on-tag)}
+.gx-cyl--xl small{display:block;font-size:15px;line-height:18px}
+/* Reference: order and payment references (DHA-GAS-27). Not a cylinder, so never manila */
+.gx-ref{display:inline-block;padding:0 6px;border:1px solid var(--line-strong);border-radius:var(--radius-sm);font:600 14px/20px var(--font-display);letter-spacing:.04em;font-variant-numeric:tabular-nums;color:var(--ink);background:var(--surface);white-space:nowrap}
+
+/* Status chip: the camp-facing label, coloured by what it asks of the reader */
+.gx-chip{display:inline-flex;align-items:center;gap:6px;padding:2px 8px;border-radius:var(--radius-sm);font:600 13px/18px var(--font-text);background:var(--surface-muted);color:var(--ink);white-space:nowrap}
+.gx-chip::before{content:"";width:7px;height:7px;background:currentColor;flex:none}
+.gx-chip--info{background:var(--info-tint);color:var(--info-ink)}
+.gx-chip--success{background:var(--success-tint);color:var(--success-ink)}
+.gx-chip--warning{background:var(--warning-tint);color:var(--warning-ink)}
+.gx-chip--warning::before{width:0;height:0;background:none;border-left:4.5px solid transparent;border-right:4.5px solid transparent;border-bottom:8px solid currentColor}
+.gx-chip--danger{background:var(--danger-tint);color:var(--danger-ink)}
+.gx-chip--danger::before{transform:rotate(45deg)}
+.gx-chip--success::before{border-radius:50%}
+.gx-chip--outline{background:transparent;border:1px dashed var(--line-strong);color:var(--ink-muted)}
+.gx-chip--outline::before{background:transparent;border:1.5px solid currentColor}
+.gx-asof{font-size:13px;line-height:18px;color:var(--ink-muted)}
+
+/* Banner: one at a time, the fact first, then the action */
+.gx-banner{display:flex;gap:var(--space-3);align-items:flex-start;padding:var(--space-3) var(--space-4);border-radius:var(--radius-md);border-left:4px solid var(--info);background:var(--info-tint);color:var(--ink);font-size:15px;line-height:22px}
+.gx-banner b{display:block;font-weight:600}
+.gx-banner a{color:var(--primary-ink);font-weight:600}
+.gx-banner svg{width:20px;height:20px;flex:none;margin-top:1px;color:var(--info-ink)}
+.gx-banner--warning{background:var(--warning-tint);border-left-color:var(--warning)}.gx-banner--warning svg{color:var(--warning-ink)}
+.gx-banner--danger{background:var(--danger-tint);border-left-color:var(--danger)}.gx-banner--danger svg{color:var(--danger-ink)}
+.gx-banner--success{background:var(--success-tint);border-left-color:var(--success)}.gx-banner--success svg{color:var(--success-ink)}
+
+/* Card and layout helpers */
+.gx-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md);padding:var(--space-4);box-shadow:var(--shadow-card)}
+.gx-card h3{margin:0;font:600 17px/22px var(--font-text)}
+.gx-dense .gx-card{padding:var(--space-3) var(--space-4)}
+.gx-meta{display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-3);align-items:center;font-size:14px;line-height:20px;color:var(--ink-muted)}
+.gx-row{display:flex;gap:var(--space-3);align-items:center;flex-wrap:wrap}
+.gx-spread{display:flex;gap:var(--space-3);align-items:center;justify-content:space-between;flex-wrap:wrap}
+.gx-stack{display:flex;flex-direction:column;gap:var(--space-3)}
+.gx-link{color:var(--primary-ink);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+
+/* Route line: where a cylinder is, as places on its way, not abstract steps */
+.gx-route{list-style:none;margin:0;padding:0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.gx-route li{position:relative;padding-top:22px;font:600 13px/16px var(--font-text);color:var(--ink-muted);min-width:0}
+.gx-route li small{display:block;font-weight:400;font-size:12px;line-height:16px}
+.gx-route li::before{content:"";position:absolute;left:0;top:3px;width:12px;height:12px;border:2px solid var(--line-strong);background:var(--surface);border-radius:2px;z-index:1}
+.gx-route li::after{content:"";position:absolute;left:12px;right:2px;top:8px;height:2px;background:var(--line)}
+.gx-route li:last-child::after{display:none}
+.gx-route li.done{color:var(--ink)}
+.gx-route li.done::before{background:var(--ink);border-color:var(--ink)}
+.gx-route li.done::after{background:var(--ink)}
+.gx-route li.go::after{background:repeating-linear-gradient(90deg,var(--primary) 0 6px,transparent 6px 10px)}
+.gx-route li.now{color:var(--ink)}
+.gx-route li.now::before{top:0;width:18px;height:18px;left:-3px;background:var(--tag);border:2px solid var(--on-tag)}
+
+/* Step bar (request wizard) */
+.gx-steps{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+.gx-steps li{flex:1;height:6px;border-radius:var(--radius-pill);background:var(--line)}
+.gx-steps li.done{background:var(--ink)}
+.gx-steps li.now{background:var(--primary)}
+.gx-steps-label{font:600 13px/18px var(--font-text);color:var(--ink-muted);margin-top:var(--space-2)}
+
+/* Field */
+.gx-field{display:flex;flex-direction:column;gap:6px}
+.gx-field label,.gx-label{font:600 13px/16px var(--font-text);color:var(--ink)}
+.gx-input{min-height:var(--tap-min);padding:0 var(--space-3);border:1.5px solid var(--line-strong);border-radius:var(--radius-md);background:var(--surface);color:var(--ink);font:400 16px/24px var(--font-text);width:100%}
+.gx-hint{font-size:13px;line-height:18px;color:var(--ink-muted)}
+.gx-error{font-size:13px;line-height:18px;color:var(--danger-ink);font-weight:600}
+.gx-field.invalid .gx-input{border-color:var(--danger);border-width:2px}
+
+/* Choice rows: products, visits, which cylinders */
+.gx-choice{display:flex;gap:var(--space-3);align-items:center;min-height:var(--tap-min);padding:var(--space-3);border:1.5px solid var(--line);border-radius:var(--radius-md);background:var(--surface)}
+.gx-choice.selected{border-color:var(--primary);box-shadow:inset 0 0 0 1px var(--primary)}
+.gx-choice.locked{background:var(--surface-muted);color:var(--ink-muted);border-style:dashed}
+.gx-choice .end{margin-left:auto;font:600 15px/20px var(--font-display);font-variant-numeric:tabular-nums;white-space:nowrap}
+.gx-box{width:22px;height:22px;border:2px solid var(--line-strong);border-radius:4px;flex:none;display:grid;place-items:center}
+.gx-choice.selected .gx-box{background:var(--primary);border-color:var(--primary)}
+.gx-choice.selected .gx-box::after{content:"";width:10px;height:6px;border:2.5px solid var(--on-primary);border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+
+/* Price breakdown */
+.gx-price{width:100%;border-collapse:collapse;font-size:14px;line-height:20px}
+.gx-price td{padding:6px 0;border-bottom:1px solid var(--line)}
+.gx-price td:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.gx-price tr.sub td{font-weight:600;padding-top:10px}
+.gx-price tr.total td{border-bottom:0;border-top:2px solid var(--ink);padding-top:var(--space-3);font:700 24px/28px var(--font-display)}
+
+/* Sync bar: on-site surfaces only */
+.gx-sync{display:flex;align-items:center;gap:var(--space-3);padding:var(--space-2) var(--space-4);background:var(--offline);color:var(--on-offline);font:600 15px/20px var(--font-text)}
+.gx-sync .q{margin-left:auto;background:var(--warning);color:var(--on-warning);padding:2px 10px;border-radius:var(--radius-pill);font-size:13px}
+.gx-sync--online{background:var(--success-tint);color:var(--success-ink)}
+.gx-sync svg{width:18px;height:18px;flex:none}
+
+/* Data note: says what something costs in data, where that matters to someone on a phone bundle */
+.gx-lite{display:flex;gap:var(--space-2);align-items:flex-start;font-size:13px;line-height:18px;color:var(--ink-muted)}
+.gx-lite svg{width:16px;height:16px;flex:none;margin-top:1px}
+
+/* Capacity bar */
+.gx-cap{display:flex;flex-direction:column;gap:4px;font-size:13px;line-height:18px}
+.gx-cap .bar{height:8px;border-radius:2px;background:var(--surface-muted);overflow:hidden;position:relative;box-shadow:inset 0 0 0 1px var(--line)}
+.gx-cap .fill{height:100%;background:var(--ink)}
+.gx-cap.amber .fill{background:var(--warning)}
+.gx-cap.red .fill{background:var(--danger)}
+.gx-cap .n{font:700 14px/18px var(--font-display);font-variant-numeric:tabular-nums}
+
+/* Open-question marker: wireframes only, never shipped */
+.gx-q{display:inline-flex;align-items:center;gap:6px;padding:2px 8px;border-radius:var(--radius-sm);background:var(--question-tint);color:var(--question);font:700 12px/16px var(--font-text);border:1px dashed var(--question);white-space:nowrap}
+.gx-qbox{border:2px dashed var(--question);background:var(--question-tint);border-radius:var(--radius-md);padding:var(--space-3);color:var(--ink)}
+.gx-qbox>.gx-q{margin-bottom:var(--space-2)}
+.gx-alt{display:flex;gap:4px;flex-wrap:wrap}
+.gx-alt button{min-height:32px;padding:0 10px;border-radius:var(--radius-sm);border:1px solid var(--question);background:var(--surface);color:var(--question);font:600 12px/16px var(--font-text);cursor:pointer}
+.gx-alt button[aria-pressed=true]{background:var(--question);color:var(--surface)}
+
+/* Stage timeline: the full history of one cylinder or order */
+.gx-tl{list-style:none;margin:0;padding:0}
+.gx-tl li{position:relative;padding:0 0 var(--space-4) 28px;font-size:15px;line-height:20px}
+.gx-tl li::before{content:"";position:absolute;left:5px;top:4px;width:12px;height:12px;border-radius:2px;border:2px solid var(--line-strong);background:var(--surface)}
+.gx-tl li::after{content:"";position:absolute;left:10px;top:18px;bottom:0;width:2px;background:var(--line)}
+.gx-tl li:last-child::after{display:none}
+.gx-tl li.done::before{background:var(--ink);border-color:var(--ink)}
+.gx-tl li.done::after{background:var(--ink)}
+.gx-tl li.now::before{left:2px;top:1px;width:18px;height:18px;background:var(--tag);border-color:var(--on-tag)}
+.gx-tl li.todo{color:var(--ink-muted)}
+.gx-tl small{display:block;color:var(--ink-muted);font-size:13px}
+
+/* Board card: assignment and build-week boards */
+.gx-bcard{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--line-strong);border-radius:var(--radius-sm);padding:6px 8px;font-size:13px;line-height:18px;display:flex;flex-direction:column;gap:4px}
+.gx-bcard .top{display:flex;gap:6px;align-items:center;justify-content:space-between}
+.gx-bcard .tags{display:flex;gap:4px;flex-wrap:wrap}
+.gx-bcard.matched{border-left-color:var(--success)}
+.gx-bcard.moved{border-left-color:var(--warning);background:var(--warning-tint)}
+.gx-bcard.problem{border-left-color:var(--danger);background:var(--danger-tint)}
+.gx-tag{font:600 11px/16px var(--font-text);padding:0 5px;border-radius:2px;background:var(--surface-muted);color:var(--ink)}
+.gx-tag--warning{background:var(--warning-tint);color:var(--warning-ink)}
+.gx-tag--danger{background:var(--danger-tint);color:var(--danger-ink)}
+.gx-tag--success{background:var(--success-tint);color:var(--success-ink)}
+.gx-tag--info{background:var(--info-tint);color:var(--info-ink)}
+
+/* Manifest (print): black on white whatever the theme */
+.gx-manifest{width:100%;border-collapse:collapse;font:400 12px/16px var(--font-text);color:#000;background:#fff}
+.gx-manifest th,.gx-manifest td{border:1px solid #000;padding:6px;text-align:left;vertical-align:top}
+.gx-manifest th{background:#e6e6e6;font-weight:700}
+.gx-manifest td.sign{width:22%;height:44px}
+@media print{.gx-noprint{display:none!important}}
+
+/* Data table: the dashboard's main tool. Dense rows, numbers right-aligned in tabular figures */
+.gx-table{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;line-height:20px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md);overflow:hidden}
+.gx-table th{position:sticky;top:0;text-align:left;font:600 12px/16px var(--font-text);color:var(--ink-muted);padding:var(--space-2) var(--space-3);background:var(--surface-muted);border-bottom:1px solid var(--line-strong);white-space:nowrap}
+.gx-table td{height:var(--row-dense);padding:4px var(--space-3);border-bottom:1px solid var(--line);vertical-align:middle}
+.gx-table tr:last-child td{border-bottom:0}
+.gx-table tbody tr:hover td{background:var(--info-tint)}
+.gx-table .num,.gx-table td.num{text-align:right;font-variant-numeric:tabular-nums}
+.gx-table tr.flagged td{background:var(--danger-tint)}
+.gx-table tr.sel td{background:var(--info-tint);box-shadow:inset 0 -1px 0 var(--primary)}
+
+/* Tally: the dashboard's row of counts. Ruled, not boxed */
+.gx-tally{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md)}
+.gx-tally>*{border-left:1px solid var(--line)}
+.gx-tally>:first-child{border-left:0}
+.gx-stat{display:flex;flex-direction:column;gap:2px;padding:var(--space-2) var(--space-4)}
+.gx-stat .v{font:700 26px/30px var(--font-display);font-variant-numeric:tabular-nums}
+.gx-stat .k{font-size:13px;line-height:18px;color:var(--ink-muted);font-weight:600}
+.gx-stat.warn .v{color:var(--warning-ink)}
+.gx-stat.bad .v{color:var(--danger-ink)}
+
+/* Phone frame: app bar and tab bar */
+.gx-appbar{position:sticky;top:0;z-index:2;background:var(--chrome);color:var(--on-chrome);padding:44px var(--space-4) var(--space-3);display:flex;align-items:center;gap:var(--space-3)}
+.gx-appbar .ttl{font:700 19px/22px var(--font-display);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gx-appbar .camp{display:flex;align-items:center;gap:6px;min-height:40px;padding:0 10px;border:1px solid var(--chrome-muted);border-radius:var(--radius-md);background:transparent;font:600 14px/16px var(--font-display);letter-spacing:.04em;color:var(--on-chrome);cursor:pointer}
+.gx-appbar .back{min-width:40px;min-height:40px;border:0;background:none;color:var(--on-chrome);cursor:pointer;display:grid;place-items:center}
+.gx-tabbar{position:sticky;bottom:0;display:grid;grid-template-columns:repeat(3,1fr);background:var(--surface);border-top:1px solid var(--line);padding-bottom:18px;margin-top:auto}
+.gx-tabbar button,.gx-tabbar a{text-decoration:none;min-height:54px;border:0;background:none;font:600 13px/16px var(--font-display);letter-spacing:.02em;color:var(--ink-muted);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;position:relative}
+.gx-tabbar button[aria-current=true],.gx-tabbar a[aria-current=true]{color:var(--ink)}
+.gx-tabbar button[aria-current=true]::before,.gx-tabbar a[aria-current=true]::before{content:"";position:absolute;top:0;left:30%;right:30%;height:3px;background:var(--tag);box-shadow:0 0 0 1px var(--on-tag)}
+.gx-tabbar svg{width:22px;height:22px}
+
+/* Brand mark: a manila tie-on tag that reads AB, with its string hole */
+.gx-emblem{position:relative;display:inline-flex;align-items:center;height:24px;padding:0 6px 0 15px;border:1.5px solid var(--on-tag);border-radius:2px var(--radius-sm) var(--radius-sm) 2px;background:var(--tag);color:var(--on-tag);font:700 13px/21px var(--font-display);letter-spacing:.06em;clip-path:polygon(7px 0,100% 0,100% 100%,7px 100%,0 calc(100% - 6px),0 6px)}
+.gx-emblem::before{content:"";position:absolute;left:4px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:var(--chrome);box-shadow:inset 0 0 0 1.5px var(--on-tag)}
+.gx-wordmark{display:inline-flex;align-items:center;gap:8px;font:700 19px/24px var(--font-display);letter-spacing:.01em}
+/* Dashboard frame: graphite rail, white top bar, wide work area */
+.gx-dash{display:grid;grid-template-columns:var(--rail) minmax(0,1fr);min-height:100%;background:var(--bg)}
+.gx-rail{background:var(--chrome);color:var(--on-chrome);display:flex;flex-direction:column;gap:2px;padding:var(--space-4) var(--space-3)}
+.gx-rail .gx-wordmark{padding:0 var(--space-2) var(--space-4);color:var(--on-chrome)}
+.gx-rail .grp{font:600 12px/16px var(--font-text);color:var(--chrome-muted);padding:var(--space-3) var(--space-2) var(--space-1)}
+.gx-rail button{display:flex;align-items:center;gap:var(--space-2);min-height:34px;padding:0 var(--space-2);border:0;border-radius:var(--radius-sm);background:none;color:var(--chrome-muted);font:600 15px/18px var(--font-display);letter-spacing:.02em;text-align:left;cursor:pointer;position:relative}
+.gx-rail button:hover{color:var(--on-chrome);background:var(--chrome-line)}
+.gx-rail button[aria-current=true]{color:var(--on-chrome);background:var(--chrome-line)}
+.gx-rail button[aria-current=true]::before{content:"";position:absolute;left:-12px;top:6px;bottom:6px;width:4px;background:var(--tag)}
+.gx-rail .foot{margin-top:auto;font-size:12px;line-height:16px;color:var(--chrome-muted);padding:var(--space-3) var(--space-2) 0;border-top:1px solid var(--chrome-line)}
+.gx-dash .main{display:flex;flex-direction:column;min-width:0}
+.gx-cbar{display:flex;align-items:center;gap:var(--space-4);min-height:56px;padding:0 var(--space-6);background:var(--surface);border-bottom:1px solid var(--line)}
+.gx-cbar .ttl{font:700 22px/26px var(--font-display)}
+.gx-search{display:flex;align-items:center;gap:8px;min-width:280px;height:34px;padding:0 10px;border:1px solid var(--line-strong);border-radius:var(--radius-md);color:var(--ink-muted);font-size:14px;background:var(--surface)}
+.gx-search svg{width:16px;height:16px}
+
+/* Phase track: the edition's six phases, compact, along the top of the work area */
+.gx-phases{display:flex;gap:0;padding:var(--space-2) var(--space-6);background:var(--surface);border-bottom:1px solid var(--line);align-items:center}
+.gx-phases .gx-phase{flex:1;display:flex;align-items:center;gap:8px;font:600 13px/16px var(--font-text);color:var(--ink-muted)}
+.gx-phases .gx-phase i{width:20px;height:20px;border-radius:3px;border:2px solid var(--line-strong);display:grid;place-items:center;font:700 11px/1 var(--font-display);font-style:normal;background:var(--surface)}
+.gx-phases .gx-phase.done i{background:var(--ink);border-color:var(--ink);color:var(--surface)}
+.gx-phases .gx-phase.now{color:var(--ink)}
+.gx-phases .gx-phase.now i{background:var(--tag);border-color:var(--on-tag);color:var(--on-tag)}
+.gx-phases .gx-phase::after{content:"";flex:1;height:2px;background:var(--line);margin:0 8px}
+.gx-phases .gx-phase.done::after{background:var(--ink)}
+.gx-phases .gx-phase:last-of-type::after{display:none}
+.gx-phases>.gx-btn{margin-left:var(--space-4)}
+.gx-dialog{position:absolute;inset:0;background:var(--scrim);display:grid;place-items:center;z-index:5}
+.gx-dialog .box{width:520px;background:var(--surface);border-radius:var(--radius-lg);box-shadow:var(--shadow-sheet);padding:var(--space-6);display:flex;flex-direction:column;gap:var(--space-4)}
+
+/* Photo slots, signature pad and the big ERF (on site) */
+.gx-photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.gx-photo{aspect-ratio:1;border-radius:var(--radius-md);border:1.5px dashed var(--line-strong);display:grid;place-items:center;text-align:center;font:600 12px/15px var(--font-text);color:var(--ink-muted);padding:4px;background:var(--surface-muted)}
+.gx-photo.has{border-style:solid;background:repeating-linear-gradient(90deg,var(--surface-muted) 0 7px,var(--line) 7px 9px);color:var(--ink)}
+.gx-photo.req{border-color:var(--danger);color:var(--danger-ink)}
+.gx-erf{font:700 48px/52px var(--font-display);letter-spacing:.03em}
+.gx-sig{height:150px;border:2px dashed var(--line-strong);border-radius:var(--radius-md);display:grid;place-items:center;color:var(--ink-muted);background:var(--surface)}
+@media (prefers-reduced-motion:reduce){.gx *{transition:none!important;animation:none!important}}
+
+/* Kg meter: what a camp holds against the 100 kg limit. The limit is a hard line, not a warning:
+   the app refuses anything that would cross it (decisions 003 and 019). Words and numbers always sit beside the bar. */
+.gx-kg{display:grid;gap:4px}
+.gx-kg-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:14px;line-height:20px}
+.gx-kg-top b{font:700 22px/26px var(--font-display);font-variant-numeric:tabular-nums}
+.gx-kg-bar{position:relative;height:14px;border-radius:2px;background:var(--gauge-track);box-shadow:inset 0 0 0 1px var(--line)}
+.gx-kg-bar span{position:absolute;top:0;bottom:0;left:0;background:var(--gauge);border-radius:2px 0 0 2px}
+.gx-kg-bar span.own{background:repeating-linear-gradient(135deg,var(--gauge) 0 4px,transparent 4px 7px);box-shadow:inset 0 0 0 1.5px var(--gauge)}
+.gx-kg-bar span.add{background:var(--primary);opacity:.55}
+.gx-kg-bar::after{content:"";position:absolute;right:-1px;top:-5px;bottom:-5px;width:3px;background:var(--gauge-line)}
+.gx-kg--near .gx-kg-bar span:not(.own):not(.add){background:var(--gauge-near)}
+.gx-kg--over .gx-kg-bar{box-shadow:inset 0 0 0 2px var(--gauge-line)}
+.gx-kg-legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;line-height:18px;color:var(--ink-muted)}
+.gx-kg-legend i{display:inline-block;width:10px;height:10px;margin-right:4px;vertical-align:-1px;background:var(--gauge)}
+.gx-kg-legend i.own{background:repeating-linear-gradient(135deg,var(--gauge) 0 3px,transparent 3px 5px);box-shadow:inset 0 0 0 1px var(--gauge)}
+.gx-kg-legend i.add{background:var(--primary);opacity:.55}
+
+/* Day plan: the camp's daily numbers, how many cylinders come each morning or afternoon (decision 015).
+   Each day carries what the camp would hold after it, so a day that would cross 100 kg can't be saved. */
+.gx-plan{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.gx-plan th,.gx-plan td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:center;font-size:14px;line-height:20px}
+.gx-plan th:first-child,.gx-plan td:first-child{text-align:left}
+.gx-plan thead th{font:600 13px/16px var(--font-text);color:var(--ink-muted)}
+.gx-plan tr.locked td{color:var(--ink-muted);background:var(--surface-muted)}
+.gx-plan tr.over td{background:var(--danger-tint)}
+.gx-step{display:inline-grid;grid-template-columns:36px 32px 36px;align-items:center;border:1px solid var(--line-strong);border-radius:var(--radius-md);overflow:hidden}
+.gx-step button{min-height:36px;border:0;background:var(--surface);color:var(--primary-ink);font:700 18px/1 var(--font-display);cursor:pointer}
+.gx-step button[disabled]{color:var(--ink-muted);cursor:not-allowed;background:var(--surface-muted)}
+.gx-step output{text-align:center;font:700 17px/20px var(--font-display)}
+
+/* Count: cylinders by product, expected against counted. Gas24 counts returns by product (decision 024) */
+.gx-count{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 16px;align-items:center;font-variant-numeric:tabular-nums}
+.gx-count>span{font-size:14px;line-height:20px}
+.gx-count b{font:700 20px/24px var(--font-display);text-align:right}
+.gx-count .diff{color:var(--danger-ink);font-weight:700}
+
+/* Statement: the camp's account after the event, one line per charge or credit, the balance last */
+.gx-stmt{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px;line-height:22px}
+.gx-stmt td{padding:6px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.gx-stmt td:last-child{text-align:right;white-space:nowrap;font-family:var(--font-display);font-weight:600;font-size:16px}
+.gx-stmt td small{display:block;color:var(--ink-muted);font-size:13px;line-height:18px}
+.gx-stmt tr.sub td{color:var(--ink-muted);border-bottom-style:dashed}
+.gx-stmt tr.total td{border-bottom:0;border-top:2px solid var(--ink);font:700 18px/24px var(--font-display);padding-top:8px}
+.gx-stmt .cr{color:var(--success-ink)}

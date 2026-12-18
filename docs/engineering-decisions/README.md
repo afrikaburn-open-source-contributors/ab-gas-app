@@ -6,7 +6,7 @@
 | **Doc status**         | Active                                                     |
 | **Normative language** | Descriptive only                                           |
 | **Requirement IDs**    | N/A — index; each record cites what it is constrained by   |
-| **Owner / Updated**    | Repo maintainers, 2026-12-13                               |
+| **Owner / Updated**    | Repo maintainers, 2026-12-17                               |
 
 This folder records **engineering** decisions: how the app is built. Stack, hosting,
 libraries, subsystem design, delivery tactics.
@@ -46,6 +46,8 @@ When `ENG-001` is accepted, the same pull request (or the next) adds:
 | --- | --- | --- | --- |
 | 001 | Stack and hosting (reserved, not yet written) | — | — |
 | [002](eng-002-accepted-sign-in-and-camp-data-from-the-contributors-app.md) | Sign-in and camp data come from the Contributors App | accepted | 2026-12-13 |
+| [003](eng-003-proposed-a-clickable-demo-on-github-pages.md) | A clickable demo for the product owners, hosted on GitHub Pages | proposed | 2026-12-17 |
+| [004](eng-004-proposed-product-owner-feedback-through-firebase.md) | Product owner feedback from the demo, through Firebase, as GitHub issues | proposed | 2026-12-17 |
 
 ## Template
 
@@ -71,3 +73,6 @@ Related: <requirement IDs, decision records, specifications>
 | ID | Title | Status |
 | --- | --- | --- |
 | ENG-001 | Stack and hosting | _not yet written_ |
+| ENG-002 | Sign-in and camp data come from the Contributors App | accepted |
+| ENG-003 | A clickable demo for the product owners, hosted on GitHub Pages | proposed |
+| ENG-004 | Product owner feedback from the demo, through Firebase, as GitHub issues | proposed |
