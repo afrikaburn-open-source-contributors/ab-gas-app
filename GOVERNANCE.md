@@ -101,8 +101,8 @@ rules to administrators.
 The only thing this repository deploys is the clickable demo, to GitHub Pages, once a
 maintainer turns Pages on; it holds no secrets and no real data. Its feedback backend
 ([ENG-004](docs/engineering-decisions/eng-004-proposed-product-owner-feedback-through-firebase.md)),
-once set up, has a Firebase project and a GitHub App key of its own, and they are held
-like any other secret. When the app is deployed (hosting, database, email provider,
+once set up, has a Firebase project of its own and its own key on the GitHub App it shares
+with the Container App demo, and they are held like any other secret. When the app is deployed (hosting, database, email provider,
 domains, API keys), **at least two maintainers must be able to
 recover each item**, and who holds what is recorded in [`MAINTAINERS.md`](MAINTAINERS.md),
 never in code comments or chat.

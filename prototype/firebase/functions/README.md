@@ -59,9 +59,9 @@ Three secrets, held in Cloud Secret Manager, never in this repository:
 
 | Secret | What it is |
 | --- | --- |
-| `GITHUB_APP_ID` | The GitHub App's App ID (or client ID). |
-| `GITHUB_APP_PRIVATE_KEY` | The App's private key, the whole `.pem` file. |
-| `GITHUB_APP_INSTALLATION_ID` | The number at the end of the installation's settings URL. |
+| `GITHUB_APP_ID` | The GitHub App's App ID (or client ID), the same as the Container App demo's. |
+| `GITHUB_APP_PRIVATE_KEY` | A private key generated on the App for this project, the whole `.pem` file. Never the Container App demo's key. |
+| `GITHUB_APP_INSTALLATION_ID` | The number at the end of the installation's settings URL, the same as the Container App demo's. |
 
 Two parameters, with defaults that suit this repository:
 
@@ -75,14 +75,19 @@ the Firestore database.
 
 ### The GitHub App
 
+Both demos share the Container App demo's GitHub App (ENG-004).
+
 - Repository permissions: **Issues: read and write**, **Metadata: read**. Nothing else.
 - Webhooks: off.
-- Installed only on `afrikaburn-open-source-contributors/ab-gas-app`.
-- The labels in the table above must exist in the repository.
+- Its installation covers `afrikaburn-open-source-contributors/ab-container-app` and
+  `afrikaburn-open-source-contributors/ab-gas-app`, and nothing else.
+- This project has a private key of its own on the App, so it can be revoked without
+  touching the Container App demo.
+- The labels in the table above must exist in this repository.
 
-Even so, each token the function asks GitHub for is narrowed to this one repository and
-to those two permissions ([`src/github.ts`](src/github.ts)), so the App being given more
-later does not give the function more.
+Each token the function asks GitHub for is narrowed to this one repository and to those
+two permissions ([`src/github.ts`](src/github.ts)), so the installation covering the other
+demo's repository, or the App being given more later, does not give the function more.
 
 ### Its service account (optional)
 

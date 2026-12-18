@@ -30,8 +30,8 @@ the product owners' decisions, and build the app.
 | --- | --- | --- |
 | Clickable demo on GitHub Pages | Maintainers with admin on this repository | Built by `.github/workflows/pages.yml`; no secrets, no real data |
 
-The demo's feedback backend, the Firebase project `ab-gas-demo` and its GitHub App, is
-added here when a maintainer creates it
+The demo's feedback backend, the Firebase project `ab-gas-demo` and its key on the GitHub
+App it shares with the Container App demo, is added here when a maintainer creates it
 ([ENG-004](docs/engineering-decisions/eng-004-proposed-product-owner-feedback-through-firebase.md)
 §Follow-up).
 

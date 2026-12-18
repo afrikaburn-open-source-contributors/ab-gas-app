@@ -69,11 +69,14 @@ site can be read by anyone.
 - **App Check (reCAPTCHA v3)** limits writes to the real demo site. It is registered and
   enforced **before** the demo is given the Firebase settings (§Follow-up), so the
   project never accepts writes from scripts while the settings are public.
-- **The GitHub credential is a GitHub App, held only by the function.** Its permissions are
-  Issues (read and write) and Metadata (read), installed on this repository only, with no
-  webhooks. Its key lives in Google Secret Manager. Each token the function asks for is
-  narrowed again to this repository and those two permissions. The function signs the
-  App's token with Node's own `crypto`, so there is no GitHub client library.
+- **The GitHub credential is the Container App demo's GitHub App, held only by the
+  function.** Its permissions are Issues (read and write) and Metadata (read), with no
+  webhooks, and its installation is extended to this repository, so the organisation looks
+  after one App for both demos. This project gets a private key of its own for the App,
+  kept in Google Secret Manager, so either demo's key can be revoked without breaking the
+  other. Each token the function asks for is narrowed to this repository and those two
+  permissions. The function signs the App's token with Node's own `crypto`, so there is no
+  GitHub client library.
 - **Nothing a sender typed is rendered.** The issue is public and its contents come from
   anyone, so the note and the proposal go in fenced code blocks, every other field in
   inline code, and the title has its `@`-mentions, `#` references and links broken. No
@@ -113,8 +116,13 @@ site can be read by anyone.
   feedback through Firebase the same way, so the maintainers look after one pattern for
   both demos.
 - **Sharing the Container App demo's Firebase project.** Fewer projects to look after, but
-  one function would file issues on two repositories, one key would reach both, and one
-  demo's spam would use up the other's daily cap and storage. Rejected: a project each.
+  one function would file issues on two repositories and one demo's spam would use up the
+  other's daily cap and storage. Rejected: a project each, sharing only the GitHub App.
+- **A GitHub App of its own**, installed on this repository only. A key could then reach
+  nothing but this repository, but the organisation would look after two Apps that do the
+  same job. Rejected: both demos use one App, each with its own key, and each function
+  narrows every token to its own repository. The cost is that a leaked key could ask for a
+  token on either repository, for issues only, until it is revoked.
 - **A scheduled GitHub Actions job** that reads new feedback from Firestore and files the
   issues. It would avoid the function and its billing, but needs Google credentials in
   the repository's Actions settings and makes product owners wait.
@@ -161,14 +169,15 @@ site can be read by anyone.
 Once this is accepted, a maintainer does the following, in this order (the demo gets the
 Firebase settings last, so nothing is open to the public before it is protected):
 
-1. **Creates the GitHub App** on the organisation: Issues read and write, Metadata read, no
-   webhooks; installs it on `afrikaburn-open-source-contributors/ab-gas-app` only; notes
-   its App ID and installation ID and generates a private key. Checks the labels the
-   function uses exist (`type: bug`, `type: feature`, `type: question`, `needs-decision`,
-   `needs-triage`).
+1. **Adds this repository to the Container App demo's GitHub App**: in the organisation's
+   settings, under the App's installation, adds `afrikaburn-open-source-contributors/ab-gas-app`
+   to the selected repositories. Notes the App ID and the installation ID (the same as the
+   Container App demo's), and generates a new private key on the App for this project.
+   Checks the labels the function uses exist (`type: bug`, `type: feature`,
+   `type: question`, `needs-decision`, `needs-triage`).
 2. **Sets the function's secrets** (`firebase functions:secrets:set` for `GITHUB_APP_ID`,
-   `GITHUB_APP_INSTALLATION_ID` and `GITHUB_APP_PRIVATE_KEY`), then deletes the downloaded
-   key.
+   `GITHUB_APP_INSTALLATION_ID` and the new `GITHUB_APP_PRIVATE_KEY`), then deletes the
+   downloaded key.
 3. **Deploys the rules and the functions** to `ab-gas-demo` from `prototype/firebase/`
    (see [its README](../../prototype/firebase/README.md)). The first deploy asks to let
    the Storage rules read Firestore; say yes.

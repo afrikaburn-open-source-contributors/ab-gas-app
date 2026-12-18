@@ -95,8 +95,9 @@ not an empty map, when an upload sets no custom metadata, so the rules check for
 App Check, which keeps out requests that don't come from the demo, is switched on in the
 Firebase console. The rules can't check it.
 
-The whole setup, in the order that keeps the project closed until it is protected (the
-GitHub App, the secrets, this deploy, a budget alert, App Check, and last the
-`NEXT_PUBLIC_FIREBASE_*` repository variables), is in
+The whole setup, in the order that keeps the project closed until it is protected (adding
+this repository to the GitHub App shared with the Container App demo, the secrets, this
+deploy, a budget alert, App Check, and last the `NEXT_PUBLIC_FIREBASE_*` repository
+variables), is in
 [ENG-004](../../docs/engineering-decisions/eng-004-proposed-product-owner-feedback-through-firebase.md)
 §Follow-up.
