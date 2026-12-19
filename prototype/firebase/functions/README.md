@@ -103,10 +103,10 @@ demo whose project holds nothing else.
 
 ```bash
 cd prototype/firebase
-npx firebase-tools@15.39.0 functions:secrets:set GITHUB_APP_ID
-npx firebase-tools@15.39.0 functions:secrets:set GITHUB_APP_PRIVATE_KEY --data-file path/to/app.private-key.pem
-npx firebase-tools@15.39.0 functions:secrets:set GITHUB_APP_INSTALLATION_ID
-npx firebase-tools@15.39.0 deploy --only functions
+npx firebase-tools@15.40.0 functions:secrets:set GITHUB_APP_ID
+npx firebase-tools@15.40.0 functions:secrets:set GITHUB_APP_PRIVATE_KEY --data-file path/to/app.private-key.pem
+npx firebase-tools@15.40.0 functions:secrets:set GITHUB_APP_INSTALLATION_ID
+npx firebase-tools@15.40.0 deploy --only functions
 ```
 
 `firebase.json` builds the function before deploying (`npm run build`, into `lib/`) and
