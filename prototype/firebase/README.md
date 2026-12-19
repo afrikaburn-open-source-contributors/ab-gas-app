@@ -36,7 +36,7 @@ the rules don't accept fails the tests.
 ## Testing the rules
 
 Needs Node 22.6 or later, pnpm and Java 21 or later (the emulators are Java, and
-firebase-tools 15.39 needs 21). The first run downloads the emulators.
+firebase-tools 15.40 needs 21). The first run downloads the emulators.
 
 ```bash
 cd prototype/firebase
@@ -72,7 +72,7 @@ A maintainer's step, done by hand from this folder after the change is merged.
 `.firebaserc` points at `ab-gas-demo`, so every command here acts on that project:
 
 ```bash
-npx firebase-tools@15.39.0 deploy --only firestore:rules,storage
+npx firebase-tools@15.40.0 deploy --only firestore:rules,storage
 ```
 
 Deploy the functions in the same sitting ([`functions/README.md`](functions/README.md)):
