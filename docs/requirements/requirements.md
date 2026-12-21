@@ -102,7 +102,7 @@ Source: [`01-overview.md`](scope/01-overview.md) §The year at a glance. Dates a
 - **YEAR-004** **Compound:** Gas24 delivers to the compound; the crew receives the loads and scans them in against the manifest (⚠ RQ5: the tags have no QR code; each cylinder is tracked by its tag label, [decision 039](decisions-record/decision-039-accepted-every-cylinder-is-tracked-by-its-tag.md)).
 - **YEAR-005** **Event:** camps receive deliveries in their daily numbers and sign for handovers; the Camp Lead changes the next day's numbers at the wifi box ([decision 015](decisions-record/decision-015-accepted-no-top-ups-the-order-is-held-at-the-compound-and-the-camp-sets-its-daily-numbers.md)). Fuel Management runs the day board: release lists, runs, requests, issues.
 - **YEAR-006** **Close:** final collection of every cylinder, a compound count, and the handover back to Gas24, which counts what came back and confirms seals.
-- **YEAR-007** **Settle:** each camp gets its statement (refund, credit or amount due). Gas24 signs off statements, refunds and holds credit. Fuel Management chases missing cylinders until the return deadline. (⚠ G12)
+- **YEAR-007** **Settle:** each camp gets its statement (refund, credit or amount due), and a full invoice from Gas24 ([decision 031](decisions-record/decision-031-accepted-gas24-sends-every-camp-a-full-invoice-after-the-event.md)). Gas24 signs off statements, refunds and holds credit. Fuel Management chases missing cylinders until the return deadline. (⚠ G12)
 
 # 5. Hard constraints ❌
 
