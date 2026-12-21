@@ -96,7 +96,7 @@ Every requirement ID in [`requirements.md`](requirements.md), one row each. Gene
 | BRIEF-004 | **Unused sealed gas is credited back, less a 15% handling fee.** Seal state is recorded at collection and confirmed by Gas24. _(B4)_ |
 | BRIEF-005 | **Camps choose a refund or a credit carried to next year.** The credit survives the edition. _(B5)_ (⚠ G12: Graeme answered that credit expires "after 0 years" and is refunded automatically if the camp doesn't order.) |
 | BRIEF-006 | **Orders can be changed until the lock date.** After that only Fuel Management can approve changes, and every change is logged. _(B6)_ (⚠ RQ4) |
-| BRIEF-007 | **Every cylinder is tagged** with the camp code and its number, e.g. "DHA 3/6". _(B7)_ |
+| BRIEF-007 | **Every cylinder is tagged** with the camp code and its number, e.g. "DHA 3/6". _(B7)_ The tag also shows the camp's name, address and ERF, the gas, the size and the Gas Lead's name ([decision 038](decisions-record/decision-038-accepted-what-each-cylinder-tag-shows.md)). |
 | BRIEF-008 | **Fuel Management delivers from the compound**, in slots with daily cut-offs, and collects empties. Camps sign for handovers. _(B8)_ |
 
 ---

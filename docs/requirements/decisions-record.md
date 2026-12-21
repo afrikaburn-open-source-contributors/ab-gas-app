@@ -51,6 +51,7 @@ replaced the working answer with a different rule, recorded as a new decision.
 | [029](decisions-record/decision-029-proposed-the-app-waits-for-the-contributors-app-link.md) | The app waits for the Contributors App link | proposed | 2026-12-14 | G19 |
 | [030](decisions-record/decision-030-proposed-key-dates-for-2027.md) | Key dates for 2027 | proposed | 2026-12-14 | G14 |
 | [031](decisions-record/decision-031-accepted-gas24-sends-every-camp-a-full-invoice-after-the-event.md) | Gas24 sends every camp a full invoice after the event | accepted | 2026-12-20 | — |
+| [038](decisions-record/decision-038-accepted-what-each-cylinder-tag-shows.md) | What each cylinder tag shows | accepted | 2026-12-20 | B7 |
 | [039](decisions-record/decision-039-accepted-every-cylinder-is-tracked-by-its-tag.md) | Every cylinder is tracked by its tag | accepted | 2026-12-20 | — |
 
 ## Open questions
