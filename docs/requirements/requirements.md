@@ -96,7 +96,7 @@ Source: [`01-overview.md`](scope/01-overview.md) §Users and roles
 
 Source: [`01-overview.md`](scope/01-overview.md) §The year at a glance. Dates are examples until ⚠ G14.
 
-- **YEAR-001** **Setup:** Fuel Management sets products and deposits from Gas24's price list, the 100 kg limit, slots, cut-offs and dates, then opens ordering. Gas24 confirms the price list.
+- **YEAR-001** **Setup:** Fuel Management sets products and deposits from Gas24's price list, the 100 kg limit, slots, cut-offs and dates, then opens ordering. Gas24 confirms the price list. (⚠ RQ9: [decision 036](decisions-record/decision-036-proposed-gas24-keeps-its-own-prices-in-the-app.md), proposed, has Gas24 enter and change its own prices.)
 - **YEAR-002** **Ordering:** camps enter details, the Camp Gas Lead and refund preference, order, plan deliveries and pay. Fuel Management watches orders and demand by slot. Gas24 marks payments and issues invoices.
 - **YEAR-003** **Locked:** Fuel Management locks orders, approves changes and chases unpaid orders. Camps see their order and its tags and pay by the payment deadline. Gas24 prints tags, prepares cylinders and plans loads to the compound.
 - **YEAR-004** **Compound:** Gas24 delivers to the compound; the crew receives the loads and scans them in against the manifest (⚠ RQ5: the tags have no QR code).

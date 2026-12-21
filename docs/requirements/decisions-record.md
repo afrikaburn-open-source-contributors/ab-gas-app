@@ -50,6 +50,7 @@ replaced the working answer with a different rule, recorded as a new decision.
 | [028](decisions-record/decision-028-proposed-one-gas24-load-12-to-24-hours-before-the-first-delivery.md) | One Gas24 load, 12 to 24 hours before the first delivery | proposed | 2026-12-14 | G5 |
 | [029](decisions-record/decision-029-proposed-the-app-waits-for-the-contributors-app-link.md) | The app waits for the Contributors App link | proposed | 2026-12-14 | G19 |
 | [030](decisions-record/decision-030-proposed-key-dates-for-2027.md) | Key dates for 2027 | proposed | 2026-12-14 | G14 |
+| [036](decisions-record/decision-036-proposed-gas24-keeps-its-own-prices-in-the-app.md) | Gas24 keeps its own prices in the app | proposed | 2026-12-20 | — |
 
 ## Open questions
 
@@ -74,6 +75,7 @@ pack's [`DECISIONS.md`](scope/DECISIONS.md).
 | RQ4 | **Can an order change after it is placed?** Graeme's note on form 1, 1.4: amounts can't be changed once ordered. BRIEF-006 lets orders change until the lock date. Raised in this repository | Product owners | — | BRIEF-006 |
 | RQ5 | **What the crew scans.** Tags have no QR code ([decision 007](decisions-record/decision-007-accepted-tie-on-tags-printed-by-gas24-with-spares-and-no-qr-code.md)), but the pack has the crew scan cylinders at loading, at handover and at the compound. Raised in this repository | Gas24 + Fuel Management | — | YEAR-004, RULE-003, OFFLINE-013, PERF-003 |
 | RQ6 | **Extra Gas24 stock given to a camp:** the camp signs, Fuel Management adds it, and Gas24 invoices it separately. Graeme wants this confirmed with Gas24 and discussed in a meeting ([decision 015](decisions-record/decision-015-accepted-no-top-ups-the-order-is-held-at-the-compound-and-the-camp-sets-its-daily-numbers.md)) | Gas24 / product owners | — | RULE-005 |
+| RQ9 | **Who sets prices:** Graeme's demo feedback of 2026-12-20 has Gas24 change its own prices in the app. Does anyone else approve them, and can they change after ordering opens? Raised in this repository | Graeme / Gas24 | [decision 036](decisions-record/decision-036-proposed-gas24-keeps-its-own-prices-in-the-app.md) (proposed, awaiting Graeme) | YEAR-001, RULE-004 |
 | L1 | **Licence** for this repository (not a product question, but the product owners are asked). None chosen yet | Product owners | — | — |
 
 ## Where the older documents disagree
