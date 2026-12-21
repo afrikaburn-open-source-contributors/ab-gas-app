@@ -45,7 +45,7 @@ and is meant to sit on the same shared platform as the Container App (S2).
 
 - **GOAL-001** Camps order and pay for their gas in one pass before the event, see an itemised price, and know when the first delivery comes.
 - **GOAL-002** No camp goes over 100 kg, and Fuel Management can show it.
-- **GOAL-003** Every cylinder can be found: where it is, who has it, and what state it is in.
+- **GOAL-003** Every cylinder can be found: where it is, who has it, and what state it is in. Each one is tracked by its tag label, from delivery to its return ([decision 039](decisions-record/decision-039-accepted-every-cylinder-is-tracked-by-its-tag.md)).
 - **GOAL-004** Deliveries and collections work with **no signal**, and nothing gets lost.
 - **GOAL-005** After the event every camp gets a correct statement within days, and deposits, credits and refunds follow from it without spreadsheets.
 - **GOAL-006** Gas24 sees exactly what to prepare, what has been paid, and what came back.
@@ -99,7 +99,7 @@ Source: [`01-overview.md`](scope/01-overview.md) §The year at a glance. Dates a
 - **YEAR-001** **Setup:** Fuel Management sets products and deposits from Gas24's price list, the 100 kg limit, slots, cut-offs and dates, then opens ordering. Gas24 confirms the price list.
 - **YEAR-002** **Ordering:** camps enter details, the Camp Gas Lead and refund preference, order, plan deliveries and pay. Fuel Management watches orders and demand by slot. Gas24 marks payments and issues invoices.
 - **YEAR-003** **Locked:** Fuel Management locks orders, approves changes and chases unpaid orders. Camps see their order and its tags and pay by the payment deadline. Gas24 prints tags, prepares cylinders and plans loads to the compound.
-- **YEAR-004** **Compound:** Gas24 delivers to the compound; the crew receives the loads and scans them in against the manifest (⚠ RQ5: the tags have no QR code).
+- **YEAR-004** **Compound:** Gas24 delivers to the compound; the crew receives the loads and scans them in against the manifest (⚠ RQ5: the tags have no QR code; each cylinder is tracked by its tag label, [decision 039](decisions-record/decision-039-accepted-every-cylinder-is-tracked-by-its-tag.md)).
 - **YEAR-005** **Event:** camps receive deliveries in their daily numbers and sign for handovers; the Camp Lead changes the next day's numbers at the wifi box ([decision 015](decisions-record/decision-015-accepted-no-top-ups-the-order-is-held-at-the-compound-and-the-camp-sets-its-daily-numbers.md)). Fuel Management runs the day board: release lists, runs, requests, issues.
 - **YEAR-006** **Close:** final collection of every cylinder, a compound count, and the handover back to Gas24, which counts what came back and confirms seals.
 - **YEAR-007** **Settle:** each camp gets its statement (refund, credit or amount due), and a full invoice from Gas24 ([decision 031](decisions-record/decision-031-accepted-gas24-sends-every-camp-a-full-invoice-after-the-event.md)). Gas24 signs off statements, refunds and holds credit. Fuel Management chases missing cylinders until the return deadline. (⚠ G12)

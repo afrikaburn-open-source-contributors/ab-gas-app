@@ -12,6 +12,7 @@ Parent: [Requirements](requirements.md)
 | 2026-12-15 | Graeme's product answers of 14 December 2026: no top-ups, own cylinders count, the 100 kg limit always blocks, signing, staff roles, the compound has no connection | GOAL-004, SCOPE-005, SCOPE-007, SCOPE-011 (removed), SCOPE-012, SCOPE-015, ROLE-001, ROLE-002, ROLE-003, ROLE-007, ROLE-008, ROLE-009, YEAR-004, YEAR-005, YEAR-007, CON-001, CON-004, CON-005, BRIEF-002, BRIEF-005, BRIEF-006, RULE-002, RULE-003, ACCESS-003, ACCESS-004, ACCESS-005, ACCESS-006, ACCESS-007, OFFLINE-013, PRIV-002, MONEY-007, PERF-003, SAFETY-001 |
 | 2026-12-21 | Gas24 sends every camp a full invoice after the event | YEAR-007 |
 | 2026-12-21 | What each cylinder tag shows | BRIEF-007 |
+| 2026-12-21 | Every cylinder is tracked by its tag | GOAL-003, YEAR-004 |
 
 ## 2026-12-13 — First requirements from the v1.0 scope pack
 Recorded by: Beyers (maintainer)
@@ -70,3 +71,15 @@ Related: [decision 038](decisions-record/decision-038-accepted-what-each-cylinde
 
 ### Why
 - Graeme listed what Gas24 prints on each tag. It adds the Gas Lead's name to the pack's tag, and keeps the address and the ERF apart.
+
+## 2026-12-21 — Every cylinder is tracked by its tag
+Recorded by: Beyers (maintainer)
+Decided by: Graeme (Container and Gas project lead), feedback from the clickable demo, [issue #22](https://github.com/afrikaburn-open-source-contributors/ab-gas-app/issues/22), 2026-12-20
+Related: [decision 039](decisions-record/decision-039-accepted-every-cylinder-is-tracked-by-its-tag.md), RQ5
+
+### What changed
+- GOAL-003: each cylinder is tracked by its tag label, from delivery to its return.
+- YEAR-004: RQ5's flag says the crew records cylinders by their tag label.
+
+### Why
+- Graeme's feedback asks for every cylinder's whereabouts to be kept by its label, offline at the camp. It confirms GOAL-003 and partly answers RQ5.
