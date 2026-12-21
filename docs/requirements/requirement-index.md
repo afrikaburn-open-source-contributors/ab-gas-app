@@ -26,7 +26,7 @@ Every requirement ID in [`requirements.md`](requirements.md), one row each. Gene
 | ID | Requirement |
 | --- | --- |
 | SCOPE-001 | Fuel Management setting up the year: products, prices, deposits, the 100 kg limit, delivery slots and cut-offs. |
-| SCOPE-002 | Camps ordering and paying Gas24 before the event. |
+| SCOPE-002 | Camps ordering and paying Gas24 before the event. (⚠ RQ10: [decision 037](decisions-record/decision-037-proposed-every-order-includes-a-gas-safety-plan.md), proposed, adds a gas safety plan, with photos, to every order.) |
 | SCOPE-003 | Locking orders and producing the cylinder tags Gas24 prints. |
 | SCOPE-004 | Receiving Gas24's stock at the compound. |
 | SCOPE-005 | Daily deliveries in each camp's daily numbers, collecting empties on the same visit, with offline tools for the crew and the camp ([decision 015](decisions-record/decision-015-accepted-no-top-ups-the-order-is-held-at-the-compound-and-the-camp-sets-its-daily-numbers.md)). |
@@ -155,7 +155,7 @@ Every requirement ID in [`requirements.md`](requirements.md), one row each. Gene
 
 | ID | Requirement |
 | --- | --- |
-| PRIV-001 | Collect only name, email and phone, plus sign-off images. No ID numbers. **No card details, ever.** |
+| PRIV-001 | Collect only name, email and phone, plus sign-off images. No ID numbers. **No card details, ever.** (⚠ RQ10: the gas safety plan's photos in [decision 037](decisions-record/decision-037-proposed-every-order-includes-a-gas-safety-plan.md), proposed, would add to this.) |
 | PRIV-002 | **Bank details:** only for an EFT refund, only at refund time, encrypted at rest, and deleted when the refund is marked paid or (**Proposed**) after 60 days. The audit log records that they were collected and deleted, never the details ([decision 005](decisions-record/decision-005-accepted-bank-details-only-at-refund-time.md)). |
 | PRIV-003 | Phone numbers are stored in international format, from any country. |
 | PRIV-004 | A phone number is visible to: the person, their camp's leads, Fuel Management, the crew (Camp Gas Leads only) and Gas24 (Camp Gas Lead only). |
