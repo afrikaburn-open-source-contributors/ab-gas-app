@@ -50,6 +50,7 @@ replaced the working answer with a different rule, recorded as a new decision.
 | [028](decisions-record/decision-028-proposed-one-gas24-load-12-to-24-hours-before-the-first-delivery.md) | One Gas24 load, 12 to 24 hours before the first delivery | proposed | 2026-12-14 | G5 |
 | [029](decisions-record/decision-029-proposed-the-app-waits-for-the-contributors-app-link.md) | The app waits for the Contributors App link | proposed | 2026-12-14 | G19 |
 | [030](decisions-record/decision-030-proposed-key-dates-for-2027.md) | Key dates for 2027 | proposed | 2026-12-14 | G14 |
+| [031](decisions-record/decision-031-accepted-gas24-sends-every-camp-a-full-invoice-after-the-event.md) | Gas24 sends every camp a full invoice after the event | accepted | 2026-12-20 | — |
 | [033](decisions-record/decision-033-proposed-the-100-kg-limit-is-a-storage-rule-not-an-order-limit.md) | The 100 kg limit is a storage rule on site, not an order limit | proposed | 2026-12-20 | B2 |
 | [034](decisions-record/decision-034-proposed-afrikaburn-signs-off-the-amount-of-every-order.md) | AfrikaBurn signs off the amount of every order | proposed | 2026-12-20 | — |
 
