@@ -10,6 +10,7 @@ Parent: [Requirements](requirements.md)
 | --- | --- | --- |
 | 2026-12-13 | First requirements, restated from the frozen v1.0 scope pack: goals, scope, users, the year, hard constraints, fixed rules, offline and non-functional rules | All |
 | 2026-12-15 | Graeme's product answers of 14 December 2026: no top-ups, own cylinders count, the 100 kg limit always blocks, signing, staff roles, the compound has no connection | GOAL-004, SCOPE-005, SCOPE-007, SCOPE-011 (removed), SCOPE-012, SCOPE-015, ROLE-001, ROLE-002, ROLE-003, ROLE-007, ROLE-008, ROLE-009, YEAR-004, YEAR-005, YEAR-007, CON-001, CON-004, CON-005, BRIEF-002, BRIEF-005, BRIEF-006, RULE-002, RULE-003, ACCESS-003, ACCESS-004, ACCESS-005, ACCESS-006, ACCESS-007, OFFLINE-013, PRIV-002, MONEY-007, PERF-003, SAFETY-001 |
+| 2026-12-21 | Every cylinder is tracked by its tag | GOAL-003, YEAR-004 |
 
 ## 2026-12-13 — First requirements from the v1.0 scope pack
 Recorded by: Beyers (maintainer)
@@ -47,3 +48,14 @@ Related: [decision 003](decisions-record/decision-003-accepted-how-the-100-kg-li
 - Graeme answered the pack's working answers W1 to W12 and open questions G2, G3, G4, G6, G8 to G11, G13, G15, G16, G18, G20, G21, S3, RQ1 and RQ2. Each answer is a decision record; these are the requirements those decisions change.
 - His answers to G5, G7, G14 and G19 are recorded as proposed decisions and change no requirement yet: three ask for confirmation, and G14's event dates conflict with its other dates.
 
+## 2026-12-21 — Every cylinder is tracked by its tag
+Recorded by: Beyers (maintainer)
+Decided by: Graeme (Container and Gas project lead), feedback from the clickable demo, [issue #22](https://github.com/afrikaburn-open-source-contributors/ab-gas-app/issues/22), 2026-12-20
+Related: [decision 039](decisions-record/decision-039-accepted-every-cylinder-is-tracked-by-its-tag.md), RQ5
+
+### What changed
+- GOAL-003: each cylinder is tracked by its tag label, from delivery to its return.
+- YEAR-004: RQ5's flag says the crew records cylinders by their tag label.
+
+### Why
+- Graeme's feedback asks for every cylinder's whereabouts to be kept by its label, offline at the camp. It confirms GOAL-003 and partly answers RQ5.
