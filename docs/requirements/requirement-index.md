@@ -55,7 +55,7 @@ Every requirement ID in [`requirements.md`](requirements.md), one row each. Gene
 | ROLE-006 | **AfrikaBurn admin**: users and roles, and corrections with an audit trail. |
 | ROLE-007 | **Read-only staff**: people who can see everything except bank details (ACCESS-004) and change nothing, such as the project lead, administrators and AfrikaBurn staff ([decision 022](decisions-record/decision-022-accepted-afrikaburn-staff-get-read-only-and-finance-roles.md)). |
 | ROLE-008 | **AfrikaBurn finance**: a finance role held by the same kinds of people, the same as in the Container App, and separate from Gas24's finance role (ROLE-005). What it can see and change is still open ([decision 022](decisions-record/decision-022-accepted-afrikaburn-staff-get-read-only-and-finance-roles.md)). |
-| ROLE-009 | **AfrikaBurn approver**: approves gas purchases ([decision 025](decisions-record/decision-025-accepted-afrikaburn-approves-gas-purchases.md)). What the approval covers is still open. |
+| ROLE-009 | **AfrikaBurn approver**: approves gas purchases ([decision 025](decisions-record/decision-025-accepted-afrikaburn-approves-gas-purchases.md)). What the approval covers is still open (⚠ RQ8: [decision 034](decisions-record/decision-034-proposed-afrikaburn-signs-off-the-amount-of-every-order.md), proposed, has AfrikaBurn sign off the amount of every order). |
 
 ---
 
@@ -79,7 +79,7 @@ Every requirement ID in [`requirements.md`](requirements.md), one row each. Gene
 | --- | --- |
 | CON-001 | **No signal on site.** Only the central wifi box has a connection during the event; the compound has none ([decision 023](decisions-record/decision-023-accepted-the-compound-has-no-connection-the-crew-syncs-at-the-central-wifi-box.md)). The crew app and the camp's on-site view work offline and queue everything until they reach a connection. |
 | CON-002 | **The platform never holds money** (BRIEF-001). |
-| CON-003 | **100 kg per camp at all times** (BRIEF-002). It is a safety rule, so the app enforces it rather than warns. |
+| CON-003 | **100 kg per camp at all times** (BRIEF-002). It is a safety rule, so the app enforces it rather than warns. (⚠ RQ7: [decision 033](decisions-record/decision-033-proposed-the-100-kg-limit-is-a-storage-rule-not-an-order-limit.md), proposed.) |
 | CON-004 | **Gas24 is an outside company.** It sees only its own business: orders, payments, tags, returns, statements. It sees no camp member's details beyond the Camp Gas Lead's name and number and the Camp Lead's name and email ([decision 020](decisions-record/decision-020-accepted-gas24-also-sees-the-camp-lead-s-name-and-email.md)). |
 | CON-005 | **POPIA:** collect as little personal data as possible. No card details, ever. Bank details only when needed, and only for Gas24 finance (W3: [decision 005](decisions-record/decision-005-accepted-bank-details-only-at-refund-time.md)). |
 | CON-006 | **Volunteer-run:** low running costs, simple operations, and paper must still work as a fallback. |
@@ -91,7 +91,7 @@ Every requirement ID in [`requirements.md`](requirements.md), one row each. Gene
 | ID | Requirement |
 | --- | --- |
 | BRIEF-001 | **Gas24 is paid directly.** Camps pay through Gas24's gateway or by EFT to Gas24. The platform never holds money; it records payments, statuses and references, and Gas24 makes refunds. _(B1)_ |
-| BRIEF-002 | **No camp may hold more than 100 kg of gas at any time.** Checked when ordering and by the crew at every stop; it blocks, never only warns ([decision 019](decisions-record/decision-019-accepted-the-100-kg-limit-blocks-at-every-point.md)). How it is counted: [decision 003](decisions-record/decision-003-accepted-how-the-100-kg-limit-is-counted.md). Whether a change to a camp's daily numbers is also checked is still open ([decision 015](decisions-record/decision-015-accepted-no-top-ups-the-order-is-held-at-the-compound-and-the-camp-sets-its-daily-numbers.md) follow-up). _(B2)_ |
+| BRIEF-002 | **No camp may hold more than 100 kg of gas at any time.** Checked when ordering and by the crew at every stop; it blocks, never only warns ([decision 019](decisions-record/decision-019-accepted-the-100-kg-limit-blocks-at-every-point.md)). How it is counted: [decision 003](decisions-record/decision-003-accepted-how-the-100-kg-limit-is-counted.md). Whether a change to a camp's daily numbers is also checked is still open ([decision 015](decisions-record/decision-015-accepted-no-top-ups-the-order-is-held-at-the-compound-and-the-camp-sets-its-daily-numbers.md) follow-up). _(B2)_ (⚠ RQ7: [decision 033](decisions-record/decision-033-proposed-the-100-kg-limit-is-a-storage-rule-not-an-order-limit.md), proposed, makes the limit a storage rule on site, not an order limit.) |
 | BRIEF-003 | **Every cylinder carries a deposit**, refunded when the cylinder goes back to Gas24. _(B3)_ |
 | BRIEF-004 | **Unused sealed gas is credited back, less a 15% handling fee.** Seal state is recorded at collection and confirmed by Gas24. _(B4)_ |
 | BRIEF-005 | **Camps choose a refund or a credit carried to next year.** The credit survives the edition. _(B5)_ (⚠ G12: Graeme answered that credit expires "after 0 years" and is refunded automatically if the camp doesn't order.) |
@@ -191,7 +191,7 @@ Every requirement ID in [`requirements.md`](requirements.md), one row each. Gene
 
 | ID | Requirement |
 | --- | --- |
-| SAFETY-001 | "The 100 kg rule is enforced, not advised (B2), at every point in [`02`](scope/02-data-model.md)." It blocks at every point, including loading and receiving a request ([decision 019](decisions-record/decision-019-accepted-the-100-kg-limit-blocks-at-every-point.md)). The crew cannot hand over cylinders that would take a camp over the limit; they raise an exception instead (K4). |
+| SAFETY-001 | "The 100 kg rule is enforced, not advised (B2), at every point in [`02`](scope/02-data-model.md)." It blocks at every point, including loading and receiving a request ([decision 019](decisions-record/decision-019-accepted-the-100-kg-limit-blocks-at-every-point.md)). The crew cannot hand over cylinders that would take a camp over the limit; they raise an exception instead (K4). (⚠ RQ7: [decision 033](decisions-record/decision-033-proposed-the-100-kg-limit-is-a-storage-rule-not-an-order-limit.md), proposed.) |
 | SAFETY-002 | A report of a leaking cylinder always shows the emergency instruction first. |
 | SAFETY-003 | Damaged cylinders cannot be loaded. |
 | SAFETY-004 | Weights are the cylinder's **nominal** size in kg, never a measured weight. |
