@@ -14,7 +14,7 @@ Every requirement ID in [`requirements.md`](requirements.md), one row each. Gene
 | --- | --- |
 | GOAL-001 | Camps order and pay for their gas in one pass before the event, see an itemised price, and know when the first delivery comes. |
 | GOAL-002 | No camp goes over 100 kg, and Fuel Management can show it. |
-| GOAL-003 | Every cylinder can be found: where it is, who has it, and what state it is in. |
+| GOAL-003 | Every cylinder can be found: where it is, who has it, and what state it is in. Each one is tracked by its tag label, from delivery to its return ([decision 039](decisions-record/decision-039-accepted-every-cylinder-is-tracked-by-its-tag.md)). |
 | GOAL-004 | Deliveries and collections work with **no signal**, and nothing gets lost. |
 | GOAL-005 | After the event every camp gets a correct statement within days, and deposits, credits and refunds follow from it without spreadsheets. |
 | GOAL-006 | Gas24 sees exactly what to prepare, what has been paid, and what came back. |
@@ -66,7 +66,7 @@ Every requirement ID in [`requirements.md`](requirements.md), one row each. Gene
 | YEAR-001 | **Setup:** Fuel Management sets products and deposits from Gas24's price list, the 100 kg limit, slots, cut-offs and dates, then opens ordering. Gas24 confirms the price list. (⚠ RQ9: [decision 036](decisions-record/decision-036-proposed-gas24-keeps-its-own-prices-in-the-app.md), proposed, has Gas24 enter and change its own prices.) |
 | YEAR-002 | **Ordering:** camps enter details, the Camp Gas Lead and refund preference, order, plan deliveries and pay. Fuel Management watches orders and demand by slot. Gas24 marks payments and issues invoices. |
 | YEAR-003 | **Locked:** Fuel Management locks orders, approves changes and chases unpaid orders. Camps see their order and its tags and pay by the payment deadline. Gas24 prints tags, prepares cylinders and plans loads to the compound. |
-| YEAR-004 | **Compound:** Gas24 delivers to the compound; the crew receives the loads and scans them in against the manifest (⚠ RQ5: the tags have no QR code). |
+| YEAR-004 | **Compound:** Gas24 delivers to the compound; the crew receives the loads and scans them in against the manifest (⚠ RQ5: the tags have no QR code; each cylinder is tracked by its tag label, [decision 039](decisions-record/decision-039-accepted-every-cylinder-is-tracked-by-its-tag.md)). |
 | YEAR-005 | **Event:** camps receive deliveries in their daily numbers and sign for handovers; the Camp Lead changes the next day's numbers at the wifi box ([decision 015](decisions-record/decision-015-accepted-no-top-ups-the-order-is-held-at-the-compound-and-the-camp-sets-its-daily-numbers.md)). Fuel Management runs the day board: release lists, runs, requests, issues. |
 | YEAR-006 | **Close:** final collection of every cylinder, a compound count, and the handover back to Gas24, which counts what came back and confirms seals. |
 | YEAR-007 | **Settle:** each camp gets its statement (refund, credit or amount due), and a full invoice from Gas24 ([decision 031](decisions-record/decision-031-accepted-gas24-sends-every-camp-a-full-invoice-after-the-event.md)). Gas24 signs off statements, refunds and holds credit. Fuel Management chases missing cylinders until the return deadline. (⚠ G12) |
@@ -96,7 +96,7 @@ Every requirement ID in [`requirements.md`](requirements.md), one row each. Gene
 | BRIEF-004 | **Unused sealed gas is credited back, less a 15% handling fee.** Seal state is recorded at collection and confirmed by Gas24. _(B4)_ |
 | BRIEF-005 | **Camps choose a refund or a credit carried to next year.** The credit survives the edition. _(B5)_ (⚠ G12: Graeme answered that credit expires "after 0 years" and is refunded automatically if the camp doesn't order.) |
 | BRIEF-006 | **Orders can be changed until the lock date.** After that only Fuel Management can approve changes, and every change is logged. _(B6)_ (⚠ RQ4) |
-| BRIEF-007 | **Every cylinder is tagged** with the camp code and its number, e.g. "DHA 3/6". _(B7)_ |
+| BRIEF-007 | **Every cylinder is tagged** with the camp code and its number, e.g. "DHA 3/6". _(B7)_ The tag also shows the camp's name, address and ERF, the gas, the size and the Gas Lead's name ([decision 038](decisions-record/decision-038-accepted-what-each-cylinder-tag-shows.md)). |
 | BRIEF-008 | **Fuel Management delivers from the compound**, in slots with daily cut-offs, and collects empties. Camps sign for handovers. _(B8)_ |
 
 ---
