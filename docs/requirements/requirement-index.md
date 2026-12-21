@@ -33,7 +33,7 @@ Every requirement ID in [`requirements.md`](requirements.md), one row each. Gene
 | SCOPE-006 | Event close: collecting every cylinder, counting stock and handing it back to Gas24. |
 | SCOPE-007 | Final statements: deposits back, credit for unused sealed gas, refunds and credit carried to next year. (⚠ G12) |
 | SCOPE-008 | Taking money. Gas24 takes it (BRIEF-001); the app records it. |
-| SCOPE-009 | Camp registration and placement. The camp and its ERF come from the shared camp registry (⚠ G19). |
+| SCOPE-009 | Camp registration and placement. The camp and its ERF come from the shared camp registry (⚠ G19). Graeme asks for the ERF and camp code to arrive automatically once placement assigns an address ([decision 029](decisions-record/decision-029-proposed-the-app-waits-for-the-contributors-app-link.md), proposed). |
 | SCOPE-010 | Containers, water and ice. |
 | SCOPE-011 | ~~Camps' own cylinders, unless ⚠ G6 decides they count towards the limit.~~ (Removed — see change record 2026-12-15) |
 | SCOPE-012 | Refilling and top-ups on site. A camp orders all its gas before the event, and the order is delivered in its daily numbers ([decision 015](decisions-record/decision-015-accepted-no-top-ups-the-order-is-held-at-the-compound-and-the-camp-sets-its-daily-numbers.md)). |
