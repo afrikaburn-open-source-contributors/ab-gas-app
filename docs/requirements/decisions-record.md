@@ -50,6 +50,7 @@ replaced the working answer with a different rule, recorded as a new decision.
 | [028](decisions-record/decision-028-proposed-one-gas24-load-12-to-24-hours-before-the-first-delivery.md) | One Gas24 load, 12 to 24 hours before the first delivery | proposed | 2026-12-14 | G5 |
 | [029](decisions-record/decision-029-proposed-the-app-waits-for-the-contributors-app-link.md) | The app waits for the Contributors App link | proposed | 2026-12-14 | G19 |
 | [030](decisions-record/decision-030-proposed-key-dates-for-2027.md) | Key dates for 2027 | proposed | 2026-12-14 | G14 |
+| [031](decisions-record/decision-031-accepted-gas24-sends-every-camp-a-full-invoice-after-the-event.md) | Gas24 sends every camp a full invoice after the event | accepted | 2026-12-20 | — |
 | [036](decisions-record/decision-036-proposed-gas24-keeps-its-own-prices-in-the-app.md) | Gas24 keeps its own prices in the app | proposed | 2026-12-20 | — |
 
 ## Open questions
