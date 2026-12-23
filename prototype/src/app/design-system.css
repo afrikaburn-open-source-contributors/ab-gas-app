@@ -251,31 +251,12 @@
 .gx-sig{height:150px;border:2px dashed var(--line-strong);border-radius:var(--radius-md);display:grid;place-items:center;color:var(--ink-muted);background:var(--surface)}
 @media (prefers-reduced-motion:reduce){.gx *{transition:none!important;animation:none!important}}
 
-/* Kg meter: what a camp holds against the 100 kg limit. The limit is a hard line, not a warning:
-   the app refuses anything that would cross it (decisions 003 and 019). Words and numbers always sit beside the bar. */
-.gx-kg{display:grid;gap:4px}
-.gx-kg-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:14px;line-height:20px}
-.gx-kg-top b{font:700 22px/26px var(--font-display);font-variant-numeric:tabular-nums}
-.gx-kg-bar{position:relative;height:14px;border-radius:2px;background:var(--gauge-track);box-shadow:inset 0 0 0 1px var(--line)}
-.gx-kg-bar span{position:absolute;top:0;bottom:0;left:0;background:var(--gauge);border-radius:2px 0 0 2px}
-.gx-kg-bar span.own{background:repeating-linear-gradient(135deg,var(--gauge) 0 4px,transparent 4px 7px);box-shadow:inset 0 0 0 1.5px var(--gauge)}
-.gx-kg-bar span.add{background:var(--primary);opacity:.55}
-.gx-kg-bar::after{content:"";position:absolute;right:-1px;top:-5px;bottom:-5px;width:3px;background:var(--gauge-line)}
-.gx-kg--near .gx-kg-bar span:not(.own):not(.add){background:var(--gauge-near)}
-.gx-kg--over .gx-kg-bar{box-shadow:inset 0 0 0 2px var(--gauge-line)}
-.gx-kg-legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;line-height:18px;color:var(--ink-muted)}
-.gx-kg-legend i{display:inline-block;width:10px;height:10px;margin-right:4px;vertical-align:-1px;background:var(--gauge)}
-.gx-kg-legend i.own{background:repeating-linear-gradient(135deg,var(--gauge) 0 3px,transparent 3px 5px);box-shadow:inset 0 0 0 1px var(--gauge)}
-.gx-kg-legend i.add{background:var(--primary);opacity:.55}
-
-/* Day plan: the camp's daily numbers, how many cylinders come each morning or afternoon (decision 015).
-   Each day carries what the camp would hold after it, so a day that would cross 100 kg can't be saved. */
+/* Day plan: the camp's daily numbers, how many cylinders come each morning or afternoon (decision 015). */
 .gx-plan{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 .gx-plan th,.gx-plan td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:center;font-size:14px;line-height:20px}
 .gx-plan th:first-child,.gx-plan td:first-child{text-align:left}
 .gx-plan thead th{font:600 13px/16px var(--font-text);color:var(--ink-muted)}
 .gx-plan tr.locked td{color:var(--ink-muted);background:var(--surface-muted)}
-.gx-plan tr.over td{background:var(--danger-tint)}
 .gx-step{display:inline-grid;grid-template-columns:36px 32px 36px;align-items:center;border:1px solid var(--line-strong);border-radius:var(--radius-md);overflow:hidden}
 .gx-step button{min-height:36px;border:0;background:var(--surface);color:var(--primary-ink);font:700 18px/1 var(--font-display);cursor:pointer}
 .gx-step button[disabled]{color:var(--ink-muted);cursor:not-allowed;background:var(--surface-muted)}

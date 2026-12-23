@@ -2,10 +2,10 @@
 
 import { useState } from "react";
 import { PhoneApp } from "@/components/frames.tsx";
-import { CountsEditor, KgMeter, PlanTable } from "@/components/gas.tsx";
+import { CountsEditor, PlanTable } from "@/components/gas.tsx";
 import { Alt, Banner, Btn, Card, Chip, Code, Empty, Q, Select, TextLink } from "@/components/ui.tsx";
 import { hhmm } from "@/lib/format.ts";
-import { campOf, changeOpen, countOf, countsText, kgOf, orderFor, ownKg, planCounts, planPeakKg, SLOT_LABEL, SLOT_TIME } from "@/lib/model.ts";
+import { campOf, changeOpen, countOf, countsText, orderFor, planCounts, SLOT_LABEL, SLOT_TIME } from "@/lib/model.ts";
 import { withinOrder } from "@/lib/reducer.ts";
 import { useStore } from "@/lib/store.tsx";
 import type { Counts, Edition, OrderChange, PlanRow, ProductId, Slot } from "@/lib/types.ts";
@@ -26,20 +26,9 @@ function upsert(plan: PlanRow[], day: string, slot: Slot, counts: Counts): PlanR
   return countOf(c) > 0 ? [...rest, { day, slot, counts: c }] : rest;
 }
 
-/** Each stepper stops at what's left of the order, and before the visit with the camp's own
- *  cylinders would pass the limit (decisions 015, 019). */
-function visitMax(e: Edition, lines: Counts, others: Counts, current: Counts, own: number): { max: Counts; capped: boolean } {
-  const room = Math.max(0, e.limitKg - own - kgOf(e, current));
-  const max: Counts = {};
-  let capped = false;
-  for (const p of e.products) {
-    const cur = current[p.id] ?? 0;
-    const left = Math.max(0, (lines[p.id] ?? 0) - (others[p.id] ?? 0) - cur);
-    const byLimit = Math.floor(room / p.kg);
-    if (left > byLimit) capped = true;
-    max[p.id] = cur + Math.min(left, byLimit);
-  }
-  return { max, capped };
+/** Each stepper stops at what's left of the order (decision 015). */
+function visitMax(e: Edition, lines: Counts, others: Counts): Counts {
+  return Object.fromEntries(e.products.map((p) => [p.id, Math.max(0, (lines[p.id] ?? 0) - (others[p.id] ?? 0))]));
 }
 
 const CHANGE_CHIP: Record<OrderChange["state"], [string, string]> = {
@@ -75,7 +64,6 @@ export default function CampPlan() {
   const slot = pick.slot;
   const choose = (next: { day: string; slot: Slot }) => { setPick(next); setEdit(null); };
 
-  const own = ownKg(o.own);
   const ordered = countOf(o.lines);
   const placed = countOf(planCounts(o.plan));
   const shown = e.products.filter((p) => (o.lines[p.id] ?? 0) > 0).map((p) => p.id);
@@ -87,15 +75,13 @@ export default function CampPlan() {
     const saved = o.plan.find((r) => r.day === day && r.slot === slot)?.counts ?? {};
     const counts = edit ?? saved;
     const others = planCounts(o.plan.filter((r) => !(r.day === day && r.slot === slot)));
-    const { max, capped } = visitMax(e, o.lines, others, counts, own);
+    const max = visitMax(e, o.lines, others);
     const next = upsert(o.plan, day, slot, counts);
-    const peak = planPeakKg(e, o.own, next);
-    const over = peak > e.limitKg;
     const fits = withinOrder(o.lines, next);
     const dirty = !same(e, counts, saved);
     const request = ops && !changeOpen(state, day);
     const asked = o.changes.filter((c) => c.state === "asked" && c.day === day && c.slot === slot);
-    const blocked = !dirty ? "" : over ? `This takes your camp to ${peak} kg at once, over ${e.limitKg} kg.` : !fits ? "That's more than you ordered. There are no top-ups." : "";
+    const blocked = !dirty ? "" : !fits ? "That's more than you ordered. There are no top-ups." : "";
     const save = () => {
       dispatch({ type: "CHANGE_PLAN", ref: o.ref, day, slot, counts: clean(counts), who: lead.name });
       setEdit(null);
@@ -116,10 +102,7 @@ export default function CampPlan() {
         ) : null}
         {asked.length ? <p className="gx-hint">You already asked for this visit: {asked.map((c) => c.what).join("; ")}. Fuel Management hasn&apos;t decided yet.</p> : null}
         <CountsEditor edition={e} show={shown} counts={counts} max={max} onChange={(c) => setEdit(c)} />
-        {capped ? <p className="gx-hint">Some + buttons are off: more on this visit would take your camp over {e.limitKg} kg, or past what you ordered.</p> : null}
-        <KgMeter label="Most at your camp at once" own={own} held={peak - own} limit={e.limitKg}>
-          <span className="gx-hint">If you hand back each visit&apos;s cylinders on the next visit. <Q code="P" /></span>
-        </KgMeter>
+        <p className="gx-hint">You can bring any part of your order on one visit. Fuel Management&apos;s gas team helps you store it safely. <Q code="G6" /></p>
         <div>
           <Btn block disabled={!dirty || !!blocked} onClick={save}>{request ? "Ask Fuel Management" : "Save change"}</Btn>
           {blocked ? <span className="gx-btn-reason">{blocked}</span> : !dirty ? <span className="gx-btn-reason">Change a number to save.</span> : null}
@@ -148,7 +131,7 @@ export default function CampPlan() {
 
       <Card className="gx-stack">
         <PlanTable edition={e} plan={o.plan} locked={(r) => locked(r.day)} picked={day ? `${day}|${slot}` : undefined}
-          over={e.limitKg - own} onPick={ended ? undefined : (d, s) => choose({ day: d, slot: s })} />
+          onPick={ended ? undefined : (d, s) => choose({ day: d, slot: s })} />
         <p className="gx-hint">
           {placed} of {ordered} cylinders are on a day.{" "}
           {ordered > placed ? `${ordered - placed} wait at the compound until you place them.` : null}

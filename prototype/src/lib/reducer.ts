@@ -6,8 +6,8 @@
    box (decision 023). `withQueue` shows a phone its own unsent work. */
 
 import { stamp } from "./format.ts";
-import { addCounts, campOf, changeOpen, cleared, countOf, countsText, isPaid, orderTotals, planCounts, planPeakKg, stopCheck } from "./model.ts";
-import type { Counts, Cylinder, DeviceId, Draft, Edition, Exception, HandoverRecord, Order, PlanRow, ProductId, QueuedApply, ReturnCount, Slot, State } from "./types.ts";
+import { addCounts, autoApproved, campOf, changeOpen, cleared, countOf, countsText, isPaid, orderTotals, planCounts, refundsOpen, safetyGaps, SEAL_LABEL, statement, usesText } from "./model.ts";
+import type { Counts, Cylinder, DeviceId, Draft, Edition, Exception, HandoverRecord, Order, Placement, PlanRow, ProductId, QueuedApply, ReturnCount, Slot, State } from "./types.ts";
 
 export type Action =
   | { type: "REPLACE"; state: State }
@@ -15,12 +15,16 @@ export type Action =
   | { type: "ADVANCE"; minutes: number }
   | { type: "SET_THEME"; theme: State["demo"]["theme"] }
   | { type: "SET_AUTH"; auth: boolean }
-  | { type: "SET_SIGN_ON"; signOn: State["demo"]["signOn"] }
+  | { type: "SET_SIGNPOSTS"; show: boolean }
+  | { type: "SET_FEE"; pct: State["demo"]["feePct"] }
   | { type: "SET_ACTIVE_CAMP"; campId: string }
   | { type: "DEVICE_ONLINE"; device: DeviceId; online: boolean }
   // Setup
-  | { type: "SET_PRICE"; id: ProductId; gas: number; deposit: number }
-  | { type: "CONFIRM_PRICES" }
+  | { type: "SET_PRICE"; id: ProductId; gas: number }
+  | { type: "SEND_PRICES" }
+  | { type: "REJECT_PRICES"; note: string }
+  | { type: "LOCK_PRICES" }
+  | { type: "SET_DEPOSITS"; deposits: Partial<Record<ProductId, number>> }
   | { type: "SET_EDITION"; patch: Partial<Pick<Edition, "deliveryCharge" | "cutoff" | "sparesPerCamp" | "sparePool" | "orderingOpens" | "orderingCloses" | "paymentDeadline" | "firstDelivery" | "finalCollection">> }
   | { type: "OPEN_ORDERING" }
   // Camp Lead
@@ -29,6 +33,9 @@ export type Action =
   | { type: "DRAFT_DISCARD" }
   | { type: "PLACE_ORDER" }
   | { type: "CHANGE_PLAN"; ref: string; day: string; slot: Slot; counts: Counts; who: string }
+  // Placement
+  | { type: "PLACE"; campId: string; erf: string; code: string; address: string; from: Placement["from"] }
+  | { type: "CHECK_PLACEMENT"; campId: string }
   // AfrikaBurn
   | { type: "APPROVE"; ref: string; note?: string }
   | { type: "DECLINE"; ref: string; note: string }
@@ -50,10 +57,15 @@ export type Action =
   | { type: "END_DELIVERIES" }
   | { type: "RETURN_TO_GAS24" }
   | { type: "COUNT_RETURNS"; counts: ReturnCount[] }
+  | { type: "UPLOAD_INVOICE"; ref: string }
+  | { type: "SIGN_OFF"; ref: string }
+  | { type: "REFUNDED"; ref: string; reference: string }
   | { type: "CLOSE_YEAR" };
 
 const AB_GAS = "gas@afrikaburn.example";
 const GAS24_ORDERS = "orders@gas24.example";
+const PLACEMENT = "placement@afrikaburn.example";
+const FUEL = "fuel@afrikaburn.example";
 
 function nextId(s: State, prefix: string): string {
   s.seq += 1;
@@ -89,7 +101,6 @@ function upsertRow(plan: PlanRow[], day: string, slot: Slot, counts: Counts): Pl
 function changePlan(s: State, ref: string, day: string, slot: Slot, counts: Counts, who: string) {
   const o = find(s, ref);
   const next = upsertRow(o.plan, day, slot, counts);
-  if (planPeakKg(s.edition, o.own, next) > s.edition.limitKg) return; // blocks (decision 019)
   if (!withinOrder(o.lines, next)) return; // no top-ups: the plan can't place more than was ordered (015)
   const what = `${day}, ${slot === "am" ? "morning" : "afternoon"}: ${countsText(s.edition, counts)}`;
   if (s.phase === "operations" && !changeOpen(s, day)) {
@@ -111,11 +122,11 @@ export function withinOrder(lines: Counts, plan: PlanRow[]): boolean {
 function applyHandover(s: State, r: HandoverRecord, synced: boolean) {
   for (const id of r.delivered) {
     const c = s.cylinders.find((x) => x.id === id);
-    if (c) { c.state = "camp"; c.deliveredAt = r.at; }
+    if (c) { c.state = "camp"; c.moves.push({ at: r.at, what: `Delivered to ${campOf(s, r.campId).name}` }); }
   }
   for (const { id, seal } of r.collected) {
     const c = s.cylinders.find((x) => x.id === id);
-    if (c) { c.state = "collected"; c.seal = seal; c.collectedAt = r.at; }
+    if (c) { c.state = "collected"; c.seal = seal; c.moves.push({ at: r.at, what: `Collected from ${campOf(s, r.campId).name}, ${SEAL_LABEL[seal].toLowerCase()}` }); }
   }
   s.handovers.push({ ...r, synced });
 }
@@ -152,24 +163,26 @@ function queueOrApply(s: State, device: DeviceId, what: string, a: QueuedApply) 
   }
 }
 
+export const NO_SAFETY: Draft["safety"] = { system: "", protection: "", equipment: "", photos: 0, drawings: 0, schematic: false };
+
 function emptyDraft(s: State, campId: string): Draft {
   const lead = s.people[campOf(s, campId).leadId];
   return {
-    campId, step: "products", lines: {}, own: [], plan: [],
+    campId, step: "products", lines: {}, uses: [], useNote: "", safety: { ...NO_SAFETY }, plan: [],
     gasLead: { name: lead.name, email: lead.email, phone: lead.phone, self: true },
-    refundPref: "refund", terms: false,
+    terms: false,
   };
 }
 
 function makeCylinders(s: State, o: Order): Cylinder[] {
-  const camp = campOf(s, o.campId);
+  const code = campOf(s, o.campId).placement!.code;
   const total = countOf(o.lines);
   const out: Cylinder[] = [];
   let n = 0;
   for (const p of s.edition.products) {
     for (let i = 0; i < (o.lines[p.id] ?? 0); i++) {
       n += 1;
-      out.push({ id: `AB27-${camp.code}-${String(n).padStart(3, "0")}`, campId: o.campId, product: p.id, n, of: total, spare: false, state: "tagged" });
+      out.push({ id: `AB27-${code}-${String(n).padStart(3, "0")}`, campId: o.campId, product: p.id, n, of: total, spare: false, state: "tagged", moves: [{ at: stamp(s.clock), what: "Tagged at Gas24" }] });
     }
   }
   return out;
@@ -187,7 +200,8 @@ export function reducer(prev: State, a: Action): State {
     }
     case "SET_THEME": s.demo.theme = a.theme; break;
     case "SET_AUTH": s.demo.auth = a.auth; break;
-    case "SET_SIGN_ON": s.demo.signOn = a.signOn; break;
+    case "SET_SIGNPOSTS": s.demo.signposts = a.show; break;
+    case "SET_FEE": s.demo.feePct = a.pct; break;
     case "SET_ACTIVE_CAMP": s.activeCampId = a.campId; break;
     case "DEVICE_ONLINE": {
       s.devices[a.device].online = a.online;
@@ -196,20 +210,65 @@ export function reducer(prev: State, a: Action): State {
     }
 
     case "SET_PRICE": {
+      if (s.edition.prices === "locked") break; // no changes while ordering is open (036)
       const p = s.edition.products.find((x) => x.id === a.id)!;
       p.gas = a.gas;
-      p.deposit = a.deposit;
-      log(s, "Gas24", `Set ${p.label} to gas ${a.gas / 100}, deposit ${a.deposit / 100}`);
+      if (s.edition.prices === "sent") s.edition.prices = "draft"; // changed after sending: send again
+      log(s, "Gas24", `Set ${p.label} gas to ${a.gas / 100} rand`);
       break;
     }
-    case "CONFIRM_PRICES": s.edition.pricesConfirmed = true; log(s, "Gas24", "Confirmed 2027 prices"); break;
+    case "SEND_PRICES": {
+      if (s.edition.prices === "locked") break;
+      s.edition.prices = "sent";
+      delete s.edition.priceNote;
+      log(s, "Gas24", `Sent its ${s.edition.year} prices to Fuel Management`);
+      email(s, FUEL, `Gas24's ${s.edition.year} prices`, "Gas24 has sent its prices. You can reject them before Gas24 locks them.");
+      break;
+    }
+    case "REJECT_PRICES": {
+      if (s.edition.prices !== "sent") break;
+      s.edition.prices = "rejected";
+      s.edition.priceNote = a.note;
+      log(s, "Kim van Zyl", `Rejected Gas24's prices: ${a.note}`);
+      email(s, GAS24_ORDERS, `Your ${s.edition.year} prices were rejected`, a.note);
+      break;
+    }
+    case "LOCK_PRICES": {
+      if (s.edition.prices !== "sent") break;
+      s.edition.prices = "locked";
+      log(s, "Gas24", `Locked its ${s.edition.year} prices`);
+      break;
+    }
+    case "SET_DEPOSITS": {
+      if (s.phase !== "setup") break;
+      for (const p of s.edition.products) p.deposit = a.deposits[p.id] ?? p.deposit;
+      log(s, "Kim van Zyl", "Set the cylinder deposits");
+      break;
+    }
     case "SET_EDITION": Object.assign(s.edition, a.patch); log(s, "Kim van Zyl", "Changed the edition settings"); break;
     case "OPEN_ORDERING": {
-      if (!s.edition.pricesConfirmed) break;
+      if (s.edition.prices !== "locked") break;
       s.phase = "ordering";
       log(s, "Kim van Zyl", "Opened gas ordering for 2027");
       for (const c of s.camps) email(s, s.people[c.leadId].email, "Gas ordering for AfrikaBurn 2027 is open",
         `Order your camp's gas from Gas24 by ${s.edition.orderingCloses}. Everything is ordered up front: there are no top-ups on site.`);
+      break;
+    }
+
+    case "PLACE": {
+      const camp = campOf(s, a.campId);
+      const who = a.from === "contributors" ? "Contributors App" : a.from === "wrangler" ? "Theme camp wrangler" : s.people[camp.leadId].name;
+      if (s.camps.some((c) => c.id !== camp.id && c.placement?.code === a.code)) break; // one code, one project
+      if (camp.placement && s.orders.find((o) => o.campId === camp.id)?.tagsPrinted) break; // the tags already carry it
+      camp.placement = { erf: a.erf, code: a.code, address: a.address, from: a.from, at: stamp(s.clock), checked: a.from !== "lead" };
+      log(s, who, `Placed ${camp.name}: ${a.erf}, ${a.code}, ${a.address}`);
+      email(s, s.people[camp.leadId].email, `${camp.name} is placed`, `Your ERF is ${a.erf}, your camp code is ${a.code} and your address is ${a.address}. They go on your cylinder tags.`);
+      break;
+    }
+    case "CHECK_PLACEMENT": {
+      const camp = campOf(s, a.campId);
+      if (camp.placement) camp.placement.checked = true;
+      log(s, "Theme camp wrangler", `Checked ${camp.name}'s placement`);
       break;
     }
 
@@ -219,20 +278,28 @@ export function reducer(prev: State, a: Action): State {
     case "PLACE_ORDER": {
       const d = s.draft;
       if (!d || !d.terms || countOf(d.lines) === 0) break;
-      if (planPeakKg(s.edition, d.own, d.plan) > s.edition.limitKg || !withinOrder(d.lines, d.plan)) break;
+      const flame = d.uses.includes("flame");
+      if (!d.uses.length || !withinOrder(d.lines, d.plan) || (flame && safetyGaps(d.safety).length)) break;
       const camp = campOf(s, d.campId);
-      const ref = `${camp.code}-GAS-27`;
+      // A plain number: the camp code may not exist yet when a camp orders (040). Proposed.
+      const ref = s.orders.find((o) => o.campId === d.campId)?.ref ?? `GAS-27-${String(s.orders.length + 1).padStart(3, "0")}`;
+      const auto = autoApproved(d.uses);
       s.orders = s.orders.filter((o) => o.ref !== ref);
       s.orders.push({
-        ref, campId: d.campId, placedAt: stamp(s.clock), lines: d.lines, own: d.own, plan: d.plan,
-        gasLead: d.gasLead, refundPref: d.refundPref, approval: "pending", payments: [], tagsPrinted: false, changes: [],
+        ref, campId: d.campId, placedAt: stamp(s.clock), lines: d.lines, uses: d.uses, useNote: d.useNote, ...(flame ? { safety: d.safety } : {}),
+        plan: d.plan, gasLead: d.gasLead, approval: auto ? "approved" : "pending", ...(auto ? { approvedBy: "automatic" } : {}),
+        payments: [], tagsPrinted: false, changes: [],
       });
       delete s.draft;
-      const t = orderTotals(s.edition, d.lines, camp.credit);
-      log(s, s.people[camp.leadId].name, `Placed ${ref}: ${countsText(s.edition, d.lines)}`);
+      const t = orderTotals(s.edition, d.lines);
+      log(s, s.people[camp.leadId].name, `Placed ${ref}: ${countsText(s.edition, d.lines)}, for ${usesText(d.uses, d.useNote).toLowerCase()}`);
       email(s, s.people[camp.leadId].email, `Your gas order ${ref}`,
-        `Gas24 has your order for ${countsText(s.edition, d.lines)}, ${t.total / 100} rand in all. AfrikaBurn approves it, then you can pay Gas24 by ${s.edition.paymentDeadline}.`);
-      email(s, AB_GAS, `Gas order to approve: ${camp.name}`, `${ref} waits for AfrikaBurn's approval.`);
+        `Gas24 has your order for ${countsText(s.edition, d.lines)}, ${t.total / 100} rand in all. ${auto ? "Kitchen gas is approved automatically, so you can pay now." : "AfrikaBurn approves it first, then you can pay."} Pay Gas24 by ${s.edition.paymentDeadline}, with ${ref} as your reference.`);
+      if (auto) {
+        log(s, "The app", `Approved ${ref} automatically: kitchen gas`);
+        email(s, GAS24_ORDERS, `Approved: ${ref}`, "Kitchen gas, approved automatically.");
+      }
+      else email(s, AB_GAS, `Gas order to approve: ${camp.name}`, `${ref} is for ${usesText(d.uses, d.useNote).toLowerCase()}. It waits for AfrikaBurn's approval.`);
       break;
     }
     case "CHANGE_PLAN": changePlan(s, a.ref, a.day, a.slot, a.counts, a.who); break;
@@ -272,11 +339,14 @@ export function reducer(prev: State, a: Action): State {
     case "CLOSE_ORDERING": {
       s.phase = "locked";
       log(s, "Kim van Zyl", "Closed gas ordering");
+      const unplaced = s.camps.filter((c) => !c.placement && s.orders.some((o) => o.campId === c.id)).map((c) => c.name);
+      if (unplaced.length) email(s, PLACEMENT, "Gas orders still waiting for placement",
+        `Gas24 can't print tags without an ERF, camp code and address. Please log in and add them for ${unplaced.join(", ")}.`);
       break;
     }
     case "PRINT_TAGS": {
       const o = find(s, a.ref);
-      if (o.tagsPrinted || !cleared(s, o)) break;
+      if (o.tagsPrinted || !cleared(s, o) || !campOf(s, o.campId).placement) break;
       o.tagsPrinted = true;
       s.cylinders.push(...makeCylinders(s, o));
       log(s, "Gas24", `Printed ${countOf(o.lines)} tags and ${s.edition.sparesPerCamp} spares for ${o.ref}`);
@@ -293,7 +363,10 @@ export function reducer(prev: State, a: Action): State {
     case "RECEIVE_LOAD": {
       if (!s.load) break;
       s.load.received = stamp(s.clock);
-      for (const c of s.cylinders.filter((x) => x.state === "tagged")) c.state = "compound";
+      for (const c of s.cylinders.filter((x) => x.state === "tagged")) {
+        c.state = "compound";
+        c.moves.push({ at: stamp(s.clock), what: "Counted into the storage yard" });
+      }
       s.phase = "operations";
       log(s, "Kim van Zyl", "Received Gas24's load at the compound");
       break;
@@ -309,7 +382,7 @@ export function reducer(prev: State, a: Action): State {
       if (!c || c.state !== "asked") break;
       if (a.accept && c.day && c.slot && c.counts) {
         const next = upsertRow(o.plan, c.day, c.slot, c.counts);
-        if (planPeakKg(s.edition, o.own, next) > s.edition.limitKg || !withinOrder(o.lines, next)) break;
+        if (!withinOrder(o.lines, next)) break;
         o.plan = next;
       }
       c.state = a.accept ? "accepted" : "declined";
@@ -326,8 +399,6 @@ export function reducer(prev: State, a: Action): State {
     }
 
     case "CREW_HANDOVER": {
-      // The 100 kg limit blocks at the stop too (decision 019), checked against what the crew phone knows.
-      if (!stopCheck(withQueue(s, "crew"), a.record.campId, a.record.collected.map((c) => c.id), a.record.delivered).ok) break;
       const record: HandoverRecord = { ...a.record, id: nextId(s, "ho"), at: stamp(s.clock), synced: false };
       const camp = campOf(s, a.record.campId);
       queueOrApply(s, "crew", `Handover at ${camp.name}`, { kind: "handover", record });
@@ -356,7 +427,7 @@ export function reducer(prev: State, a: Action): State {
       const counts: ReturnCount[] = [];
       for (const p of s.edition.products) {
         // Cylinders never delivered go back too, still sealed.
-        for (const c of s.cylinders.filter((x) => x.product === p.id && x.state === "compound")) { c.state = "collected"; c.seal = "sealed"; }
+        for (const c of s.cylinders.filter((x) => x.product === p.id && x.state === "compound")) { c.state = "collected"; c.seal = "sealed"; c.moves.push({ at: stamp(s.clock), what: "Never delivered, sent back sealed" }); }
         const back = s.cylinders.filter((c) => c.product === p.id && c.state === "collected");
         if (!back.length) continue;
         counts.push({ product: p.id, expected: back.length, counted: back.length, photos: 0, note: "" });
@@ -369,13 +440,41 @@ export function reducer(prev: State, a: Action): State {
       if (!s.returns) break;
       s.returns.counts = a.counts;
       s.returns.confirmed = stamp(s.clock);
-      for (const c of s.cylinders.filter((x) => x.state === "collected")) c.state = "gas24";
+      for (const c of s.cylinders.filter((x) => x.state === "collected")) {
+        c.state = "gas24";
+        c.moves.push({ at: stamp(s.clock), what: "Counted back in by Gas24" });
+      }
       log(s, "Gas24", "Counted the returned cylinders");
       break;
     }
+    case "UPLOAD_INVOICE": {
+      const o = find(s, a.ref);
+      if (s.phase !== "settling") break;
+      o.invoice = { at: stamp(s.clock) };
+      log(s, "Gas24", `Uploaded its full invoice for ${o.ref}`);
+      email(s, leadEmail(s, o), `Gas24's invoice for ${o.ref}`, "Gas24's full invoice, with VAT, is next to your statement in the app.");
+      break;
+    }
+    case "SIGN_OFF": {
+      const o = find(s, a.ref);
+      if (!s.returns?.confirmed || o.signedOff) break;
+      const st = statement(s, o);
+      o.signedOff = { at: stamp(s.clock), amount: st.back, lines: st.lines };
+      log(s, "Gas24", `Signed off the statement for ${o.ref}`);
+      email(s, leadEmail(s, o), `Your gas statement for ${o.ref}`, `Gas24 has signed off your statement. It refunds you ${o.signedOff.amount / 100} rand, the way you paid.`);
+      break;
+    }
+    case "REFUNDED": {
+      const o = find(s, a.ref);
+      if (!o.signedOff || o.refund) break;
+      o.refund = { at: stamp(s.clock), reference: a.reference };
+      log(s, "Gas24", `Refunded ${o.ref}, reference ${a.reference}`);
+      email(s, leadEmail(s, o), `Gas24 has refunded ${o.ref}`, `${o.signedOff.amount / 100} rand, reference ${a.reference}.`);
+      break;
+    }
     case "CLOSE_YEAR": {
+      if (refundsOpen(s).length) break; // every refund is closed out within the year (035)
       s.phase = "closed";
-      for (const o of s.orders) email(s, leadEmail(s, o), `Your gas statement for ${o.ref}`, "Gas24 has settled your deposits and gas credit. See the statement in the app.");
       log(s, "Kim van Zyl", "Closed the 2027 gas year");
       break;
     }

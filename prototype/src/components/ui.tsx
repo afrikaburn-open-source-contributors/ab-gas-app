@@ -6,7 +6,9 @@ import Link from "next/link";
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode, useId } from "react";
 import { placePopover } from "@/lib/popover.ts";
 import { QUESTIONS, Q_STATUS_LABEL } from "@/lib/questions.ts";
-import { askForDecision } from "./feedback.tsx";
+import { SIGNPOSTS, type SignpostId } from "@/lib/signposts.ts";
+import { useStore } from "@/lib/store.tsx";
+import { askForAnswer, askForDecision } from "./feedback.tsx";
 
 const PATHS: Record<string, string> = {
   back: '<path d="m15 18-6-6 6-6"/>',
@@ -296,6 +298,22 @@ export function Q({ code, text }: { code: string; text?: string }) {
 
 export function QBox({ code, children }: { code: string; children: ReactNode }) {
   return <div className="gx-qbox"><Q code={code} text={QUESTIONS[code]?.title} /><div>{children}</div></div>;
+}
+
+/** A place where the requirements don't say what should happen (lib/signposts.ts). Asks the
+ *  product owners, and opens the feedback panel for the answer. The demo bar can hide them. */
+export function Signpost({ id }: { id: SignpostId }) {
+  const { state } = useStore();
+  if (!state.demo.signposts) return null;
+  const s = SIGNPOSTS[id];
+  return (
+    <aside className="gx-signpost" aria-label={`What should happen here? ${s.title}`}>
+      <span className="gx-signpost-top"><Icon name="flag" size={16} /><b>What should happen here?</b>{s.code ? <span>{s.code}</span> : null}</span>
+      <span>{s.question}</span>
+      {s.now ? <span className="gx-hint">For now: {s.now}</span> : null}
+      <button type="button" onClick={(e) => askForAnswer(e.currentTarget, id)}>Answer this</button>
+    </aside>
+  );
 }
 
 export function Alt<T extends string>({ value, options, onChange }: { value: T; options: [T, string][]; onChange: (v: T) => void }) {

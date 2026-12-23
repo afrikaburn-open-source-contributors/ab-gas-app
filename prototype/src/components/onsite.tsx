@@ -6,30 +6,11 @@
 
 import { shortStamp } from "@/lib/format.ts";
 import { campOf, countsText, SEAL_LABEL, SLOT_LABEL, tagText } from "@/lib/model.ts";
-import type { Cylinder, DeviceId, HandoverRecord, Order, PlanRow, Slot, State } from "@/lib/types.ts";
+import type { Cylinder, DeviceId, HandoverRecord, Slot, State } from "@/lib/types.ts";
 import { Card, Chip, Code, Empty } from "./ui.tsx";
 
 /** Ren Notfound is Camp 404's Camp Gas Lead; the gaslead phone is theirs. */
 export const GASLEAD_CAMP = "camp-404";
-
-/** A stable 4-digit handover code for one visit, so the same visit always shows the same code (proposed). */
-export function handoverCode(day: string, slot: Slot, campId: string): string {
-  let h = 7;
-  for (const ch of `${day}|${slot}|${campId}`) h = (h * 31 + ch.charCodeAt(0)) % 9000;
-  return String(1000 + h);
-}
-
-/** Morning until 12:30, afternoon after. */
-export function slotAt(minutes: number): Slot {
-  return minutes < 12 * 60 + 30 ? "am" : "pm";
-}
-
-/** The camp's visit today that is on now or next: the only one, or the one in the current slot. */
-export function currentVisit(o: Order, day: string, minutes: number): PlanRow | undefined {
-  const rows = o.plan.filter((r) => r.day === day).sort((a, b) => (a.slot === b.slot ? 0 : a.slot === "am" ? -1 : 1));
-  if (rows.length <= 1) return rows[0];
-  return rows.find((r) => r.slot === slotAt(minutes)) ?? rows[0];
-}
 
 /** Whether a handover recorded on the crew phone still waits there to send. */
 export function handoverWaiting(state: State, campId: string, day: string, slot: Slot): boolean {
@@ -53,7 +34,7 @@ export function HandoverCard({ s, h, waiting }: { s: State; h: HandoverRecord; w
     <Card className="gx-stack" style={{ gap: 8 }}>
       <div className="gx-spread">
         <b>{h.day}, {SLOT_LABEL[h.slot].toLowerCase()}</b>
-        {waiting ? <Chip tone="warning">Waiting to send</Chip> : <Chip tone="success">Signed</Chip>}
+        {waiting ? <Chip tone="warning">Waiting to send</Chip> : <Chip tone="success">{h.proof === "photo" ? "Photo taken" : "Signed"}</Chip>}
       </div>
       <div><span className="gx-label">Delivered</span><div style={{ marginTop: 4 }}><TagList s={s} ids={h.delivered} none="Nothing delivered" /></div></div>
       <div>
@@ -67,7 +48,7 @@ export function HandoverCard({ s, h, waiting }: { s: State; h: HandoverRecord; w
           </ul>
         ) : <div className="gx-hint" style={{ marginTop: 4 }}>Nothing collected</div>}
       </div>
-      <span className="gx-hint">Signed by {h.signedBy} on {h.signedOn === "tablet" ? "the Fuel Management tablet" : "the camp's phone"}, {shortStamp(h.at, s.clock.day)}</span>
+      <span className="gx-hint">{h.proof === "photo" ? "Not signed: the crew took a photo" : `Signed by ${h.signedBy} on the crew's device`}, {shortStamp(h.at, s.clock.day)}</span>
     </Card>
   );
 }

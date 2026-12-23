@@ -2,11 +2,11 @@
 
 import { useState } from "react";
 import { SiteApp } from "@/components/frames.tsx";
-import { KgMeter, Stepper } from "@/components/gas.tsx";
-import { GASLEAD_CAMP, QueueList, TagList } from "@/components/onsite.tsx";
-import { Banner, Btn, Card, Chip, Empty, Q, Select } from "@/components/ui.tsx";
+import { Stepper } from "@/components/gas.tsx";
+import { GASLEAD_CAMP, HandoverCard, QueueList, TagList } from "@/components/onsite.tsx";
+import { Banner, Btn, Card, Chip, Empty, Q, Select, Signpost } from "@/components/ui.tsx";
 import { shortStamp, toMinutes } from "@/lib/format.ts";
-import { addCounts, campOf, changeOpen, countOf, countsText, handoverFor, heldKg, kgOf, orderFor, ownKg, planCounts, planPeakKg, planRow, SLOT_LABEL, SLOT_TIME } from "@/lib/model.ts";
+import { addCounts, campOf, changeOpen, countOf, countsText, handoverFor, heldKg, kgOf, onSite, orderFor, planCounts, planRow, SLOT_LABEL, SLOT_TIME } from "@/lib/model.ts";
 import { withinOrder, withQueue } from "@/lib/reducer.ts";
 import { useStore } from "@/lib/store.tsx";
 import type { Counts, PlanRow, ProductId, Slot } from "@/lib/types.ts";
@@ -48,7 +48,6 @@ export default function GasLeadHome() {
   }
 
   const asOf = dev.lastSync ? `As of ${shortStamp(dev.lastSync, today)}` : "Not synced yet";
-  const own = ownKg(o.own);
   const key = later.length && picked && later.includes(picked.split("|")[0]) ? picked : defaultKey;
   const [day, slotRaw] = key.split("|");
   const slot: Slot = slotRaw === "pm" ? "pm" : "am";
@@ -58,15 +57,13 @@ export default function GasLeadHome() {
   const left = addCounts(o.lines, planCounts(rest), -1);
   const next = withRow(o.plan, day, slot, counts);
   const within = withinOrder(o.lines, next);
-  const peak = planPeakKg(e, o.own, next);
-  const over = peak > e.limitKg;
   const changed = !!day && !sameCounts(counts, current);
   const open = !!day && changeOpen(s, day);
   const shown = e.products.filter((p) => (o.lines[p.id] ?? 0) > 0);
   const pastCutoff = s.clock.minutes >= toMinutes(e.cutoff);
   const asked = o.changes.filter((c) => c.state === "asked");
 
-  const reason = !changed ? "Change a number to save." : over ? `That puts up to ${peak} kg at your camp, over ${e.limitKg} kg.` : !within ? "That's more than is left of your order. There are no top-ups on site." : "";
+  const reason = !changed ? "Change a number to save." : !within ? "That's more than is left of your order. There are no top-ups on site." : "";
 
   const save = () => {
     dispatch({ type: "GASLEAD_CHANGE", ref: o.ref, day, slot, counts });
@@ -76,14 +73,22 @@ export default function GasLeadHome() {
       : "Saved on this phone. It sends when you reach the wifi box.");
   };
 
+  const here = onSite(s, camp.id);
+  const past = s.handovers.filter((h) => h.campId === camp.id).slice().reverse();
+
   const visitDays = [today, tomorrow].filter((d): d is string => !!d && e.days.includes(d));
 
   return (
     <SiteApp device="gaslead" title="Camp 404 gas">
       <div className="gx-spread"><h1>{camp.name}</h1><span className="gx-hint">Ren Notfound, Camp Gas Lead</span></div>
 
-      <KgMeter label="At your camp now" own={own} held={heldKg(s, camp.id) - own} limit={e.limitKg} asOf={asOf} />
-      <p className="gx-hint">This phone only knows what it last synced at the wifi box. The crew&apos;s count at your camp is what counts. <Q code="G6" /></p>
+      <Card className="gx-stack">
+        <h3>At your camp now</h3>
+        <p><b>{here.length} Gas24 {here.length === 1 ? "cylinder" : "cylinders"}, {heldKg(s, camp.id)} kg</b></p>
+        <TagList s={s} ids={here.map((c) => c.id)} none="None" />
+        <p className="gx-asof">{asOf}. This phone only knows what it last synced at the wifi box.</p>
+        <p className="gx-hint">Keep no more than 100 kg together. Fuel Management&apos;s gas team shows you where to put the rest. <Q code="G6" /></p>
+      </Card>
 
       {visitDays.length ? visitDays.map((d) => (
         <Card key={d} className="gx-stack">
@@ -127,8 +132,7 @@ export default function GasLeadHome() {
               </div>
             );
           })}
-          <KgMeter label="Most at your camp at once, with this change" own={own} held={peak - own} limit={e.limitKg} />
-          {changed && !open && !over ? (
+          {changed && !open ? (
             <Banner tone="warning" title={`It's past the ${e.cutoff} cut-off for ${day}.`}>Fuel Management decides this change once it reaches them. <Q code="G7" /></Banner>
           ) : null}
           <div>
@@ -139,7 +143,7 @@ export default function GasLeadHome() {
             Changes wait on this phone until you reach the wifi box. Each day&apos;s numbers close at {e.cutoff} the day before
             {tomorrow && pastCutoff ? `, so ${tomorrow} has closed` : ""}: after that, Fuel Management decides. There are no top-ups, so you can only move what you ordered between days. <Q code="G8" /> <Q code="G7" />
           </p>
-          <p className="gx-hint">Decision 015 names the Camp Lead for changing numbers. The demo lets the Camp Gas Lead do it too. <Q code="P" /></p>
+          <Signpost id="camp-numbers" />
         </Card>
       ) : null}
 
@@ -155,7 +159,15 @@ export default function GasLeadHome() {
         <QueueList state={state} device="gaslead" />
       </section>
 
-      <Btn block variant="secondary" href="/onsite/handover">Sign for a handover</Btn>
+      <section className="gx-stack" aria-labelledby="past">
+        <h3 id="past">What was signed for</h3>
+        <p className="gx-hint">You sign on the crew&apos;s phone or tablet when they reach your camp, never on this phone. A handover shows here once the crew&apos;s phone has synced. <Q code="RQ3" /></p>
+        {past.length ? past.map((h) => <HandoverCard key={h.id} s={s} h={h} />) : <Empty>No handovers yet.</Empty>}
+      </section>
+      <Signpost id="camp-missed" />
+
+      <Banner tone="danger" icon="alert" title="Gas leak?">Turn off the valve, move people away, and go to the emergency point or Rangers. <Q code="P" /></Banner>
+      <Signpost id="camp-leak" />
     </SiteApp>
   );
 }

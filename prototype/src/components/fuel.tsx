@@ -9,10 +9,12 @@ import type { Counts, CylState, Cylinder, Edition, Exception, Slot, State } from
 import { Code } from "./ui.tsx";
 
 export const EXCEPTION_LABEL: Record<Exception["kind"], string> = {
-  over_limit: "Over 100 kg",
-  missed: "Missed stop",
-  no_empties: "No empties to swap",
+  missed: "Nobody at the camp",
+  access: "Couldn't get there",
+  damaged: "Damaged cylinder",
+  leak: "Leaking cylinder",
   count: "Count doesn't match",
+  other: "Something else",
 };
 
 export const RUNS = ["Run A", "Run B", "Run C"];

@@ -22,10 +22,10 @@ export default function SignIn() {
         </div>
         <div className="gx-stack">
           <Btn block onClick={enter}>Continue with your AfrikaBurn account</Btn>
-          <p className="gx-hint" style={{ textAlign: "center" }}>The same login as the Contributors App. Your camp, its code and your ERF come from there. In this demo it signs you in as Alice Hatter, Camp Lead of Camp 404.</p>
+          <p className="gx-hint" style={{ textAlign: "center" }}>The same login as the Contributors App. Your camp comes from there. In this demo it signs you in as Alice Hatter, Camp Lead of Camp 404.</p>
         </div>
         <QBox code="G19">
-          <p style={{ fontSize: 14 }}>If the Contributors App link isn&apos;t ready in time, the Gas App waits for it: there&apos;s no separate sign-up.</p>
+          <p style={{ fontSize: 14 }}>Your ERF, camp code and address follow from placement: automatically if the apps are linked, otherwise a theme camp wrangler enters them.</p>
         </QBox>
       </div>
     </PhoneApp>

@@ -4,7 +4,7 @@ import { SiteApp } from "@/components/frames.tsx";
 import { handoverWaiting, QueueList } from "@/components/onsite.tsx";
 import { Card, Chip, Code, Empty, Q } from "@/components/ui.tsx";
 import { plural } from "@/lib/format.ts";
-import { atCompound, campOf, countsText, handoverFor, onSite, runOf, SLOT_LABEL, SLOT_TIME, tagText, visits } from "@/lib/model.ts";
+import { atCompound, campOf, countsText, handoverFor, onSite, placeText, runOf, SLOT_LABEL, SLOT_TIME, tagText, visits } from "@/lib/model.ts";
 import { withQueue } from "@/lib/reducer.ts";
 import { useGo, useStore } from "@/lib/store.tsx";
 import type { Counts, Cylinder, Order, PlanRow, ProductId, Slot, State } from "@/lib/types.ts";
@@ -82,7 +82,7 @@ export default function CrewRuns() {
             return (
               <Card key={c.id} onClick={() => go(`/crew/stop?camp=${c.id}&slot=am`)}>
                 <div className="gx-spread"><b>{c.name}</b>{done ? <Chip tone="success">Done</Chip> : <Chip tone="warning">To do</Chip>}</div>
-                <span className="gx-hint">ERF {c.erf} · {done && !out.length ? "Everything collected" : `${plural(out.length, "cylinder")} still at camp`}</span>
+                <span className="gx-hint">{placeText(c)} · {done && !out.length ? "Everything collected" : `${plural(out.length, "cylinder")} still at camp`}</span>
                 {out.length ? <span className="gx-row" style={{ gap: 6 }}>{out.map((x) => <Code key={x.id} code={tagText(c, x)} />)}</span> : null}
               </Card>
             );
@@ -123,7 +123,7 @@ export default function CrewRuns() {
                       {done ? <Chip tone={waiting ? "warning" : "success"}>{waiting ? "Done, waiting to send" : "Done"}</Chip> : <Chip tone="outline">To do</Chip>}
                     </span>
                   </div>
-                  <span className="gx-hint">ERF {camp.erf} · {SLOT_LABEL[st.slot]}, {SLOT_TIME[st.slot]}</span>
+                  <span className="gx-hint">{placeText(camp)} · {SLOT_LABEL[st.slot]}, {SLOT_TIME[st.slot]}</span>
                   <span>Deliver {countsText(e, st.row.counts)}, collect the empties</span>
                 </Card>
               );

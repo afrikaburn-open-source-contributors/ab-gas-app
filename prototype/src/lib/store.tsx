@@ -34,7 +34,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       const saved = window.localStorage.getItem(STORAGE_KEY);
       if (saved) {
         const parsed = JSON.parse(saved) as State;
-        if (parsed.version === 1) rawDispatch({ type: "REPLACE", state: parsed });
+        if (parsed.version === 2) rawDispatch({ type: "REPLACE", state: parsed });
       }
     } catch {
       /* a broken save just means a fresh start */
@@ -44,7 +44,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       if (e.key !== STORAGE_KEY || !e.newValue) return;
       try {
         const next = JSON.parse(e.newValue) as State;
-        if (next.version !== 1) return;
+        if (next.version !== 2) return;
         fromOtherTab.current = true;
         rawDispatch({ type: "REPLACE", state: next });
       } catch {

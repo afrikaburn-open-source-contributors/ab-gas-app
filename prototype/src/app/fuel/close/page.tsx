@@ -3,8 +3,8 @@
 import { useState, type ReactNode } from "react";
 import { Console } from "@/components/frames.tsx";
 import { byCamp, countByProduct, CountGrid, TagList } from "@/components/fuel.tsx";
-import { Btn, Card, Dialog, Empty, Q, Table, Timeline } from "@/components/ui.tsx";
-import { campOf, countsText, SEAL_LABEL } from "@/lib/model.ts";
+import { Btn, Card, Dialog, Empty, Q, Signpost, Table, Timeline } from "@/components/ui.tsx";
+import { campOf, countsText, erfText, refundsOpen, SEAL_LABEL } from "@/lib/model.ts";
 import { useStore } from "@/lib/store.tsx";
 import type { Counts, ReturnCount, Seal } from "@/lib/types.ts";
 
@@ -32,6 +32,8 @@ export default function FuelClose() {
 
   const out = byCamp(state, "camp");
   const outCount = out.reduce((a, g) => a + g.cyls.length, 0);
+  const owed = refundsOpen(state);
+  const invoiceless = state.orders.filter((o) => o.signedOff && !o.invoice);
   const back = state.cylinders.filter((c) => c.state === "collected" || c.state === "gas24");
   const neverDelivered = countByProduct(state.cylinders.filter((c) => c.state === "compound"));
   const crewSync = state.devices.crew.lastSync;
@@ -39,7 +41,7 @@ export default function FuelClose() {
   let action: ReactNode = null;
   if (phase === "operations") action = <Btn onClick={() => setConfirm("end")}>End deliveries</Btn>;
   else if (phase === "settling" && !returns) action = <Btn onClick={() => setConfirm("return")}>Send back to Gas24</Btn>;
-  else if (returns && phase !== "closed") action = <Btn disabled={!returns.confirmed} onClick={() => setConfirm("close")}>Close the year</Btn>;
+  else if (returns && phase !== "closed") action = <Btn disabled={!returns.confirmed || owed.length > 0} onClick={() => setConfirm("close")}>Close the year</Btn>;
 
   const steps: { done: boolean; now: boolean; title: string; small: ReactNode }[] = [
     {
@@ -55,8 +57,12 @@ export default function FuelClose() {
       small: returns?.confirmed ? `Counted ${returns.confirmed}.` : returns ? <>Waiting for Gas24. The year can&apos;t close until it has counted. <Q code="G11" /></> : <>Gas24 counts on its own console. <Q code="G11" /></>,
     },
     {
-      done: phase === "closed", now: !!returns?.confirmed && phase !== "closed", title: "Close the year",
-      small: "Gas24 settles each camp's deposits and gas credit, and every Camp Lead gets a statement.",
+      done: !!returns?.confirmed && !owed.length, now: !!returns?.confirmed && owed.length > 0, title: "Gas24 signs off and refunds every camp",
+      small: returns?.confirmed && owed.length ? <>{owed.length} {owed.length === 1 ? "refund is" : "refunds are"} still open. The year can&apos;t close until every one is recorded. <Q code="G12" /></> : "Deposits, and unused sealed gas less the handling fee.",
+    },
+    {
+      done: phase === "closed", now: !!returns?.confirmed && !owed.length && phase !== "closed", title: "Close the year",
+      small: "Once every refund is closed out.",
     },
   ];
 
@@ -81,7 +87,7 @@ export default function FuelClose() {
       },
       close: {
         title: `Close the ${e.year} gas year?`,
-        body: <p>Every Camp Lead gets an email that their statement is ready. Gas24 settles deposits and gas credit.</p>,
+        body: <p>Every refund is recorded. {outCount ? `${outCount} ${outCount === 1 ? "cylinder is" : "cylinders are"} still out, with the deposit held. ` : ""}{invoiceless.length ? `Gas24 hasn't added its invoice for ${invoiceless.map((o) => campOf(state, o.campId).name).join(", ")}.` : "Every camp has Gas24's full invoice."}</p>,
         button: "Close the year", done: `The ${e.year} gas year is closed.`, run: () => dispatch({ type: "CLOSE_YEAR" }),
       },
     };
@@ -105,7 +111,7 @@ export default function FuelClose() {
             {out.length ? (
               <Table head={["Camp", "ERF", "Cylinders", "Tags"]} rows={out.map(({ campId, cyls }) => {
                 const camp = campOf(state, campId);
-                return { key: campId, cells: [<b key="n">{camp.name}</b>, camp.erf, <span key="c" className="gx-num">{cyls.length}</span>, <TagList key="t" s={state} cyls={cyls} />] };
+                return { key: campId, cells: [<b key="n">{camp.name}</b>, erfText(camp), <span key="c" className="gx-num">{cyls.length}</span>, <TagList key="t" s={state} cyls={cyls} />] };
               })} />
             ) : <Empty>No Gas24 cylinders are out at camps.</Empty>}
             <p className="gx-hint">A camp can return a cylinder to Gas24 at any time for its deposit, also after the event. Fuel Management chases cylinders until {e.finalCollection}.</p>
@@ -121,7 +127,7 @@ export default function FuelClose() {
               }))} />
             ) : <Empty>Nothing collected yet.</Empty>}
             {Object.keys(neverDelivered).length ? <p className="gx-hint">Never delivered, still at the compound: {countsText(e, neverDelivered)}. They go back to Gas24 sealed.</p> : null}
-            <p className="gx-hint">Only sealed-full cylinders earn gas credit, less the {e.creditFeePct}% handling fee. <Q code="G17" /></p>
+            <p className="gx-hint">Only sealed-full cylinders earn their gas back, less the handling fee. <Q code="G17" /></p>
           </Card>
 
           {returns ? (
@@ -141,6 +147,10 @@ export default function FuelClose() {
         <Card className="gx-stack">
           <h3>Closing the year</h3>
           <Timeline items={steps.map((s) => ({ state: s.done ? DONE : s.now ? NOW : TODO, title: s.title, small: s.small }))} />
+          {returns?.confirmed && owed.length ? (
+            <Table head={["Refund still open", "Where it is"]} rows={owed.map((o) => ({ key: o.ref, cells: [campOf(state, o.campId).name, o.signedOff ? "Signed off, not paid yet" : "Waiting for Gas24's sign-off"] }))} />
+          ) : null}
+          <Signpost id="refund-deadline" />
           {phase === "closed" ? <p className="gx-hint">The year is closed. Statements are with the Camp Leads.</p> : null}
         </Card>
       </div>

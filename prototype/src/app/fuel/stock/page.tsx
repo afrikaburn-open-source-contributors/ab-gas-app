@@ -2,8 +2,8 @@
 
 import { Console } from "@/components/frames.tsx";
 import { byCamp, countByProduct, CountGrid } from "@/components/fuel.tsx";
-import { Banner, Btn, Card, Empty, Q, Table } from "@/components/ui.tsx";
-import { campOf, countsText, heldKg, kgOf, orderFor, ownKg } from "@/lib/model.ts";
+import { Banner, Btn, Card, Empty, Q, Signpost, Table } from "@/components/ui.tsx";
+import { campOf, countsText, erfText, kgOf } from "@/lib/model.ts";
 import { useStore } from "@/lib/store.tsx";
 import type { CylState, Edition, State } from "@/lib/types.ts";
 
@@ -40,7 +40,7 @@ export default function FuelStock() {
           </>
         )}
         <p className="gx-hint">
-          How cylinders are checked isn&apos;t decided: tags have no QR code. This demo counts the load by product here, and the crew ticks tags by number, such as DHA 3/8. <Q code="RQ5" />
+          Every cylinder is tracked by its tag, which has no QR code. How the crew records it is still open. This demo counts the load by product here, and the crew ticks tags by number, such as DHA 3/8. <Q code="RQ5" />
         </p>
       </Card>
 
@@ -52,39 +52,35 @@ export default function FuelStock() {
 
       <Card className="gx-stack">
         <h3>At camps</h3>
-        <CampTable s={state} st="camp" atCamp empty="No Gas24 cylinders are at camps." />
+        <CampTable s={state} st="camp" empty="No Gas24 cylinders are at camps." />
+        <p className="gx-hint">Your gas team makes sure no more than 100 kg is stored together at a camp. <Q code="G6" /></p>
         <p className="gx-asof">
           {crewSync ? `As of the crew phone's last sync, ${crewSync}.` : "The crew phone hasn't synced yet."} Nothing on site is live: a handover shows here once the crew syncs at the wifi box.
         </p>
       </Card>
+      <div className="grid2"><Signpost id="storage-kg" /><Signpost id="stock-extra" /></div>
     </Console>
   );
 }
 
-function CampTable({ s, st, atCamp, empty }: { s: State; st: CylState; atCamp?: boolean; empty: string }) {
+function CampTable({ s, st, empty }: { s: State; st: CylState; empty: string }) {
   const e: Edition = s.edition;
   const groups = byCamp(s, st);
   if (!groups.length) return <Empty>{empty}</Empty>;
   const all = countByProduct(groups.flatMap((g) => g.cyls));
   const products = e.products.filter((p) => (all[p.id] ?? 0) > 0);
-  const head = ["Camp", "ERF", ...products.map((p) => p.label), "Cylinders", "kg", ...(atCamp ? ["Own kg", "Holds now"] : [])];
+  const head = ["Camp", "ERF", ...products.map((p) => p.label), "Cylinders", "kg"];
   const rows = groups.map(({ campId, cyls }) => {
     const camp = campOf(s, campId);
     const c = countByProduct(cyls);
-    const o = orderFor(s, campId);
-    const held = heldKg(s, campId);
     return {
       key: campId,
       cells: [
         <b key="n">{camp.name}</b>,
-        camp.erf,
+        erfText(camp),
         ...products.map((p) => <span key={p.id} className="gx-num">{c[p.id] ?? "·"}</span>),
         <span key="t" className="gx-num">{cyls.length}</span>,
         <span key="k" className="gx-num">{kgOf(e, c)}</span>,
-        ...(atCamp ? [
-          <span key="o" className="gx-num">{o ? ownKg(o.own) : 0}</span>,
-          <span key="h" className="gx-num">{held} of {e.limitKg} kg{held > e.limitKg ? ", over the limit" : ""}</span>,
-        ] : []),
       ],
     };
   });

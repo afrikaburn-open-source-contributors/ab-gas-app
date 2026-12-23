@@ -3,8 +3,8 @@
 A clickable demo of the AfrikaBurn Gas App, for the product owners to try before the app
 exists. It follows the frozen [scope pack](../docs/requirements/scope/README.md) and the
 [decision records](../docs/requirements/decisions-record.md). Where the scope pack's
-wireframes are older than a decision (no top-ups, no QR codes on tags, the 100 kg limit
-blocking at every point), the demo follows the decision.
+wireframes are older than a decision (no top-ups, no QR codes on tags, no 100 kg limit on
+orders, refunds instead of credit), the demo follows the decision.
 
 **This is not the app.** It has no sign-in, no server, no database and no real data. It is
 a throwaway, and none of its code is meant to become the app
@@ -19,18 +19,19 @@ Once a maintainer turns GitHub Pages on, `main` publishes it at
 
 ## What you can do in it
 
-The start page lists 18 journeys for six roles, all from the repository's fictional cast
+The start page lists 20 journeys for seven roles, all from the repository's fictional cast
 ([`AGENTS.md`](../AGENTS.md) §Cast). Each journey says which moment of the year it starts
 from and loads it for you.
 
 | Role | Who you are | Where | Journeys |
 | --- | --- | --- | --- |
-| Camp Lead | Alice Hatter, Camp 404 (code `DHA`), phone first | `/camp`: order, plan, statement, sign-in | Order gas, follow approval and payment, change your daily numbers, the statement after the event |
-| Camp Gas Lead | Ren Notfound, on a phone, offline | `/onsite`, `/onsite/handover` | On site with no signal, sign for a handover |
+| Camp Lead | Alice Hatter, Camp 404 (code `DHA`), phone first | `/camp`: order, plan, statement, sign-in | Order gas and say what it's for, follow approval and payment, change your daily numbers, the statement after the event |
+| Camp Gas Lead | Ren Notfound, on a phone, offline | `/onsite`, and the crew's `/crew/stop` to sign | On site with no signal, sign on the crew's device |
 | Fuel Management crew | Jabu, on a phone, offline | `/crew`, `/crew/stop` | Run a delivery round, final collection |
-| Fuel Management | Kim van Zyl, on a desktop | `/fuel`: setup, orders, stock, runs, close | Set up the year, orders and the limit, count in Gas24's load, the run plan and changes, chase and send back |
-| Gas24 | Orders and finance, on a desktop | `/gas24`: prices, tags, returns | Confirm prices, orders and payments, print tags and send the load, count returns and settle |
-| AfrikaBurn | Staff who approve, on a desktop | `/afrikaburn` | Approve gas purchases |
+| Fuel Management | Kim van Zyl, on a desktop | `/fuel`: setup, orders, stock, cylinders, runs, close | Set up the year, follow the orders, count in Gas24's load, the run plan and changes, find a cylinder by its tag, chase and send back |
+| Gas24 | Orders and finance, on a desktop | `/gas24`: prices, tags, returns | Enter and lock prices, orders and payments, print tags and send the load, count returns and refund |
+| AfrikaBurn | Staff who approve, on a desktop | `/afrikaburn` | Approve orders |
+| Theme camp wrangler | AfrikaBurn placement, on a desktop | `/placement` | Add an ERF, code and address |
 
 The other camps (Karoo Kombuis, Dust Bunnies, The Long Drop Inn, Vuurvlieg Collective and
 Stofpad Saloon) order alongside Camp 404 in the sample year.
@@ -46,9 +47,14 @@ The bar at the top of every screen lets you:
 - **read the emails** the app would send, which never leave the browser;
 - **read the guide** of journeys to try;
 - **read the open questions**. Screens that depend on one carry a tag with its code
-  (`G7`, `RQ3`), and where the demo fills a gap itself the tag says **Proposed**. Some
-  have a switch to try each answer, such as whether the Camp Gas Lead signs a handover on
-  a Fuel Management tablet or on their own phone. A switch is not an answer.
+  (`G7`, `RQ3`), and where the demo fills a gap itself the tag says **Proposed**. The handling
+  fee has a switch to try 10% and 15%. A switch is not an answer;
+- **follow the signposts**. Where the requirements don't say what should happen, a
+  signpost on the screen asks, says what the demo does for now, and takes your answer
+  through the Feedback panel. The open questions panel lists them all, and **Hide
+  signposts** in the bar clears them from the screens. They live in
+  [`src/lib/signposts.ts`](src/lib/signposts.ts): remove one when a decision record
+  answers it.
 
 The Camp Gas Lead's and the crew's phones are offline first. Each has its own switch
 ("Walk to the wifi box", "Drive to the wifi box"): taps wait on the phone and reach
@@ -56,7 +62,7 @@ everyone else only when the phone is back in range, and the phone says when it w
 updated. Both phones use the on-site theme, high contrast for sunlight.
 
 Everything you do in the journeys is kept in this browser only (`localStorage`, under the
-key `ab-gas-demo-v1`). Open a second tab to play two people at once: the tabs share the
+key `ab-gas-demo-v2`). Open a second tab to play two people at once: the tabs share the
 same data. **Reset** in the bar starts the moment over, and **Night** switches the Camp
 Lead's phone and the desktop consoles to the dark theme.
 
@@ -106,9 +112,10 @@ pnpm check    # types, tests and the static build, as CI runs them
 ```
 
 The tests in [`test/`](test/) cover the rules the journeys rely on, such as the order
-total, the 100 kg limit (own cylinders included) when ordering and at each stop, no tags
-before approval and payment, changes after the cut-off, the offline queue and the
-statement's gas credit less the 15% fee. They also check the feedback record's shape.
+total, automatic approval for kitchens, the gas safety plan for flame effects, prices that
+lock, no tags before approval, payment and placement, changes after the cut-off, the
+offline queue, the statement and the refunds that must be paid before the year closes. They
+also check that every signpost is on its screen, and the feedback record's shape.
 
 ## Stack
 
@@ -121,8 +128,8 @@ The fonts are Barlow Semi Condensed, under the [SIL Open Font License](src/app/f
 
 | Where | What |
 | --- | --- |
-| [`src/app/`](src/app/) | One folder per role: `camp/`, `onsite/`, `crew/`, `fuel/`, `gas24/`, `afrikaburn/` |
-| [`src/lib/`](src/lib/) | The sample data, the moments of the year, the journeys, the open questions and the rules that change state |
+| [`src/app/`](src/app/) | One folder per role: `camp/`, `onsite/`, `crew/`, `fuel/`, `gas24/`, `afrikaburn/`, `placement/` |
+| [`src/lib/`](src/lib/) | The sample data, the moments of the year, the journeys, the open questions, the signposts and the rules that change state |
 | [`src/components/`](src/components/) | The demo bar, the phone and desktop frames, the Feedback panel and shared pieces |
 
 ## Publishing

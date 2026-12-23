@@ -1,6 +1,6 @@
 /* Rules and sums the screens share. Pure functions of the state, so the tests can check them. */
 
-import type { Camp, Counts, Cylinder, Edition, HandoverRecord, Order, OwnCylinder, PlanRow, Product, ProductId, Slot, State } from "./types.ts";
+import type { Camp, Counts, Cylinder, Edition, GasUse, HandoverRecord, Order, PlanRow, Product, ProductId, SafetyPlan, Slot, State } from "./types.ts";
 
 export const SLOT_LABEL: Record<Slot, string> = { am: "Morning", pm: "Afternoon" };
 export const SLOT_TIME: Record<Slot, string> = { am: "08:00 to 12:00", pm: "13:00 to 17:00" };
@@ -15,10 +15,6 @@ export function countOf(c: Counts): number {
 
 export function kgOf(edition: Edition, c: Counts): number {
   return Object.entries(c).reduce((a, [id, n]) => a + product(edition, id as ProductId).kg * (n ?? 0), 0);
-}
-
-export function ownKg(own: OwnCylinder[]): number {
-  return own.reduce((a, o) => a + o.kg * o.qty, 0);
 }
 
 export function addCounts(a: Counts, b: Counts, sign = 1): Counts {
@@ -39,11 +35,10 @@ export interface Totals {
   gas: number;
   deposits: number;
   delivery: number;
-  credit: number;
   total: number;
 }
 
-export function orderTotals(edition: Edition, lines: Counts, credit = 0): Totals {
+export function orderTotals(edition: Edition, lines: Counts): Totals {
   let gas = 0;
   let deposits = 0;
   for (const p of edition.products) {
@@ -52,9 +47,7 @@ export function orderTotals(edition: Edition, lines: Counts, credit = 0): Totals
     deposits += n * p.deposit;
   }
   const delivery = countOf(lines) * edition.deliveryCharge;
-  const before = gas + deposits + delivery;
-  const used = Math.min(credit, before);
-  return { gas, deposits, delivery, credit: used, total: before - used };
+  return { gas, deposits, delivery, total: gas + deposits + delivery };
 }
 
 export function paid(o: Order): number {
@@ -62,14 +55,14 @@ export function paid(o: Order): number {
 }
 
 export function orderDue(s: State, o: Order): number {
-  return orderTotals(s.edition, o.lines, campOf(s, o.campId).credit).total;
+  return orderTotals(s.edition, o.lines).total;
 }
 
 export function isPaid(s: State, o: Order): boolean {
   return paid(o) >= orderDue(s, o);
 }
 
-/** Tags and deliveries wait for payment and AfrikaBurn's approval (decisions 011, 025). */
+/** Tags and deliveries wait for payment and AfrikaBurn's approval (decisions 011, 034). */
 export function cleared(s: State, o: Order): boolean {
   return o.approval === "approved" && (isPaid(s, o) || !!o.override);
 }
@@ -80,12 +73,16 @@ export interface StatementLine {
 }
 
 /** After the event: deposits back for every cylinder returned, gas back for sealed-full ones,
- *  less the handling fee (decision 012). Gas24 settles it (decision 018). */
+ *  less the handling fee (decisions 012 and 035). Whether the fee is 10% or 15%, and what the
+ *  transport charge covers, is open (G17): the demo has a switch for one and no sum for the other. */
 export function statement(s: State, o: Order): { lines: StatementLine[]; back: number } {
+  if (o.signedOff) return { lines: o.signedOff.lines, back: o.signedOff.amount }; // never changes after sign-off
   const e = s.edition;
   const cyl = s.cylinders.filter((c) => c.campId === o.campId && !c.spare);
   const lines: StatementLine[] = [];
+  const pct = s.demo.feePct;
   let back = 0;
+  let anySealed = false;
   for (const p of e.products) {
     const mine = cyl.filter((c) => c.product === p.id);
     const returned = mine.filter((c) => c.state === "gas24" || c.state === "collected");
@@ -96,19 +93,21 @@ export function statement(s: State, o: Order): { lines: StatementLine[]; back: n
       back += dep;
     }
     if (sealed.length) {
+      anySealed = true;
       const gas = sealed.length * p.gas;
-      const fee = Math.round((gas * e.creditFeePct) / 100);
+      const fee = Math.round((gas * pct) / 100);
       lines.push({ label: `Sealed full, gas back: ${sealed.length} × ${p.label}`, amount: gas });
-      lines.push({ label: `Handling fee, ${e.creditFeePct}%`, amount: -fee });
+      lines.push({ label: `Handling fee, ${pct}%`, amount: -fee });
       back += gas - fee;
     }
     const missing = mine.length - returned.length;
-    if (missing > 0 && s.phase !== "operations") lines.push({ label: `Not back yet: ${missing} × ${p.label}, deposit held`, amount: 0 });
+    if (missing > 0 && (s.phase === "settling" || s.phase === "closed")) lines.push({ label: `Not back yet: ${missing} × ${p.label}, deposit held`, amount: 0 });
   }
+  if (anySealed) lines.push({ label: "Transport for unused cylinders: amount to confirm", amount: 0 });
   return { lines, back };
 }
 
-/* ---- The 100 kg limit (decisions 003 and 019) ---- */
+/* ---- Camps, placement and what is where ---- */
 
 export function campOf(s: State, id: string): Camp {
   return s.camps.find((c) => c.id === id)!;
@@ -122,18 +121,55 @@ export function onSite(s: State, campId: string): Cylinder[] {
   return s.cylinders.filter((c) => c.campId === campId && c.state === "camp");
 }
 
-/** What the camp holds now: its own cylinders plus every Gas24 cylinder at its camp, at nominal size. */
+/** Kg of Gas24 cylinders at the camp, at nominal size. Information only: the app sets no limit (033). */
 export function heldKg(s: State, campId: string): number {
-  const o = orderFor(s, campId);
-  return (o ? ownKg(o.own) : 0) + onSite(s, campId).reduce((a, c) => a + product(s.edition, c.product).kg, 0);
+  return onSite(s, campId).reduce((a, c) => a + product(s.edition, c.product).kg, 0);
 }
 
-/** The most a day plan puts at the camp at once, assuming the camp hands back the previous
- *  visit's cylinders on each visit (a like-for-like swap). Proposed: the crew's count at the
- *  stop is what the limit is checked against. */
-export function planPeakKg(edition: Edition, own: OwnCylinder[], plan: PlanRow[]): number {
-  const visits = plan.map((r) => kgOf(edition, r.counts));
-  return ownKg(own) + (visits.length ? Math.max(...visits) : 0);
+/** "DHA005, 8ish & F", or that the project isn't placed yet. */
+export function placeText(camp: Camp): string {
+  return camp.placement ? `${camp.placement.erf}, ${camp.placement.address}` : "Not placed yet";
+}
+
+export function erfText(camp: Camp): string {
+  return camp.placement?.erf ?? "Not placed yet";
+}
+
+/* ---- What the gas is for (decisions 034 and 037) ---- */
+
+export const USE_LABEL: Record<GasUse, string> = {
+  kitchen: "Cooking in a kitchen",
+  water: "Heating water",
+  flame: "Flame effects",
+  other: "Something else",
+};
+
+export function usesText(uses: GasUse[], note = ""): string {
+  return uses.map((u) => (u === "other" && note.trim() ? note.trim() : USE_LABEL[u])).join(", ");
+}
+
+/** Only an order that is all for a kitchen is approved without anyone looking at it (034). */
+export function autoApproved(uses: GasUse[]): boolean {
+  return uses.length === 1 && uses[0] === "kitchen";
+}
+
+/** What a safety plan still needs, in the words the order page shows. */
+export function safetyGaps(p: SafetyPlan): string[] {
+  const out: string[] = [];
+  if (!p.system.trim()) out.push("describe the gas system");
+  if (!p.protection.trim()) out.push("say how the cylinders are protected");
+  if (!p.equipment.trim()) out.push("list the gas-rated equipment");
+  if (!p.photos) out.push("add a photo");
+  if (!p.drawings) out.push("add a drawing");
+  if (!p.schematic) out.push("add the layout");
+  return out;
+}
+
+/* ---- After the event ---- */
+
+/** Orders whose money isn't settled: approved, paid something, and not refunded (035). */
+export function refundsOpen(s: State): Order[] {
+  return s.orders.filter((o) => paid(o) > 0 && !o.refund);
 }
 
 export function planCounts(plan: PlanRow[]): Counts {
@@ -172,13 +208,6 @@ export function atCompound(s: State, campId: string, id: ProductId): Cylinder[] 
   return s.cylinders.filter((c) => c.campId === campId && c.product === id && c.state === "compound" && !c.spare).sort((a, b) => a.n - b.n);
 }
 
-/** Whether a stop may go ahead: what the camp holds after the crew collects, plus what it delivers. */
-export function stopCheck(s: State, campId: string, collectIds: string[], deliverIds: string[]): { after: number; ok: boolean } {
-  const kg = (ids: string[]) => ids.reduce((a, id) => a + product(s.edition, s.cylinders.find((c) => c.id === id)!.product).kg, 0);
-  const after = heldKg(s, campId) - kg(collectIds) + kg(deliverIds);
-  return { after, ok: after <= s.edition.limitKg };
-}
-
 /* ---- Days and cut-offs ---- */
 
 export function nextDay(edition: Edition, day: string): string | undefined {
@@ -199,8 +228,24 @@ export function changeOpen(s: State, day: string): boolean {
   return s.clock.minutes < h * 60 + m;
 }
 
+/** The seven fields on every tag (decision 038). */
+export function tagFields(s: State, c: Cylinder): [string, string][] {
+  const camp = campOf(s, c.campId);
+  const p = product(s.edition, c.product);
+  return [
+    ["Camp", camp.name],
+    ["Bottle code", tagText(camp, c)],
+    ["Camp address", camp.placement?.address ?? ""],
+    ["Camp ERF", camp.placement?.erf ?? ""],
+    ["Gas", p.id.startsWith("lpg") ? "LPG" : "Propane"],
+    ["Size", `${p.kg} kg`],
+    ["Gas Lead", orderFor(s, c.campId)?.gasLead.name ?? ""],
+  ];
+}
+
 export function tagText(camp: Camp, c: Cylinder): string {
-  return c.spare ? `${camp.code} ${c.n}` : `${camp.code} ${c.n}/${c.of}`;
+  const code = camp.placement?.code ?? "";
+  return c.spare ? `${code} ${c.n}` : `${code} ${c.n}/${c.of}`;
 }
 
 export const SEAL_LABEL = { sealed: "Sealed full", part: "Part used", empty: "Empty" } as const;
@@ -208,8 +253,8 @@ export const SEAL_LABEL = { sealed: "Sealed full", part: "Part used", empty: "Em
 export const STATE_LABEL: Record<Cylinder["state"], string> = {
   ordered: "Ordered",
   tagged: "Tagged at Gas24",
-  compound: "At the compound",
+  compound: "In the storage yard",
   camp: "At the camp",
-  collected: "Back at the compound",
+  collected: "Back in storage",
   gas24: "Returned to Gas24",
 };

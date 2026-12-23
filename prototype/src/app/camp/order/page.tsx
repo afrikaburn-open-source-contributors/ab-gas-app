@@ -2,24 +2,22 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { PhoneApp } from "@/components/frames.tsx";
-import { CountsEditor, KgMeter, OrderSummary, PlanTable, Stepper } from "@/components/gas.tsx";
-import { Alt, Banner, Btn, Card, Choice, Code, Empty, Field, Icon, KV, Q, QBox, Radio, RadioGroup, Select, Stat, Steps, TextLink } from "@/components/ui.tsx";
+import { CountsEditor, OrderSummary, PlanTable, UseSummary } from "@/components/gas.tsx";
+import { Alt, Banner, Btn, Card, Choice, Code, Empty, Field, KV, Photo, Q, QBox, Radio, RadioGroup, Select, Signpost, Stat, Steps, TextLink } from "@/components/ui.tsx";
 import { rand } from "@/lib/format.ts";
-import { campOf, countOf, countsText, kgOf, orderFor, orderTotals, ownKg, planCounts, planPeakKg, SLOT_LABEL, SLOT_TIME } from "@/lib/model.ts";
+import { campOf, countOf, countsText, kgOf, orderFor, orderTotals, autoApproved, planCounts, safetyGaps, SLOT_LABEL, SLOT_TIME, USE_LABEL } from "@/lib/model.ts";
 import { withinOrder } from "@/lib/reducer.ts";
 import { PEOPLE } from "@/lib/seed.ts";
 import { useGo, useStore } from "@/lib/store.tsx";
-import type { Counts, Draft, DraftStep, Edition, OwnCylinder, PlanRow, ProductId, Slot } from "@/lib/types.ts";
+import type { Counts, Draft, DraftStep, Edition, GasUse, PlanRow, ProductId, Slot } from "@/lib/types.ts";
 
 const STEPS: [DraftStep, string][] = [
   ["products", "What you need"],
-  ["own", "Your own cylinders"],
+  ["use", "What it's for"],
   ["plan", "What arrives each day"],
   ["contact", "Camp Gas Lead"],
   ["review", "Check and place"],
 ];
-
-const OWN_SIZES = [3, 5, 7, 9, 14, 19, 48];
 
 /** Drops products with no cylinders, so sums and tables stay tidy. */
 function clean(c: Counts): Counts {
@@ -50,21 +48,17 @@ function fitPlan(e: Edition, lines: Counts, plan: PlanRow[]): PlanRow[] {
   return out;
 }
 
-/** How far each stepper of one visit can go: no more than is left of the order, and never
- *  so much that the visit and the camp's own cylinders pass the limit (decisions 015, 019). */
-function visitMax(e: Edition, lines: Counts, others: Counts, current: Counts, own: number): { max: Counts; capped: boolean } {
-  const room = Math.max(0, e.limitKg - own - kgOf(e, current));
-  const max: Counts = {};
-  let capped = false;
-  for (const p of e.products) {
-    const cur = current[p.id] ?? 0;
-    const left = Math.max(0, (lines[p.id] ?? 0) - (others[p.id] ?? 0) - cur);
-    const byLimit = Math.floor(room / p.kg);
-    if (left > byLimit) capped = true;
-    max[p.id] = cur + Math.min(left, byLimit);
-  }
-  return { max, capped };
+/** How far each stepper of one visit can go: no more than is left of the order (decision 015). */
+function visitMax(e: Edition, lines: Counts, others: Counts): Counts {
+  return Object.fromEntries(e.products.map((p) => [p.id, Math.max(0, (lines[p.id] ?? 0) - (others[p.id] ?? 0))]));
 }
+
+const USES: [GasUse, string][] = [
+  ["kitchen", "Approved automatically if it's all for a kitchen"],
+  ["water", "Showers or washing up"],
+  ["flame", "Needs a gas safety plan, and AfrikaBurn checks in with you"],
+  ["other", "Tell us what"],
+];
 
 const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 
@@ -91,6 +85,7 @@ export default function OrderGas() {
           <p>{countsText(e, order.lines)}: {kgOf(e, order.lines)} kg, placed {order.placedAt}.</p>
           <p className="gx-hint">How many cylinders you ordered can&apos;t be changed here. Ask Fuel Management if it must change. <Q code="RQ4" /></p>
         </Card>
+        <Signpost id="order-changes" />
         <p>You can still change how many arrive each day.</p>
         <Btn block href="/camp/plan">Change your daily numbers</Btn>
         <TextLink href="/camp">Back to your order</TextLink>
@@ -115,13 +110,14 @@ export default function OrderGas() {
   const idx = STEPS.findIndex(([k]) => k === d.step);
   const step = (k: DraftStep) => { set({ step: k }); window.scrollTo(0, 0); };
   const lead = state.people[camp.leadId];
-  const own = ownKg(d.own);
   const ordered = countOf(d.lines);
   const placed = countOf(planCounts(d.plan));
-  const peak = planPeakKg(e, d.own, d.plan);
-  const overPeak = peak > e.limitKg;
+  const flame = d.uses.includes("flame");
+  const gaps = flame ? safetyGaps(d.safety) : [];
+  const useBlocked = !d.uses.length ? "Pick at least one use." : d.uses.includes("other") && !d.useNote.trim() ? "Say what else it's for." : gaps.length ? `Finish the safety plan: ${gaps.join(", ")}.` : "";
+  const auto = autoApproved(d.uses);
   const fits = withinOrder(d.lines, d.plan);
-  const t = orderTotals(e, d.lines, camp.credit);
+  const t = orderTotals(e, d.lines);
   const shown = e.products.filter((p) => (d.lines[p.id] ?? 0) > 0).map((p) => p.id);
 
   const frame = (body: ReactNode) => (
@@ -147,45 +143,53 @@ export default function OrderGas() {
         <Stat v={<span className="gx-num">{kgOf(e, d.lines)} kg</span>} k={`${ordered} ${ordered === 1 ? "cylinder" : "cylinders"}`} />
         <Stat v={<span className="gx-num">{rand(t.total)}</span>} k="Gas, deposits and delivery" />
       </div>
-      <p className="gx-hint">Your order can come to more than 100 kg: it waits at the compound, and your camp never holds more than 100 kg at once. You choose what arrives each day in step 3.</p>
+      <p className="gx-hint">Order as much as you need. It waits at the compound, and you choose what arrives each day in step 3. No more than 100 kg may be stored together at your camp: Fuel Management&apos;s gas team helps you space it out. <Q code="G6" /></p>
       <div>
-        <Btn block disabled={ordered === 0} onClick={() => step("own")}>Next</Btn>
+        <Btn block disabled={ordered === 0} onClick={() => step("use")}>Next</Btn>
         {reason(ordered === 0 && "Add at least one cylinder.")}
       </div>
       <p className="gx-hint">Your draft is saved after every step, so you can leave and come back.</p>
     </>);
   }
 
-  /* ----- 2: the camp's own cylinders ----- */
-  if (d.step === "own") {
-    const upd = (id: string, patch: Partial<OwnCylinder>) => set({ own: d.own.map((o) => (o.id === id ? { ...o, ...patch } : o)) });
-    const add = () => set({ own: [...d.own, { id: `own-${Date.now()}`, label: "", kg: 9, qty: 1 }] });
-    const unnamed = d.own.some((o) => !o.label.trim());
-    const ownOver = own > e.limitKg;
+  /* ----- 2: what the gas is for ----- */
+  if (d.step === "use") {
+    const toggle = (u: GasUse) => set({ uses: d.uses.includes(u) ? d.uses.filter((x) => x !== u) : [...USES.map(([x]) => x).filter((x) => x === u || d.uses.includes(x))] });
+    const setP = (patch: Partial<Draft["safety"]>) => set({ safety: { ...d.safety, ...patch } });
     return frame(<>
-      <h2>Bringing your own gas?</h2>
-      <QBox code="G6">
-        <p>Cylinders you bring yourself count toward your camp&apos;s 100 kg, at full size, whether full, part used or empty. Declare them so the crew can see them.</p>
-      </QBox>
-      {d.own.map((o, i) => (
-        <Card key={o.id} className="gx-stack">
-          <div className="gx-spread">
-            <b>Cylinder {i + 1}</b>
-            <button type="button" className="gx-link link-btn" onClick={() => set({ own: d.own.filter((x) => x.id !== o.id) })} aria-label={`Remove cylinder ${i + 1}${o.label ? `, ${o.label}` : ""}`}>Remove</button>
+      <h2>What is the gas for?</h2>
+      <p>Pick everything that applies. AfrikaBurn uses it to approve your order. <Q code="AB" /></p>
+      {USES.map(([u, sub]) => <Choice key={u} label={USE_LABEL[u]} sub={sub} selected={d.uses.includes(u)} onToggle={() => toggle(u)} />)}
+      {d.uses.includes("other") ? <Field label="What else is it for?" value={d.useNote} onChange={(v) => set({ useNote: v })} placeholder="For example, heaters in the chill tent" /> : null}
+      <Signpost id="order-uses" />
+      {flame ? (
+        <Card className="gx-stack">
+          <h3>Your gas safety plan</h3>
+          <p className="gx-hint">Only for flame effects. AfrikaBurn reads it with your order. A fire safety officer still signs off each effect at the event before you use it.</p>
+          <Field label="Describe your gas system" multiline value={d.safety.system} onChange={(v) => setP({ system: v })} placeholder="What it feeds, and how the gas gets there" />
+          <Field label="How are the cylinders protected and kept safe from tampering?" multiline value={d.safety.protection} onChange={(v) => setP({ protection: v })} placeholder="Cages, distance from people, who watches them" />
+          <Field label="Gas-rated equipment you use" multiline value={d.safety.equipment} onChange={(v) => setP({ equipment: v })} placeholder="Regulators, hoses and valves" />
+          <div className="gx-stack" style={{ gap: 8 }}>
+            <span className="gx-label">Photos, drawings and layout</span>
+            <div className="gx-photos">
+              <Photo label={d.safety.photos ? `${d.safety.photos} ${d.safety.photos === 1 ? "photo" : "photos"}` : "Photos"} has={d.safety.photos > 0} req onToggle={() => setP({ photos: (d.safety.photos + 1) % 4 })} />
+              <Photo label={d.safety.drawings ? `${d.safety.drawings} ${d.safety.drawings === 1 ? "drawing" : "drawings"}` : "Drawings"} has={d.safety.drawings > 0} req onToggle={() => setP({ drawings: (d.safety.drawings + 1) % 4 })} />
+              <Photo label="Layout" has={d.safety.schematic} req onToggle={() => setP({ schematic: !d.safety.schematic })} />
+            </div>
+            <span className="gx-hint">Tap to add. In this demo nothing uploads.</span>
           </div>
-          <Field label="What is it?" value={o.label} onChange={(v) => upd(o.id, { label: v })} placeholder="For example, LPG for the braai" hint="A name the crew will recognise." />
-          <Select label="Size" value={String(o.kg)} onChange={(v) => upd(o.id, { kg: Number(v) })} options={OWN_SIZES.map((k) => ({ value: String(k), label: `${k} kg` }))} />
-          <div className="gx-spread">
-            <span className="gx-label">How many</span>
-            <Stepper label={`cylinder ${i + 1}`} value={o.qty} min={1} max={20} onChange={(n) => upd(o.id, { qty: n })} />
-          </div>
+          <TextLink onClick={() => setP({
+            system: "Two flame poofers on the roof, each fed from a propane cylinder through a regulator and a solenoid valve.",
+            protection: "Cylinders stand upright in a locked, ventilated cage. One crew member watches them whenever they are open.",
+            equipment: "Regulators, hoses and solenoid valves rated for propane.", photos: 2, drawings: 1, schematic: true,
+          })}>Demo: fill in a plan</TextLink>
+          <Signpost id="plan-late" />
         </Card>
-      ))}
-      <Btn variant="secondary" block onClick={add}><Icon name="plus" size={18} />Add a cylinder</Btn>
-      <KgMeter label="Your own cylinders" own={own} limit={e.limitKg} />
+      ) : null}
+      <Signpost id="order-flame" />
       <div>
-        <Btn block disabled={unnamed || ownOver} onClick={() => step("plan")}>{d.own.length ? "Next" : "We bring none, next"}</Btn>
-        {reason(ownOver ? "Your own cylinders alone are over 100 kg. Bring fewer." : unnamed && "Name each cylinder first.")}
+        <Btn block disabled={!!useBlocked} onClick={() => step("plan")}>Next</Btn>
+        {reason(useBlocked)}
       </div>
     </>);
   }
@@ -194,7 +198,7 @@ export default function OrderGas() {
   if (d.step === "plan") {
     const row = d.plan.find((r) => r.day === pick.day && r.slot === pick.slot)?.counts ?? {};
     const others = planCounts(d.plan.filter((r) => !(r.day === pick.day && r.slot === pick.slot)));
-    const { max, capped } = visitMax(e, d.lines, others, row, own);
+    const max = visitMax(e, d.lines, others);
     const left = Math.max(0, ordered - placed);
     return frame(<>
       <h2>What arrives each day?</h2>
@@ -206,35 +210,31 @@ export default function OrderGas() {
         <Alt value={pick.slot} onChange={(slot) => setPick({ ...pick, slot })} options={[["am", "Morning"], ["pm", "Afternoon"]]} />
         <p className="gx-hint">{SLOT_LABEL[pick.slot]}, {SLOT_TIME[pick.slot]}.</p>
         <CountsEditor edition={e} show={shown} counts={row} max={max} onChange={(c) => set({ plan: upsert(d.plan, pick.day, pick.slot, c) })} />
-        {capped ? <p className="gx-hint">Some + buttons are off: more on this visit would take your camp over {e.limitKg} kg, with your own cylinders.</p> : null}
       </Card>
       <Card className="gx-stack">
         <h3>Your days</h3>
-        <PlanTable edition={e} plan={d.plan} picked={`${pick.day}|${pick.slot}`} over={e.limitKg - own} onPick={(day, slot) => setPick({ day, slot })} />
+        <PlanTable edition={e} plan={d.plan} picked={`${pick.day}|${pick.slot}`} onPick={(day, slot) => setPick({ day, slot })} />
         <p className="gx-hint">
           {placed} of {ordered} cylinders are on a day.{" "}
           {left > 0 ? `${left} not on a day yet. That's fine: they wait at the compound until you place them.` : null}
         </p>
-        <KgMeter label="Most at your camp at once" own={own} held={peak - own} limit={e.limitKg}>
-          <span className="gx-hint">If you hand back each visit&apos;s cylinders on the next visit. <Q code="P" /></span>
-        </KgMeter>
       </Card>
       <p className="gx-hint">You can change these numbers later, until {e.cutoff} the day before. After that, Fuel Management decides. <Q code="G7" /></p>
       <div>
-        <Btn block disabled={overPeak || !fits} onClick={() => step("contact")}>Next</Btn>
-        {reason(overPeak ? `One visit takes your camp to ${peak} kg. Bring fewer on that day.` : !fits && "Your days place more cylinders than you ordered.")}
+        <Btn block disabled={!fits} onClick={() => step("contact")}>Next</Btn>
+        {reason(!fits && "Your days place more cylinders than you ordered.")}
       </div>
     </>);
   }
 
-  /* ----- 4: Camp Gas Lead and refund ----- */
+  /* ----- 4: Camp Gas Lead ----- */
   if (d.step === "contact") {
     const g = d.gasLead;
     const setG = (patch: Partial<Draft["gasLead"]>) => set({ gasLead: { ...g, ...patch } });
     const valid = g.self || (!!g.name.trim() && EMAIL.test(g.email) && !!g.phone.trim());
     return frame(<>
       <h2>Who looks after the gas on site?</h2>
-      <p className="muted">The Camp Gas Lead meets the crew at each visit, signs for what changes hands and can change tomorrow&apos;s numbers from the wifi box.</p>
+      <p className="muted">The Camp Gas Lead meets the crew at each visit, signs for what changes hands on the crew&apos;s phone or tablet, and can change tomorrow&apos;s numbers from the wifi box.</p>
       <RadioGroup label="Camp Gas Lead">
         <Radio label="I'll be the Camp Gas Lead" sub={lead.name} selected={g.self} onToggle={() => setG({ self: true, name: lead.name, email: lead.email, phone: lead.phone })} />
         <Radio label="Someone else" selected={!g.self} onToggle={() => { if (g.self) setG({ self: false, name: "", email: "", phone: "" }); }} />
@@ -246,12 +246,10 @@ export default function OrderGas() {
         <Field label="Mobile" type="tel" inputMode="tel" value={g.phone} onChange={(v) => setG({ phone: v })} placeholder={PEOPLE.ren.phone} hint="Any country, with the country code" />
         {!g.email ? <TextLink onClick={() => setG({ name: PEOPLE.ren.name, email: PEOPLE.ren.email, phone: PEOPLE.ren.phone })}>Demo: fill in Ren Notfound</TextLink> : null}
       </> : null}
-      <h3>What comes back</h3>
-      <p className="gx-hint">Deposits come back for every cylinder returned, and gas for sealed-full ones, less a {e.creditFeePct}% fee.</p>
-      <RadioGroup label="What comes back">
-        <Radio label="Refund it" sub="Gas24 pays it back after the event" selected={d.refundPref === "refund"} onToggle={() => set({ refundPref: "refund" })} />
-        <Radio label="Keep it as credit" sub={`Credit at Gas24 for ${e.year + 1}`} selected={d.refundPref === "credit"} onToggle={() => set({ refundPref: "credit" })} tag={<Q code="G12" />} />
-      </RadioGroup>
+      <Card className="gx-stack">
+        <h3>What comes back</h3>
+        <p className="gx-hint">After the event Gas24 refunds your deposit for every cylinder returned, and the gas in any unused, sealed one, less a handling fee and transport. It goes back the way you paid. Nothing carries over to next year. <Q code="G12" /> <Q code="G17" /></p>
+      </Card>
       <div>
         <Btn block disabled={!valid} onClick={() => step("review")}>Next</Btn>
         {reason(!valid && "Add their name, email and mobile.")}
@@ -261,11 +259,11 @@ export default function OrderGas() {
 
   /* ----- 5: review and place ----- */
   const unplaced = Math.max(0, ordered - placed);
-  const blocked = !d.terms ? "Accept the gas terms first." : ordered === 0 ? "Add at least one cylinder." : overPeak ? `One visit takes your camp to ${peak} kg, over ${e.limitKg} kg.` : !fits ? "Your days place more than you ordered." : "";
+  const blocked = !d.terms ? "Accept the gas terms first." : ordered === 0 ? "Add at least one cylinder." : useBlocked ? useBlocked : !fits ? "Your days place more than you ordered." : "";
   const place = () => {
     leaving.current = true;
     dispatch({ type: "PLACE_ORDER" });
-    toast("Order placed. AfrikaBurn approves it next.");
+    toast(auto ? "Order placed and approved. You can pay Gas24 now." : "Order placed. AfrikaBurn approves it next.");
     go("/camp");
   };
   const discard = () => {
@@ -279,17 +277,16 @@ export default function OrderGas() {
     <h2>Check your order</h2>
     <Card className="gx-stack">
       <div className="gx-spread"><h3>Gas24 order</h3>{edit("products")}</div>
-      <OrderSummary edition={e} lines={d.lines} own={d.own} credit={camp.credit} />
+      <OrderSummary edition={e} lines={d.lines} />
     </Card>
     <Card className="gx-stack">
       <div className="gx-spread"><h3>What arrives each day</h3>{edit("plan")}</div>
       <PlanTable edition={e} plan={d.plan} />
       {unplaced ? <p className="gx-hint">{unplaced} not on a day yet. They wait at the compound until you place them.</p> : null}
-      <KgMeter label="Most at your camp at once" own={own} held={peak - own} limit={e.limitKg} />
     </Card>
     <Card className="gx-stack">
-      <div className="gx-spread"><h3>Your own cylinders</h3>{edit("own")}</div>
-      <p>{d.own.length ? d.own.map((o) => `${o.qty} × ${o.kg} kg ${o.label}`).join(", ") : "None"}</p>
+      <div className="gx-spread"><h3>What it&apos;s for</h3>{edit("use")}</div>
+      <UseSummary o={{ uses: d.uses, useNote: d.useNote, safety: flame ? d.safety : undefined }} />
     </Card>
     <Card className="gx-stack">
       <div className="gx-spread"><h3>Camp Gas Lead</h3>{edit("contact")}</div>
@@ -297,13 +294,12 @@ export default function OrderGas() {
         ["Name", d.gasLead.self ? `${d.gasLead.name} (you)` : d.gasLead.name],
         ["Email", d.gasLead.email],
         ["Mobile", d.gasLead.phone],
-        ["What comes back", d.refundPref === "refund" ? "Refund it" : "Keep it as credit"],
       ]} />
     </Card>
     <QBox code="G21">
       <Choice label="I accept the gas terms" sub="Placeholder: the wording for the gas terms isn't written yet." selected={d.terms} onToggle={() => set({ terms: !d.terms })} />
     </QBox>
-    <p>AfrikaBurn approves your order next. Then you pay Gas24 {rand(t.total)} by {e.paymentDeadline}. <Q code="AB" /></p>
+    <p>{auto ? "Kitchen gas is approved automatically, so you can pay straight away." : "AfrikaBurn approves your order next, then you can pay."} Pay Gas24 {rand(t.total)} by {e.paymentDeadline}. <Q code="AB" /></p>
     <div>
       <Btn block big disabled={!!blocked} onClick={place}>Place order</Btn>
       {reason(blocked)}

@@ -9,6 +9,7 @@ import { useState } from "react";
 import { stamp } from "@/lib/format.ts";
 import { ROLES } from "@/lib/journeys.ts";
 import { QUESTIONS, Q_STATUS_LABEL } from "@/lib/questions.ts";
+import { SIGNPOSTS } from "@/lib/signposts.ts";
 import { SCENARIOS } from "@/lib/scenarios.ts";
 import { useGo, useStore } from "@/lib/store.tsx";
 import { Feedback } from "./feedback.tsx";
@@ -22,10 +23,11 @@ const ROLE_LINKS: [string, string, string][] = [
   ["fm", "Fuel Management", "/fuel"],
   ["gas24", "Gas24", "/gas24"],
   ["ab", "AfrikaBurn", "/afrikaburn"],
+  ["wrangler", "Placement", "/placement"],
 ];
 
 function roleOf(path: string): string {
-  const found: [string, string][] = [["/camp", "lead"], ["/onsite", "gaslead"], ["/crew", "crew"], ["/fuel", "fm"], ["/gas24", "gas24"], ["/afrikaburn", "ab"]];
+  const found: [string, string][] = [["/camp", "lead"], ["/onsite", "gaslead"], ["/crew", "crew"], ["/fuel", "fm"], ["/gas24", "gas24"], ["/afrikaburn", "ab"], ["/placement", "wrangler"]];
   return found.find(([p]) => path.startsWith(p))?.[1] ?? "";
 }
 
@@ -62,6 +64,7 @@ export function DemoBar() {
           <button type="button" className="demo-btn" aria-expanded={panel === "guide"} onClick={() => setPanel(panel === "guide" ? null : "guide")}>Guide</button>
           <button type="button" className="demo-btn" aria-expanded={panel === "questions"} onClick={() => setPanel(panel === "questions" ? null : "questions")}>Open questions</button>
           <button type="button" className="demo-btn" aria-expanded={panel === "emails"} onClick={() => setPanel(panel === "emails" ? null : "emails")}>Emails <span className="demo-count">{state.emails.length}</span></button>
+          <button type="button" className="demo-btn" onClick={() => dispatch({ type: "SET_SIGNPOSTS", show: !state.demo.signposts })}>{state.demo.signposts ? "Hide signposts" : "Show signposts"}</button>
           <button type="button" className="demo-btn" onClick={() => dispatch({ type: "SET_THEME", theme: state.demo.theme === "dark" ? "light" : "dark" })}>{state.demo.theme === "dark" ? "Day" : "Night"}</button>
           <button type="button" className="demo-btn" onClick={() => { loadScenario(state.scenario); toast(`Reset to the start of "${scenario?.label}".`); }}>Reset</button>
         </div>
@@ -103,7 +106,26 @@ export function DemoBar() {
 
             {panel === "questions" && (
               <>
-                <p className="demo-muted">The tags in the screens (⚠ still open, ◐ partly answered, ✓ answered) point here. Answers come from the product forms of 14 Dec 2026.</p>
+                <p className="demo-muted">The tags in the screens (⚠ still open, ◐ partly answered, ✓ answered) point here. Answers come from Graeme, up to 22 Dec 2026.</p>
+                <h3>Signposts: what should happen here? <small>{Object.keys(SIGNPOSTS).length}</small></h3>
+                <p className="demo-muted">Places where the requirements don&apos;t say. Open one to see it on its screen, then choose <b>Answer this</b>.</p>
+                <ol className="demo-journeys">
+                  {Object.entries(SIGNPOSTS).map(([id, s]) => (
+                    <li key={id}>
+                      <button type="button" onClick={() => {
+                        if (state.scenario !== s.scenario) loadScenario(s.scenario);
+                        dispatch({ type: "SET_SIGNPOSTS", show: true });
+                        setPanel(null);
+                        go(s.href);
+                      }}>
+                        <b>{s.title}</b>
+                        <span className="demo-muted">{s.question}</span>
+                        <span className="demo-ref">{s.where}{s.code ? ` · ${s.code}` : ""}</span>
+                      </button>
+                    </li>
+                  ))}
+                </ol>
+                <h3>Questions from the decisions record</h3>
                 {Object.entries(QUESTIONS).map(([code, q]) => (
                   <div key={code} className="demo-q">
                     <b>{code === "P" ? "Proposed" : code} · {q.title}</b>

@@ -5,7 +5,7 @@ import { Console } from "@/components/frames.tsx";
 import { EXCEPTION_LABEL, RUNS, slotOf } from "@/components/fuel.tsx";
 import { Banner, Btn, Card, Chip, Dialog, Empty, Field, Q, Select, Table } from "@/components/ui.tsx";
 import { shortStamp } from "@/lib/format.ts";
-import { campOf, countOf, countsText, handoverFor, kgOf, planPeakKg, runOf, SLOT_LABEL, SLOT_TIME, visits } from "@/lib/model.ts";
+import { campOf, countOf, countsText, erfText, handoverFor, kgOf, runOf, SLOT_LABEL, SLOT_TIME, visits } from "@/lib/model.ts";
 import { withinOrder } from "@/lib/reducer.ts";
 import { useParam, useStore } from "@/lib/store.tsx";
 import type { Order, OrderChange, PlanRow, Slot } from "@/lib/types.ts";
@@ -71,7 +71,7 @@ export default function FuelRuns() {
                     key: camp.id,
                     cells: [
                       <b key="n">{camp.name}</b>,
-                      camp.erf,
+                      erfText(camp),
                       countsText(e, row.counts),
                       <span key="k" className="gx-num">{kgOf(e, row.counts)}</span>,
                       <select key="r" className="gx-input" style={{ minWidth: 96 }} aria-label={`Run for ${camp.name}, ${SLOT_LABEL[slot].toLowerCase()}`}
@@ -98,9 +98,7 @@ export default function FuelRuns() {
           <Table head={["Camp", "Asked", "By", "Change", ""]} rows={asked.map(({ o, c }) => {
             const camp = campOf(state, o.campId);
             const next = withChange(o, c);
-            const peak = planPeakKg(e, o.own, next);
-            const reason = peak > e.limitKg ? `That takes the camp to ${peak} kg, over ${e.limitKg} kg.`
-              : !withinOrder(o.lines, next) ? "That places more than the camp ordered. There are no top-ups." : null;
+            const reason = !withinOrder(o.lines, next) ? "That places more than the camp ordered. There are no top-ups." : null;
             return {
               key: c.id,
               cells: [

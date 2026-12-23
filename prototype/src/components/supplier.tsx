@@ -14,7 +14,7 @@ export function Gas24Note() {
   return (
     <Lite icon="lock">
       Gas24 signs in with a supplier account in the Quagga Portal, with one role for orders and tags and one for finance. <Q code="S4" />{" "}
-      Gas24 sees each Camp Lead&apos;s name and email, so it can invoice and refund them (decision 020).
+      Gas24 sees each Camp Lead&apos;s name and email, and the Camp Gas Lead&apos;s name and number (decision 020).
     </Lite>
   );
 }
@@ -27,11 +27,12 @@ export function owing(s: State, o: Order): number {
   return Math.max(0, orderDue(s, o) - paid(o));
 }
 
-/** Why Gas24 can't print an order's tags yet (decisions 011 and 025), or null when it can. */
+/** Why Gas24 can't print an order's tags yet (decisions 011, 034 and 040), or null when it can. */
 export function notClearedReason(s: State, o: Order): string | null {
   if (o.approval === "declined") return "AfrikaBurn declined this order, so it gets no tags.";
   if (o.approval === "pending") return "Waiting for AfrikaBurn to approve this order.";
   if (!isPaid(s, o) && !o.override) return `Unpaid: ${rand(owing(s, o))} still owing.`;
+  if (!campOf(s, o.campId).placement) return "Not placed yet: the tags need its ERF, camp code and address.";
   return null;
 }
 
@@ -44,6 +45,8 @@ export interface TagLine {
  *  printed, then the camp's spares numbered on from the total ("DHA 9" to "DHA 12"). */
 export function tagFile(s: State, o: Order): { tags: TagLine[]; spares: string[]; printed: boolean } {
   const camp = campOf(s, o.campId);
+  const code = camp.placement?.code;
+  if (!code) return { tags: [], spares: [], printed: false };
   const total = countOf(o.lines);
   const made = s.cylinders.filter((c) => c.campId === o.campId && !c.spare).sort((a, b) => a.n - b.n);
   const printed = o.tagsPrinted && made.length > 0;
@@ -57,11 +60,11 @@ export function tagFile(s: State, o: Order): { tags: TagLine[]; spares: string[]
     for (const p of s.edition.products) {
       for (let i = 0; i < (o.lines[p.id] ?? 0); i++) {
         n += 1;
-        tags.push({ text: `${camp.code} ${n}/${total}`, product: p.id });
+        tags.push({ text: `${code} ${n}/${total}`, product: p.id });
       }
     }
   }
-  const spares = Array.from({ length: s.edition.sparesPerCamp }, (_, i) => `${camp.code} ${total + i + 1}`);
+  const spares = Array.from({ length: s.edition.sparesPerCamp }, (_, i) => `${code} ${total + i + 1}`);
   return { tags, spares, printed };
 }
 
