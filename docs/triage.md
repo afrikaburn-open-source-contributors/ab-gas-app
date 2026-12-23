@@ -65,7 +65,7 @@ finding. "Needs a human" with no evidence of looking is not.
 2. Fix `type:` if it is wrong.
 3. Add `area:` for where the fix lands, not where the reporter was.
 4. Set `priority:`. `critical` is data loss, a privacy breach, or something that
-   stops deliveries during the event, or lets a camp go over 100 kg.
+   stops deliveries during the event.
 5. Remove `needs-triage`.
 6. Then one of: `agent: ready`, `needs-human` (naming the reason), `needs-decision`,
    or `status: needs-info` if only the person who filed it can say what they saw.

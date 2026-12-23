@@ -14,8 +14,9 @@ wireframes show: there are no top-ups
 ([decision 015](../requirements/decisions-record/decision-015-accepted-no-top-ups-the-order-is-held-at-the-compound-and-the-camp-sets-its-daily-numbers.md)),
 no QR codes on tags
 ([decision 007](../requirements/decisions-record/decision-007-accepted-tie-on-tags-printed-by-gas24-with-spares-and-no-qr-code.md)),
-and the 100 kg limit blocks at every point
-([decision 019](../requirements/decisions-record/decision-019-superseded-the-100-kg-limit-blocks-at-every-point.md)).
+and the 100 kg limit blocked at every point
+([decision 019](../requirements/decisions-record/decision-019-superseded-the-100-kg-limit-blocks-at-every-point.md), since superseded by
+[decision 033](../requirements/decisions-record/decision-033-accepted-the-100-kg-limit-is-a-storage-rule-not-an-order-limit.md)).
 Static wireframes also don't show what it is like to move through a journey: place an
 order, wait for AfrikaBurn's approval and payment before tags are printed, see a camp's
 change reach Fuel Management only when the phone gets to the wifi box.

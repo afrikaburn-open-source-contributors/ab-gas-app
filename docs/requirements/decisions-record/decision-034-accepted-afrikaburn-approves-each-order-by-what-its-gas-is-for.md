@@ -1,10 +1,10 @@
 # Decision 034: AfrikaBurn approves each order by what its gas is for
 Date: 2026-12-22
 Recorded by: Beyers (maintainer)
-Decided by: Graeme (Container and Gas project lead), WhatsApp messages to Beyers, 2026-12-22, answering the questions raised on the feedback pull requests, answer 2. First raised in his feedback from the clickable demo, [issue #16](https://github.com/afrikaburn-open-source-contributors/ab-gas-app/issues/16), 2026-12-20
+Decided by: Graeme (Container and Gas project lead), WhatsApp to Beyers, 2026-12-22, answer 2. First raised in his feedback from the clickable demo, [issue #16](https://github.com/afrikaburn-open-source-contributors/ab-gas-app/issues/16), 2026-12-20
 Status: accepted
 Source: not in the pack
-Related: ROLE-009, SCOPE-013, SCOPE-016, YEAR-002, [decision 025](decision-025-accepted-afrikaburn-approves-gas-purchases.md), [decision 033](decision-033-accepted-the-100-kg-limit-is-a-storage-rule-not-an-order-limit.md)
+Related: ROLE-009, SCOPE-013, SCOPE-016, STRETCH-001, STRETCH-002, YEAR-002, [decision 025](decision-025-accepted-afrikaburn-approves-gas-purchases.md), [decision 033](decision-033-accepted-the-100-kg-limit-is-a-storage-rule-not-an-order-limit.md)
 
 ## Context
 
@@ -19,7 +19,7 @@ Asked who approves, what they check, and whether they can reduce or reject an or
 - **Each order says what its gas is for, and AfrikaBurn approves the order before it is accepted.**
 - **Gas for a kitchen is approved automatically.**
 - **For flame effects, AfrikaBurn checks in with the project** and makes sure it knows what the project is doing and that the project has planned its gas sign-off, then approves the order.
-- AfrikaBurn can message a project's lead in the app and schedule a chat or call there. The app reminds approvers to approve orders, at the close-off time or periodically as orders come in.
+- **Stretch goals, not V1's core**: AfrikaBurn messaging a Camp Lead in the app and scheduling a chat or call there, and reminders to approvers to approve orders (STRETCH-001, STRETCH-002). Graeme asked for them; they were moved to stretch goals by the maintainers on 2026-12-23, for the product owners to confirm, because the approval works without them.
 
 ## Alternatives considered
 
@@ -27,14 +27,12 @@ None raised.
 
 ## Consequences
 
-- ROLE-009 says what the approval covers, and SCOPE-016 adds what the gas is for, the approval and in-app messaging to the scope.
-- Messaging and scheduling in the app are new. SCOPE-013 keeps notifications to email and in-app banners, and the pack's messages are emails from Fuel Management ([`05-fuel-management.md`](../scope/05-fuel-management.md) §5.9).
-- The reminders are new notifications ([`08-notifications.md`](../scope/08-notifications.md)).
+- ROLE-009 changes and SCOPE-016 is added: each order says what its gas is for. STRETCH-001 and STRETCH-002 are added.
 - With no 100 kg order limit ([decision 033](decision-033-accepted-the-100-kg-limit-is-a-storage-rule-not-an-order-limit.md)), this approval is the check on what a project orders.
+- Messaging and scheduling are outside V1 as stretch goals, so they don't stretch SCOPE-013 (email and in-app banners only) for now.
 - Risks: Graeme gave this as his understanding. AfrikaBurn's approvers haven't confirmed it.
 
 ## Follow-up
 
-- Who at AfrikaBurn approves, and whether they can reduce or reject an order (⚠ RQ7). Graeme's answer didn't say.
-- Which uses besides a kitchen, such as hot water or heating, are approved automatically.
+- Who approves, whether they can reduce or reject an order, and which uses besides a kitchen are approved automatically (⚠ RQ8).
 - How a flame-effect project's gas safety plan feeds the approval ([issue #20](https://github.com/afrikaburn-open-source-contributors/ab-gas-app/issues/20)).

@@ -33,6 +33,6 @@ The daily numbers are the camp's own. Fuel Management's **run plan**, which plac
 
 - **Whether the order's total can change after it is placed** (⚠ RQ4). Graeme's note on form 1, answer 1.4, says amounts can't be changed once ordered; BRIEF-006 lets orders change until the lock date. This record doesn't settle it.
 - Whether the Camp Gas Lead and the camp's designated second contact ([decision 014](decision-014-accepted-the-camp-gas-lead-has-an-account.md)) can also change the next day's numbers. Graeme's answer names the Camp Lead.
-- Whether, and how, a change to the daily numbers is checked against the 100 kg limit and the camp's stock at the compound.
+- Whether, and how, a change to the daily numbers is checked against the camp's stock at the compound. There is no 100 kg check any more ([decision 033](decision-033-accepted-the-100-kg-limit-is-a-storage-rule-not-an-order-limit.md)).
 - What the crew sees of money at sign-off, now that there are no top-ups to charge for (ACCESS-005).
 - Extra Gas24 stock given to a camp during the event: the camp signs for it, Fuel Management adds it, and Gas24 invoices it separately. Graeme wants that confirmed with Gas24 and discussed in a meeting (⚠ RQ6).

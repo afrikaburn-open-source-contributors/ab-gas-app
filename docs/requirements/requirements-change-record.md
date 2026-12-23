@@ -13,7 +13,7 @@ Parent: [Requirements](requirements.md)
 | 2026-12-21 | Gas24 sends every camp a full invoice after the event | YEAR-007 |
 | 2026-12-21 | What each cylinder tag shows | BRIEF-007 |
 | 2026-12-21 | Every cylinder is tracked by its tag | GOAL-003, YEAR-004 |
-| 2026-12-23 | The 100 kg limit is a storage rule; AfrikaBurn approves orders by what the gas is for | GOAL-002, SCOPE-001, SCOPE-015 (removed), SCOPE-016 (added), YEAR-001, CON-003, BRIEF-002, SAFETY-001 (removed), ROLE-009 |
+| 2026-12-23 | The 100 kg limit is a storage rule; AfrikaBurn approves orders by what the gas is for | GOAL-002 (removed), SCOPE-001, SCOPE-015 (removed), SCOPE-016 (added), YEAR-001, CON-003, BRIEF-002, SAFETY-001 (removed), ROLE-009, STRETCH-001 and STRETCH-002 (added) |
 
 ## 2026-12-13 — First requirements from the v1.0 scope pack
 Recorded by: Beyers (maintainer)
@@ -87,12 +87,14 @@ Related: [decision 039](decisions-record/decision-039-accepted-every-cylinder-is
 
 ## 2026-12-23 — The 100 kg limit is a storage rule; AfrikaBurn approves orders by what the gas is for
 Recorded by: Beyers (maintainer)
-Decided by: Graeme (Container and Gas project lead), WhatsApp messages to Beyers, 2026-12-22, answering the questions raised on the feedback pull requests, answers 1 and 2
-Related: [decision 033](decisions-record/decision-033-accepted-the-100-kg-limit-is-a-storage-rule-not-an-order-limit.md), [decision 034](decisions-record/decision-034-accepted-afrikaburn-approves-each-order-by-what-its-gas-is-for.md), [decision 003](decisions-record/decision-003-superseded-how-the-100-kg-limit-is-counted.md) and [decision 019](decisions-record/decision-019-superseded-the-100-kg-limit-blocks-at-every-point.md) (superseded), RQ7
+Decided by: Graeme (Container and Gas project lead), WhatsApp to Beyers, 2026-12-22, answers 1 and 2. STRETCH-001 and STRETCH-002 moved to stretch goals by the maintainers on 2026-12-23, for the product owners to confirm
+Related: [decision 033](decisions-record/decision-033-accepted-the-100-kg-limit-is-a-storage-rule-not-an-order-limit.md), [decision 034](decisions-record/decision-034-accepted-afrikaburn-approves-each-order-by-what-its-gas-is-for.md), [decision 003](decisions-record/decision-003-superseded-how-the-100-kg-limit-is-counted.md) and [decision 019](decisions-record/decision-019-superseded-the-100-kg-limit-blocks-at-every-point.md) (superseded), RQ8
 
 ### What changed
-- The 100 kg limit is a storage rule on site, not an order limit ([decision 033](decisions-record/decision-033-accepted-the-100-kg-limit-is-a-storage-rule-not-an-order-limit.md)): changed GOAL-002, SCOPE-001, YEAR-001, CON-003 and BRIEF-002; removed SCOPE-015 (own cylinders declared for the limit) and SAFETY-001 (the limit enforced at every point).
-- AfrikaBurn approves each order by what its gas is for ([decision 034](decisions-record/decision-034-accepted-afrikaburn-approves-each-order-by-what-its-gas-is-for.md)): added SCOPE-016 and changed ROLE-009. Who approves, and whether they can reduce or reject an order, is RQ7.
+- The 100 kg limit is a storage rule on site, not an order limit ([decision 033](decisions-record/decision-033-accepted-the-100-kg-limit-is-a-storage-rule-not-an-order-limit.md)): changed SCOPE-001, YEAR-001, CON-003 and BRIEF-002; removed GOAL-002 (no camp over 100 kg), SCOPE-015 (own cylinders declared for the limit) and SAFETY-001 (the limit enforced at every point).
+- AfrikaBurn approves each order by what its gas is for ([decision 034](decisions-record/decision-034-accepted-afrikaburn-approves-each-order-by-what-its-gas-is-for.md)): added SCOPE-016 and changed ROLE-009. Who approves, and what they can do, is RQ8.
+- Added §19 Stretch goals, with STRETCH-001 (messaging and scheduling a chat with a Camp Lead) and STRETCH-002 (reminders to approvers).
 
 ### Why
 - Graeme's demo feedback ([issue #16](https://github.com/afrikaburn-open-source-contributors/ab-gas-app/issues/16)) said a project orders the gas it needs and AfrikaBurn signs off orders. Asked to confirm, he answered yes to the first, and said the approval checks what the gas is for.
+- Messaging, scheduling and reminders are new features that the approval doesn't need, so they are stretch goals rather than V1's core.

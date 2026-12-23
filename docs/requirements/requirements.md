@@ -44,7 +44,7 @@ the empties on each visit, and takes everything back afterwards ([decision 015](
 and is meant to sit on the same shared platform as the Container App (S2).
 
 - **GOAL-001** Camps order and pay for their gas in one pass before the event, see an itemised price, and know when the first delivery comes.
-- **GOAL-002** Gas is stored safely on site: no more than 100 kg placed together, as Fuel Management's gas team arranges ([decision 033](decisions-record/decision-033-accepted-the-100-kg-limit-is-a-storage-rule-not-an-order-limit.md)).
+- **GOAL-002** ~~No camp goes over 100 kg, and Fuel Management can show it.~~ (Removed — see change record 2026-12-23)
 - **GOAL-003** Every cylinder can be found: where it is, who has it, and what state it is in. Each one is tracked by its tag label, from delivery to its return ([decision 039](decisions-record/decision-039-accepted-every-cylinder-is-tracked-by-its-tag.md)).
 - **GOAL-004** Deliveries and collections work with **no signal**, and nothing gets lost.
 - **GOAL-005** After the event every camp gets a correct statement within days, and deposits, credits and refunds follow from it without spreadsheets.
@@ -80,7 +80,7 @@ Source: [`README.md`](scope/README.md), [`01-overview.md`](scope/01-overview.md)
 
 **In V1, added 2026-12-23:**
 
-- **SCOPE-016** **What the gas is for, and AfrikaBurn's approval.** Each order says what its gas is for. Kitchen use is approved automatically; for flame effects, AfrikaBurn checks in with the project, and confirms what it is doing and that it has planned its gas sign-off, before approving. Approvers are reminded to approve orders, and can message a project's lead and schedule a chat in the app ([decision 034](decisions-record/decision-034-accepted-afrikaburn-approves-each-order-by-what-its-gas-is-for.md)).
+- **SCOPE-016** **What the gas is for.** Each order says what its gas is for. Kitchen use is approved automatically; AfrikaBurn approves flame-effect orders after checking in with the project and confirming it has planned its gas sign-off ([decision 034](decisions-record/decision-034-accepted-afrikaburn-approves-each-order-by-what-its-gas-is-for.md)).
 
 # 3. Users and roles ❌
 
@@ -94,7 +94,7 @@ Source: [`01-overview.md`](scope/01-overview.md) §Users and roles
 - **ROLE-006** **AfrikaBurn admin**: users and roles, and corrections with an audit trail.
 - **ROLE-007** **Read-only staff**: people who can see everything except bank details (ACCESS-004) and change nothing, such as the project lead, administrators and AfrikaBurn staff ([decision 022](decisions-record/decision-022-accepted-afrikaburn-staff-get-read-only-and-finance-roles.md)).
 - **ROLE-008** **AfrikaBurn finance**: a finance role held by the same kinds of people, the same as in the Container App, and separate from Gas24's finance role (ROLE-005). What it can see and change is still open ([decision 022](decisions-record/decision-022-accepted-afrikaburn-staff-get-read-only-and-finance-roles.md)).
-- **ROLE-009** **AfrikaBurn approver**: approves gas orders by what the gas is for (SCOPE-016, [decision 034](decisions-record/decision-034-accepted-afrikaburn-approves-each-order-by-what-its-gas-is-for.md)). Who approves, and whether they can reduce or reject an order, is still open (⚠ RQ7).
+- **ROLE-009** **AfrikaBurn approver**: approves each gas order by what its gas is for (SCOPE-016). Who approves, and what they can do, is still open (⚠ RQ8).
 
 # 4. The year ❌
 
@@ -114,7 +114,7 @@ Source: [`01-overview.md`](scope/01-overview.md) §Hard constraints
 
 - **CON-001** **No signal on site.** Only the central wifi box has a connection during the event; the compound has none ([decision 023](decisions-record/decision-023-accepted-the-compound-has-no-connection-the-crew-syncs-at-the-central-wifi-box.md)). The crew app and the camp's on-site view work offline and queue everything until they reach a connection.
 - **CON-002** **The platform never holds money** (BRIEF-001).
-- **CON-003** **100 kg stored together, at most** (BRIEF-002). A safety rule about how gas is placed on site, which Fuel Management's gas team manages; the app doesn't limit how much a camp orders or receives ([decision 033](decisions-record/decision-033-accepted-the-100-kg-limit-is-a-storage-rule-not-an-order-limit.md)).
+- **CON-003** **100 kg stored together, at most** (BRIEF-002). Fuel Management's gas team arranges this on site. The app doesn't enforce it, and doesn't limit how much a camp orders or receives ([decision 033](decisions-record/decision-033-accepted-the-100-kg-limit-is-a-storage-rule-not-an-order-limit.md)).
 - **CON-004** **Gas24 is an outside company.** It sees only its own business: orders, payments, tags, returns, statements. It sees no camp member's details beyond the Camp Gas Lead's name and number and the Camp Lead's name and email ([decision 020](decisions-record/decision-020-accepted-gas24-also-sees-the-camp-lead-s-name-and-email.md)).
 - **CON-005** **POPIA:** collect as little personal data as possible. No card details, ever. Bank details only when needed, and only for Gas24 finance (W3: [decision 005](decisions-record/decision-005-accepted-bank-details-only-at-refund-time.md)).
 - **CON-006** **Volunteer-run:** low running costs, simple operations, and paper must still work as a fallback.
@@ -124,7 +124,7 @@ Source: [`01-overview.md`](scope/01-overview.md) §Hard constraints
 Source: [`DECISIONS.md`](scope/DECISIONS.md) §Requirements from the brief (B1–B8), [`reference/gas-project-app-brief-nov-2026.md`](scope/reference/gas-project-app-brief-nov-2026.md)
 
 - **BRIEF-001** **Gas24 is paid directly.** Camps pay through Gas24's gateway or by EFT to Gas24. The platform never holds money; it records payments, statuses and references, and Gas24 makes refunds. _(B1)_
-- **BRIEF-002** **No more than 100 kg of gas is stored together on site.** The brief says no camp may hold more than 100 kg at any time. Graeme's answer makes it a storage rule that Fuel Management's gas team manages on site, so the app doesn't limit how much a camp orders or receives ([decision 033](decisions-record/decision-033-accepted-the-100-kg-limit-is-a-storage-rule-not-an-order-limit.md)). _(B2)_
+- **BRIEF-002** **No more than 100 kg of gas is stored together on site.** Fuel Management's gas team manages it; the app doesn't limit how much a camp orders or receives ([decision 033](decisions-record/decision-033-accepted-the-100-kg-limit-is-a-storage-rule-not-an-order-limit.md)). _(B2)_
 - **BRIEF-003** **Every cylinder carries a deposit**, refunded when the cylinder goes back to Gas24. _(B3)_
 - **BRIEF-004** **Unused sealed gas is credited back, less a 15% handling fee.** Seal state is recorded at collection and confirmed by Gas24. _(B4)_
 - **BRIEF-005** **Camps choose a refund or a credit carried to next year.** The credit survives the edition. _(B5)_ (⚠ G12: Graeme answered that credit expires "after 0 years" and is refunded automatically if the camp doesn't order.)
@@ -260,3 +260,13 @@ Source: [`09-non-functional.md`](scope/09-non-functional.md) §Cost and running 
 - **COST-002** No paid third-party services without the project lead agreeing first. Gas24's gateway is Gas24's cost.
 - **COST-003** Settings carry over between editions.
 - **COST-004** Reuse the Container App's offline engine and the Quagga Portal's login and supplier accounts rather than building them again (S1, S2, S4).
+
+# 19. Stretch goals ❌
+
+Nice to have. A product owner asked for these, but V1's core problems don't need them, so
+they are built after V1's core if there is time. The maintainers moved them here for the
+product owners to confirm, and a product owner can move one into V1
+([`AGENTS.md`](AGENTS.md) §Stretch goals).
+
+- **STRETCH-001** In-app messages between AfrikaBurn's approvers and a Camp Lead, and scheduling a chat or call in the app ([decision 034](decisions-record/decision-034-accepted-afrikaburn-approves-each-order-by-what-its-gas-is-for.md)).
+- **STRETCH-002** Reminders to approvers to approve orders, at the close-off time or periodically as orders come in ([decision 034](decisions-record/decision-034-accepted-afrikaburn-approves-each-order-by-what-its-gas-is-for.md)).
