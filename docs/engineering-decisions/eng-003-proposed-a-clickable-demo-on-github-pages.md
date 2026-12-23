@@ -15,7 +15,7 @@ wireframes show: there are no top-ups
 no QR codes on tags
 ([decision 007](../requirements/decisions-record/decision-007-accepted-tie-on-tags-printed-by-gas24-with-spares-and-no-qr-code.md)),
 and the 100 kg limit blocks at every point
-([decision 019](../requirements/decisions-record/decision-019-accepted-the-100-kg-limit-blocks-at-every-point.md)).
+([decision 019](../requirements/decisions-record/decision-019-superseded-the-100-kg-limit-blocks-at-every-point.md)).
 Static wireframes also don't show what it is like to move through a journey: place an
 order, wait for AfrikaBurn's approval and payment before tags are printed, see a camp's
 change reach Fuel Management only when the phone gets to the wifi box.
