@@ -47,6 +47,14 @@ the new status, and update every link to it (`check-docs.py` finds the ones you 
 If the decision changes a requirement, update `requirements.md` and the change record in
 the same pull request.
 
+## Stretch goals
+
+A new feature a product owner asks for that doesn't address a core problem or an existing
+requirement goes in §19 Stretch goals of `requirements.md` (`STRETCH-NNN`), not in V1's
+scope. Record the request as it was asked in its decision record, and say there which
+parts are stretch goals and who moved them. A product owner can move a stretch goal into
+V1: strike it through in §19 and add it to V1's scope, with a change-record entry.
+
 ## Requirement IDs
 
 `PREFIX-NNN`, one prefix per section of `requirements.md`. Append-only: never renumber,

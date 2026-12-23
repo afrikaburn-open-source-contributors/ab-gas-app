@@ -2,9 +2,9 @@
 Date: 2026-12-14
 Recorded by: Beyers (maintainer)
 Decided by: Graeme (Container and Gas project lead), Tally form "Gas App: product questions", answer 3.6, submitted 2026-12-14
-Status: accepted
+Status: superseded
 Source: raised in this repository (RQ2)
-Related: BRIEF-002, CON-003, SAFETY-001, [decision 003](decision-003-accepted-how-the-100-kg-limit-is-counted.md)
+Related: BRIEF-002, CON-003, SAFETY-001, [decision 003](decision-003-superseded-how-the-100-kg-limit-is-counted.md)
 
 ## Context
 
@@ -13,6 +13,10 @@ Open question RQ2 noted that the pack disagrees with itself: its overview says t
 ## Decision
 
 The 100 kg limit **blocks** at every point the table lists, including loading and receiving a request. It never only warns.
+
+## Superseded
+
+On 2026-12-22 Graeme answered that the app puts no limit on how much gas a camp orders or receives: the 100 kg rule is about how gas is stored on site ([decision 033](decision-033-accepted-the-100-kg-limit-is-a-storage-rule-not-an-order-limit.md)). This decision no longer applies.
 
 ## Alternatives considered
 

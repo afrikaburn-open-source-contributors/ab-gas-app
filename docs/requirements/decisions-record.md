@@ -22,7 +22,7 @@ replaced the working answer with a different rule, recorded as a new decision.
 | --- | --- | --- | --- | --- |
 | [001](decisions-record/decision-001-accepted-decision-record-format.md) | Record decisions as decision records | accepted | 2026-12-13 | — |
 | [002](decisions-record/decision-002-accepted-freeze-the-scope-pack.md) | Freeze the v1.0 scope pack | accepted | 2026-12-13 | — |
-| [003](decisions-record/decision-003-accepted-how-the-100-kg-limit-is-counted.md) | How the 100 kg limit is counted | accepted | 2026-11-25 | W1 |
+| [003](decisions-record/decision-003-superseded-how-the-100-kg-limit-is-counted.md) | How the 100 kg limit is counted | superseded | 2026-11-25 | W1 |
 | [004](decisions-record/decision-004-accepted-tracked-payment-mode-first.md) | Tracked payment mode first | accepted | 2026-11-25 | W2 |
 | [005](decisions-record/decision-005-accepted-bank-details-only-at-refund-time.md) | Bank details only at refund time | accepted | 2026-11-25 | W3 |
 | [006](decisions-record/decision-006-superseded-the-camp-gas-lead-signs-on-the-crew-s-phone.md) | The Camp Gas Lead signs on the crew's phone | superseded | 2026-11-25 | W4 |
@@ -38,7 +38,7 @@ replaced the working answer with a different rule, recorded as a new decision.
 | [016](decisions-record/decision-016-accepted-a-cylinder-can-go-back-to-gas24-at-any-time-for-its-deposit.md) | A cylinder can go back to Gas24 at any time for its deposit | accepted | 2026-12-14 | G10 |
 | [017](decisions-record/decision-017-accepted-every-kind-of-project-can-order-gas.md) | Every kind of project can order gas | accepted | 2026-12-14 | G3 |
 | [018](decisions-record/decision-018-accepted-gas24-uploads-its-own-invoices-with-vat.md) | Gas24 uploads its own invoices, with VAT | accepted | 2026-12-14 | G2 |
-| [019](decisions-record/decision-019-accepted-the-100-kg-limit-blocks-at-every-point.md) | The 100 kg limit blocks at every point | accepted | 2026-12-14 | RQ2 |
+| [019](decisions-record/decision-019-superseded-the-100-kg-limit-blocks-at-every-point.md) | The 100 kg limit blocks at every point | superseded | 2026-12-14 | RQ2 |
 | [020](decisions-record/decision-020-accepted-gas24-also-sees-the-camp-lead-s-name-and-email.md) | Gas24 also sees the Camp Lead's name and email | accepted | 2026-12-14 | RQ1 |
 | [021](decisions-record/decision-021-accepted-products-are-lpg-9-kg-and-19-kg-and-propane.md) | Products are LPG 9 kg and 19 kg, and propane | accepted | 2026-12-14 | G20 |
 | [022](decisions-record/decision-022-accepted-afrikaburn-staff-get-read-only-and-finance-roles.md) | AfrikaBurn staff get read-only and finance roles | accepted | 2026-12-14 | — |
@@ -52,6 +52,8 @@ replaced the working answer with a different rule, recorded as a new decision.
 | [030](decisions-record/decision-030-proposed-key-dates-for-2027.md) | Key dates for 2027 | proposed | 2026-12-14 | G14 |
 | [031](decisions-record/decision-031-accepted-gas24-sends-every-camp-a-full-invoice-after-the-event.md) | Gas24 sends every camp a full invoice after the event | accepted | 2026-12-20 | — |
 | [032](decisions-record/decision-032-accepted-the-camp-gas-lead-signs-on-the-crew-s-device.md) | The Camp Gas Lead signs on the crew's device | accepted | 2026-12-22 | RQ3 |
+| [033](decisions-record/decision-033-accepted-the-100-kg-limit-is-a-storage-rule-not-an-order-limit.md) | The 100 kg limit is a storage rule on site, not an order limit | accepted | 2026-12-22 | B2 |
+| [034](decisions-record/decision-034-accepted-afrikaburn-approves-each-order-by-what-its-gas-is-for.md) | AfrikaBurn approves each order by what its gas is for | accepted | 2026-12-22 | — |
 | [035](decisions-record/decision-035-accepted-no-credit-carries-over-every-camp-is-refunded.md) | No credit carries over; every camp is refunded | accepted | 2026-12-22 | B5, G12 |
 | [036](decisions-record/decision-036-accepted-gas24-keeps-its-own-prices-in-the-app.md) | Gas24 keeps its own prices in the app | accepted | 2026-12-22 | — |
 | [038](decisions-record/decision-038-accepted-what-each-cylinder-tag-shows.md) | What each cylinder tag shows | accepted | 2026-12-20 | B7 |
@@ -80,6 +82,7 @@ pack's [`DECISIONS.md`](scope/DECISIONS.md).
 | RQ6 | **Extra Gas24 stock given to a camp:** the camp signs, Fuel Management adds it, and Gas24 invoices it separately. Graeme wants this confirmed with Gas24 and discussed in a meeting ([decision 015](decisions-record/decision-015-accepted-no-top-ups-the-order-is-held-at-the-compound-and-the-camp-sets-its-daily-numbers.md)) | Gas24 / product owners | — | RULE-005 |
 | RQ9 | **Gas24's prices: who can reject them, and who sets the deposits?** Graeme (2026-12-22): Gas24 sets and locks its own prices, and "we can reject them if they too expensive" ([decision 036](decisions-record/decision-036-accepted-gas24-keeps-its-own-prices-in-the-app.md)). The requirements take "we" as Fuel Management. Raised in this repository | Graeme | — | YEAR-001, RULE-004 |
 | RQ11 | **When is placement done?** Tags show each camp's ERF and address ([decision 038](decisions-record/decision-038-accepted-what-each-cylinder-tag-shows.md)) and are printed after the lock date (SCOPE-003). If placement isn't done by then, the tags can't carry them ([decision 040](decisions-record/decision-040-accepted-the-erf-and-camp-code-come-from-placement.md)). Raised in this repository | AfrikaBurn / Graeme | — | BRIEF-007, SCOPE-016 |
+| RQ8 | **AfrikaBurn's approval: who approves, can they reduce or reject an order, and which uses besides a kitchen are approved automatically?** Graeme's answer of 2026-12-22 says what they check, as his understanding ([decision 034](decisions-record/decision-034-accepted-afrikaburn-approves-each-order-by-what-its-gas-is-for.md)). Raised in this repository | Graeme / AfrikaBurn | — | ROLE-009, SCOPE-017 |
 | L1 | **Licence** for this repository (not a product question, but the product owners are asked). None chosen yet | Product owners | — | — |
 
 ## Where the older documents disagree

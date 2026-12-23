@@ -44,7 +44,7 @@ the empties on each visit, and takes everything back afterwards ([decision 015](
 and is meant to sit on the same shared platform as the Container App (S2).
 
 - **GOAL-001** Camps order and pay for their gas in one pass before the event, see an itemised price, and know when the first delivery comes.
-- **GOAL-002** No camp goes over 100 kg, and Fuel Management can show it.
+- **GOAL-002** ~~No camp goes over 100 kg, and Fuel Management can show it.~~ (Removed — see change record 2026-12-23)
 - **GOAL-003** Every cylinder can be found: where it is, who has it, and what state it is in. Each one is tracked by its tag label, from delivery to its return ([decision 039](decisions-record/decision-039-accepted-every-cylinder-is-tracked-by-its-tag.md)).
 - **GOAL-004** Deliveries and collections work with **no signal**, and nothing gets lost.
 - **GOAL-005** After the event every camp gets a correct statement within days, and deposits and refunds follow from it without spreadsheets.
@@ -56,7 +56,7 @@ Source: [`README.md`](scope/README.md), [`01-overview.md`](scope/01-overview.md)
 
 **In V1:**
 
-- **SCOPE-001** Fuel Management setting up the year: products, deposits, the 100 kg limit, delivery slots and cut-offs; Gas24 entering and locking its own prices ([decision 036](decisions-record/decision-036-accepted-gas24-keeps-its-own-prices-in-the-app.md)).
+- **SCOPE-001** Fuel Management setting up the year: products, deposits, delivery slots and cut-offs; Gas24 entering and locking its own prices ([decision 036](decisions-record/decision-036-accepted-gas24-keeps-its-own-prices-in-the-app.md)).
 - **SCOPE-002** Camps ordering and paying Gas24 before the event.
 - **SCOPE-003** Locking orders and producing the cylinder tags Gas24 prints.
 - **SCOPE-004** Receiving Gas24's stock at the compound.
@@ -76,11 +76,12 @@ Source: [`README.md`](scope/README.md), [`01-overview.md`](scope/01-overview.md)
 
 **In V1, added 2026-12-15:**
 
-- **SCOPE-015** Camps' own cylinders: declared when ordering, and counted towards the 100 kg limit ([decision 003](decisions-record/decision-003-accepted-how-the-100-kg-limit-is-counted.md)).
+- **SCOPE-015** ~~Camps' own cylinders: declared when ordering, and counted towards the 100 kg limit.~~ (Removed — see change record 2026-12-23)
 
 **In V1, added 2026-12-23:**
 
 - **SCOPE-016** **Each project's ERF number, camp code and address, from placement**: automatically from the Contributors App if possible, otherwise entered in the app by the theme camp wranglers (ROLE-010), or by the Camp Lead once placement gives them out ([decision 040](decisions-record/decision-040-accepted-the-erf-and-camp-code-come-from-placement.md)).
+- **SCOPE-017** **What the gas is for.** Each order says what its gas is for. Kitchen use is approved automatically; AfrikaBurn approves flame-effect orders after checking in with the project and confirming it has planned its gas sign-off ([decision 034](decisions-record/decision-034-accepted-afrikaburn-approves-each-order-by-what-its-gas-is-for.md)).
 
 # 3. Users and roles ❌
 
@@ -94,14 +95,14 @@ Source: [`01-overview.md`](scope/01-overview.md) §Users and roles
 - **ROLE-006** **AfrikaBurn admin**: users and roles, and corrections with an audit trail.
 - **ROLE-007** **Read-only staff**: people who can see everything except bank details (ACCESS-004) and change nothing, such as the project lead, administrators and AfrikaBurn staff ([decision 022](decisions-record/decision-022-accepted-afrikaburn-staff-get-read-only-and-finance-roles.md)).
 - **ROLE-008** **AfrikaBurn finance**: a finance role held by the same kinds of people, the same as in the Container App, and separate from Gas24's finance role (ROLE-005). What it can see and change is still open ([decision 022](decisions-record/decision-022-accepted-afrikaburn-staff-get-read-only-and-finance-roles.md)).
-- **ROLE-009** **AfrikaBurn approver**: approves gas purchases ([decision 025](decisions-record/decision-025-accepted-afrikaburn-approves-gas-purchases.md)). What the approval covers is still open.
+- **ROLE-009** **AfrikaBurn approver**: approves each gas order by what its gas is for (SCOPE-017). Who approves, and what they can do, is still open (⚠ RQ8).
 - **ROLE-010** **Theme camp wrangler**: AfrikaBurn's placement team. Desktop, online. Enters each project's ERF number, camp code and address when they don't arrive from the Contributors App, when an email asks them to ([decision 040](decisions-record/decision-040-accepted-the-erf-and-camp-code-come-from-placement.md)).
 
 # 4. The year ❌
 
 Source: [`01-overview.md`](scope/01-overview.md) §The year at a glance. Dates are examples until ⚠ G14.
 
-- **YEAR-001** **Setup:** Gas24 enters its prices, and Fuel Management can reject them if too expensive (⚠ RQ9). Fuel Management sets products, deposits, the 100 kg limit, slots, cut-offs and dates. Gas24 locks its prices, then ordering opens ([decision 036](decisions-record/decision-036-accepted-gas24-keeps-its-own-prices-in-the-app.md)).
+- **YEAR-001** **Setup:** Gas24 enters its prices, and Fuel Management can reject them if too expensive (⚠ RQ9). Fuel Management sets products, deposits, slots, cut-offs and dates. Gas24 locks its prices, then ordering opens ([decision 036](decisions-record/decision-036-accepted-gas24-keeps-its-own-prices-in-the-app.md)).
 - **YEAR-002** **Ordering:** camps enter details and name the Camp Gas Lead, order, plan deliveries and pay. Fuel Management watches orders and demand by slot. Gas24 marks payments and issues invoices.
 - **YEAR-003** **Locked:** Fuel Management locks orders, approves changes and chases unpaid orders. Camps see their order and its tags and pay by the payment deadline. Gas24 prints tags, prepares cylinders and plans loads to the compound.
 - **YEAR-004** **Compound:** Gas24 delivers to the compound; the crew receives the loads and scans them in against the manifest (⚠ RQ5: the tags have no QR code; each cylinder is tracked by its tag label, [decision 039](decisions-record/decision-039-accepted-every-cylinder-is-tracked-by-its-tag.md)).
@@ -115,7 +116,7 @@ Source: [`01-overview.md`](scope/01-overview.md) §Hard constraints
 
 - **CON-001** **No signal on site.** Only the central wifi box has a connection during the event; the compound has none ([decision 023](decisions-record/decision-023-accepted-the-compound-has-no-connection-the-crew-syncs-at-the-central-wifi-box.md)). The crew app and the camp's on-site view work offline and queue everything until they reach a connection.
 - **CON-002** **The platform never holds money** (BRIEF-001).
-- **CON-003** **100 kg per camp at all times** (BRIEF-002). It is a safety rule, so the app enforces it rather than warns.
+- **CON-003** **100 kg stored together, at most** (BRIEF-002). Fuel Management's gas team arranges this on site. The app doesn't enforce it, and doesn't limit how much a camp orders or receives ([decision 033](decisions-record/decision-033-accepted-the-100-kg-limit-is-a-storage-rule-not-an-order-limit.md)).
 - **CON-004** **Gas24 is an outside company.** It sees only its own business: orders, payments, tags, returns, statements. It sees no camp member's details beyond the Camp Gas Lead's name and number and the Camp Lead's name and email ([decision 020](decisions-record/decision-020-accepted-gas24-also-sees-the-camp-lead-s-name-and-email.md)).
 - **CON-005** **POPIA:** collect as little personal data as possible. No card details, ever. Bank details only when needed, and only for Gas24 finance (W3: [decision 005](decisions-record/decision-005-accepted-bank-details-only-at-refund-time.md)).
 - **CON-006** **Volunteer-run:** low running costs, simple operations, and paper must still work as a fallback.
@@ -125,7 +126,7 @@ Source: [`01-overview.md`](scope/01-overview.md) §Hard constraints
 Source: [`DECISIONS.md`](scope/DECISIONS.md) §Requirements from the brief (B1–B8), [`reference/gas-project-app-brief-nov-2026.md`](scope/reference/gas-project-app-brief-nov-2026.md)
 
 - **BRIEF-001** **Gas24 is paid directly.** Camps pay through Gas24's gateway or by EFT to Gas24. The platform never holds money; it records payments, statuses and references, and Gas24 makes refunds. _(B1)_
-- **BRIEF-002** **No camp may hold more than 100 kg of gas at any time.** Checked when ordering and by the crew at every stop; it blocks, never only warns ([decision 019](decisions-record/decision-019-accepted-the-100-kg-limit-blocks-at-every-point.md)). How it is counted: [decision 003](decisions-record/decision-003-accepted-how-the-100-kg-limit-is-counted.md). Whether a change to a camp's daily numbers is also checked is still open ([decision 015](decisions-record/decision-015-accepted-no-top-ups-the-order-is-held-at-the-compound-and-the-camp-sets-its-daily-numbers.md) follow-up). _(B2)_
+- **BRIEF-002** **No more than 100 kg of gas is stored together on site.** Fuel Management's gas team manages it; the app doesn't limit how much a camp orders or receives ([decision 033](decisions-record/decision-033-accepted-the-100-kg-limit-is-a-storage-rule-not-an-order-limit.md)). _(B2)_
 - **BRIEF-003** **Every cylinder carries a deposit**, refunded when the cylinder goes back to Gas24. _(B3)_
 - **BRIEF-004** **Unused sealed gas is refunded, less a handling fee**, and Gas24 charges for the transport ([decision 035](decisions-record/decision-035-accepted-no-credit-carries-over-every-camp-is-refunded.md)). Seal state is recorded at collection and confirmed by Gas24. _(B4)_ (⚠ G17)
 - **BRIEF-005** ~~**Camps choose a refund or a credit carried to next year.** The credit survives the edition. _(B5)_~~ (Removed — see change record 2026-12-23)
@@ -211,7 +212,7 @@ Source: [`09-non-functional.md`](scope/09-non-functional.md) §Money, [`README.m
 
 Source: [`09-non-functional.md`](scope/09-non-functional.md) §Safety
 
-- **SAFETY-001** "The 100 kg rule is enforced, not advised (B2), at every point in [`02`](scope/02-data-model.md)." It blocks at every point, including loading and receiving a request ([decision 019](decisions-record/decision-019-accepted-the-100-kg-limit-blocks-at-every-point.md)). The crew cannot hand over cylinders that would take a camp over the limit; they raise an exception instead (K4).
+- **SAFETY-001** ~~"The 100 kg rule is enforced, not advised (B2), at every point in `02`."~~ (Removed — see change record 2026-12-23)
 - **SAFETY-002** A report of a leaking cylinder always shows the emergency instruction first.
 - **SAFETY-003** Damaged cylinders cannot be loaded.
 - **SAFETY-004** Weights are the cylinder's **nominal** size in kg, never a measured weight.
@@ -261,3 +262,13 @@ Source: [`09-non-functional.md`](scope/09-non-functional.md) §Cost and running 
 - **COST-002** No paid third-party services without the project lead agreeing first. Gas24's gateway is Gas24's cost.
 - **COST-003** Settings carry over between editions.
 - **COST-004** Reuse the Container App's offline engine and the Quagga Portal's login and supplier accounts rather than building them again (S1, S2, S4).
+
+# 19. Stretch goals ❌
+
+Nice to have. A product owner asked for these, but V1's core problems don't need them, so
+they are built after V1's core if there is time. The maintainers moved them here for the
+product owners to confirm, and a product owner can move one into V1
+([`AGENTS.md`](AGENTS.md) §Stretch goals).
+
+- **STRETCH-001** In-app messages between AfrikaBurn's approvers and a Camp Lead, and scheduling a chat or call in the app ([decision 034](decisions-record/decision-034-accepted-afrikaburn-approves-each-order-by-what-its-gas-is-for.md)).
+- **STRETCH-002** Reminders to approvers to approve orders, at the close-off time or periodically as orders come in ([decision 034](decisions-record/decision-034-accepted-afrikaburn-approves-each-order-by-what-its-gas-is-for.md)).

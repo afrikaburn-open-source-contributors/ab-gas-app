@@ -138,7 +138,7 @@ Carried over from `ab-contributors-app`. These are engineering choices, not requ
 
 ### Specific to this app
 
-15. **The 100 kg limit is enforced, not advised** (BRIEF-002, CON-003), at the points `02-data-model.md` "The 100 kg rule" lists. It blocks at every point, including loading and receiving a request, where the pack's own table only warned ([decision 019](docs/requirements/decisions-record/decision-019-accepted-the-100-kg-limit-blocks-at-every-point.md)).
+15. **The 100 kg rule is a storage rule on site, not an order limit** (BRIEF-002, CON-003). The app doesn't limit how much gas a camp orders or receives; Fuel Management's gas team keeps no more than 100 kg stored together ([decision 033](docs/requirements/decisions-record/decision-033-accepted-the-100-kg-limit-is-a-storage-rule-not-an-order-limit.md)). Don't build the pack's 100 kg checks.
 16. **The app never holds or moves money.** It records payments, statuses and references; Gas24 takes payments and makes refunds (BRIEF-001, MONEY-006).
 17. **Bank details are encrypted at rest, visible to Gas24 finance only, and never logged**: the audit log records that they existed, never what they were (PRIV-002, ACCESS-007). Collecting them only at refund time is [decision 005](docs/requirements/decisions-record/decision-005-accepted-bank-details-only-at-refund-time.md); collecting them up front as well is not decided.
 18. **Gas24 sees only its own business**: camps that ordered, and only the fields the requirements allow (CON-004, ACCESS-003). That is the Camp Gas Lead's name and number and the Camp Lead's name and email ([decision 020](docs/requirements/decisions-record/decision-020-accepted-gas24-also-sees-the-camp-lead-s-name-and-email.md)).
