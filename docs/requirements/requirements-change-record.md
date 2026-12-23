@@ -13,7 +13,7 @@ Parent: [Requirements](requirements.md)
 | 2026-12-21 | Gas24 sends every camp a full invoice after the event | YEAR-007 |
 | 2026-12-21 | What each cylinder tag shows | BRIEF-007 |
 | 2026-12-21 | Every cylinder is tracked by its tag | GOAL-003, YEAR-004 |
-| 2026-12-21 | Refunds, not credit, proposed: flagged, meaning unchanged | BRIEF-005 |
+| 2026-12-23 | No credit carries over; every camp is refunded | GOAL-005, SCOPE-007, ROLE-001, YEAR-002, YEAR-007, BRIEF-004, BRIEF-005 (removed) |
 
 ## 2026-12-13 — First requirements from the v1.0 scope pack
 Recorded by: Beyers (maintainer)
@@ -85,13 +85,16 @@ Related: [decision 039](decisions-record/decision-039-accepted-every-cylinder-is
 ### Why
 - Graeme's feedback asks for every cylinder's whereabouts to be kept by its label, offline at the camp. It confirms GOAL-003 and partly answers RQ5.
 
-## 2026-12-21 — Refunds, not credit, proposed
+## 2026-12-23 — No credit carries over; every camp is refunded
 Recorded by: Beyers (maintainer)
-Decided by: no change of intent; flags a proposed decision
-Related: [decision 035](decisions-record/decision-035-proposed-no-credit-carries-over-every-camp-is-refunded.md), G12
+Decided by: Graeme (Container and Gas project lead), WhatsApp messages to Beyers, 2026-12-22, answering the questions raised on the feedback pull requests, answer 3
+Related: [decision 035](decisions-record/decision-035-accepted-no-credit-carries-over-every-camp-is-refunded.md), [decision 012](decisions-record/decision-012-accepted-only-sealed-full-cylinders-earn-a-gas-credit.md), G12, G17
 
 ### What changed
-- BRIEF-005 now points to [decision 035](decisions-record/decision-035-proposed-no-credit-carries-over-every-camp-is-refunded.md), which proposes that no credit carries over and every camp is refunded. Its meaning is unchanged until Graeme confirms it.
+- Removed BRIEF-005 (a refund or a credit carried to next year).
+- GOAL-005, SCOPE-007 and YEAR-007: deposits and refunds, with every refund closed out within the year; no credit.
+- ROLE-001 and YEAR-002: camps no longer set a refund preference.
+- BRIEF-004: unused sealed gas is refunded less a handling fee, plus a transport charge. The fee is 15% in the brief and 10% in Graeme's answer (⚠ G17).
 
 ### Why
-- Graeme's demo feedback ([issue #17](https://github.com/afrikaburn-open-source-contributors/ab-gas-app/issues/17)) asks for the credit option to go. It goes against the brief's B5, so it waits on his answer to G12.
+- Graeme's demo feedback ([issue #17](https://github.com/afrikaburn-open-source-contributors/ab-gas-app/issues/17)) asked for the credit option to go. Asked to confirm, he answered "yes to all. All refunds must be closed out per year".
