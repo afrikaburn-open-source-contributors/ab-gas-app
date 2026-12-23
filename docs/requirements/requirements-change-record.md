@@ -87,12 +87,13 @@ Related: [decision 039](decisions-record/decision-039-accepted-every-cylinder-is
 
 ## 2026-12-23 — Flame effects need a gas safety plan
 Recorded by: Beyers (maintainer)
-Decided by: Graeme (Container and Gas project lead), WhatsApp messages to Beyers, 2026-12-22, answering the questions raised on the feedback pull requests, answers 8 and 2
+Decided by: Graeme (Container and Gas project lead), WhatsApp to Beyers, 2026-12-22, answers 8 and 2
 Related: [decision 037](decisions-record/decision-037-accepted-flame-effects-need-a-gas-safety-plan.md), RQ10
 
 ### What changed
-- Added SCOPE-016: a project ordering gas for flame or other special effects adds a gas safety plan to its order, which AfrikaBurn sees, with the project's address, before approving.
-- PRIV-001: the app also collects the plan's photos, drawings and schematic. RQ10 is closed.
+- Added SCOPE-016: a project ordering gas for flame effects adds a gas safety plan to its order, which the AfrikaBurn approver sees with the order.
+- PRIV-001: the app also collects the plan's photos, drawings and schematic.
+- RQ10 narrows to what counts besides flame effects, and whether the app records the fire safety officer's sign-off.
 
 ### Why
 - Graeme's demo feedback ([issue #20](https://github.com/afrikaburn-open-source-contributors/ab-gas-app/issues/20)) asked for each camp to describe how it stores and uses its gas, with photos. Asked to confirm, he answered "Only when using special effects", and listed what the plan holds.

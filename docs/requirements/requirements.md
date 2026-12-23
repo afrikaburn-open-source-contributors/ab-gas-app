@@ -80,7 +80,7 @@ Source: [`README.md`](scope/README.md), [`01-overview.md`](scope/01-overview.md)
 
 **In V1, added 2026-12-23:**
 
-- **SCOPE-016** **A gas safety plan for flame effects.** A project ordering gas for flame or other special effects adds a plan to its order: a description of the gas system, photos and drawings, how the cylinders are protected from tampering, the gas-rated equipment, and the layout as a schematic. AfrikaBurn sees the plan, and the project's address, with the order before approving it ([decision 037](decisions-record/decision-037-accepted-flame-effects-need-a-gas-safety-plan.md)).
+- **SCOPE-016** **A gas safety plan for flame effects.** A project ordering gas for flame effects adds a plan to its order: a description of the gas system, photos and drawings, how the cylinders are protected from tampering, the gas-rated equipment, and the layout as a schematic. The AfrikaBurn approver (ROLE-009) sees it with the order ([decision 037](decisions-record/decision-037-accepted-flame-effects-need-a-gas-safety-plan.md)).
 
 # 3. Users and roles ❌
 
