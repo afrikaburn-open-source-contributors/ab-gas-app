@@ -2,7 +2,7 @@
 Date: 2026-11-25
 Recorded by: Fin, in the v1.0 scope pack, as a working answer
 Decided by: Graeme (Container and Gas project lead), Tally form "Gas App: product questions", answer 3.14, submitted 2026-12-14
-Status: rejected
+Status: superseded
 Source: pack W4, standing in for R2 ([`DECISIONS.md`](../scope/DECISIONS.md))
 Related: BRIEF-008, RULE-002, RULE-003
 
@@ -20,6 +20,10 @@ Recorded 2026-12-15 by Beyers (maintainer).
 
 - Graeme answered **No**: Fuel Management has the camp leads sign "on thoer phone of [sic] a dedicated tablet". Whose device, and which lead, is open (⚠ RQ3).
 - He agreed that **a photo can replace a refused signature**.
+
+## Superseded
+
+On 2026-12-22 Graeme answered that the Camp Gas Lead always signs on the crew's phone or tablet ([decision 032](decision-032-accepted-the-camp-gas-lead-signs-on-the-crew-s-device.md)), which replaces this decision. The photo for a refused signature carries over into decision 032.
 
 ## Alternatives considered
 

@@ -53,9 +53,9 @@ The Container App takes the same approach, recorded from its side as its own ENG
 - Risks:
   - **Timing.** The Contributors App's own record of its integration with the Container
     App (its Decision 016, proposed) does not yet treat it as 2027 work. What this app
-    does if the link isn't ready in time: Graeme's answer is that it waits for the link
-    ([decision 029](../requirements/decisions-record/decision-029-proposed-the-app-waits-for-the-contributors-app-link.md),
-    proposed), so the pack's spreadsheet fallback (S2) is in question until that is confirmed.
+    does if the link isn't ready in time: the theme camp wranglers or the Camp Lead
+    enter each project's ERF, camp code and address by hand
+    ([decision 040](../requirements/decisions-record/decision-040-accepted-the-erf-and-camp-code-come-from-placement.md)).
   - **Coverage.** Every kind of project may order gas
     ([decision 017](../requirements/decisions-record/decision-017-accepted-every-kind-of-project-can-order-gas.md)). It
     isn't confirmed that the Contributors App holds artworks and mutant vehicles.

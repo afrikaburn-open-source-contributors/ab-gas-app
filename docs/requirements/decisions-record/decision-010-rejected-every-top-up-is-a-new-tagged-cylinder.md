@@ -26,7 +26,7 @@ Re-issuing collected part-used or sealed cylinders during the event.
 
 ## Consequences
 
-The working answer was rejected, so these no longer apply; they are kept as the pack had them. K4 still applies to camps' own cylinders, which now count ([decision 003](decision-003-accepted-how-the-100-kg-limit-is-counted.md)).
+The working answer was rejected, so these no longer apply; they are kept as the pack had them. K4 applied to camps' own cylinders while they counted towards the limit ([decision 003](decision-003-superseded-how-the-100-kg-limit-is-counted.md), since superseded).
 
 - Defines the cylinder track in [`03-status-rules.md`](../scope/03-status-rules.md) track C.
 - **K4** (with decision 003): see decision 003.

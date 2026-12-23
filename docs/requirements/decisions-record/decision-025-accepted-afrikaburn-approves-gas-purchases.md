@@ -14,6 +14,10 @@ Graeme was asked whether AfrikaBurn has to approve the apps before the go-ahead.
 
 AfrikaBurn doesn't review the app before the go-ahead, but it **must be able to approve gas purchases**, and may need to sign agreements about gas. It also wants access to a GIS layer.
 
+## Later decision
+
+On 2026-12-22 Graeme answered what the approval covers: each order, by what its gas is for ([decision 034](decision-034-accepted-afrikaburn-approves-each-order-by-what-its-gas-is-for.md)). Who approves is still open (⚠ RQ8).
+
 ## Alternatives considered
 
 - Not recorded.
