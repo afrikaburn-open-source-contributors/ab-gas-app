@@ -13,7 +13,7 @@ Parent: [Requirements](requirements.md)
 | 2026-12-21 | Gas24 sends every camp a full invoice after the event | YEAR-007 |
 | 2026-12-21 | What each cylinder tag shows | BRIEF-007 |
 | 2026-12-21 | Every cylinder is tracked by its tag | GOAL-003, YEAR-004 |
-| 2026-12-23 | Gas24 keeps its own prices in the app | SCOPE-001, YEAR-001, RULE-004, ROLE-005 |
+| 2026-12-23 | Gas24 keeps its own prices in the app | SCOPE-001, YEAR-001, RULE-004, ROLE-005, AUDIT-002 |
 
 ## 2026-12-13 — First requirements from the v1.0 scope pack
 Recorded by: Beyers (maintainer)
@@ -87,11 +87,11 @@ Related: [decision 039](decisions-record/decision-039-accepted-every-cylinder-is
 
 ## 2026-12-23 — Gas24 keeps its own prices in the app
 Recorded by: Beyers (maintainer)
-Decided by: Graeme (Container and Gas project lead), WhatsApp messages to Beyers, 2026-12-22, answering the questions raised on the feedback pull requests, answer 4
+Decided by: Graeme (Container and Gas project lead), WhatsApp to Beyers, 2026-12-22, answer 4
 Related: [decision 036](decisions-record/decision-036-accepted-gas24-keeps-its-own-prices-in-the-app.md), RQ9
 
 ### What changed
-- SCOPE-001, YEAR-001, RULE-004 and ROLE-005: Gas24 enters its own prices and sends them before ordering; Fuel Management can reject prices that are too expensive, and they are locked before ordering opens. RQ9 is closed.
+- SCOPE-001, YEAR-001, RULE-004, ROLE-005 and AUDIT-002: Gas24 enters its own prices and locks them before ordering opens; Fuel Management can reject prices that are too expensive. RQ9 narrows to who can reject them, and who sets the deposits.
 
 ### Why
 - Graeme's demo feedback ([issue #18](https://github.com/afrikaburn-open-source-contributors/ab-gas-app/issues/18)) asked for Gas24 to change its prices in the app. Asked who approves and whether prices can change, he answered that they are Gas24's prices, "we can reject them if they too expensive", and Gas24 will "lock them before ordering takes place".

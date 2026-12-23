@@ -1,7 +1,7 @@
 # Decision 036: Gas24 keeps its own prices in the app
 Date: 2026-12-22
 Recorded by: Beyers (maintainer)
-Decided by: Graeme (Container and Gas project lead), WhatsApp messages to Beyers, 2026-12-22, answering the questions raised on the feedback pull requests, answer 4. First raised in his feedback from the clickable demo, [issue #18](https://github.com/afrikaburn-open-source-contributors/ab-gas-app/issues/18), 2026-12-20
+Decided by: Graeme (Container and Gas project lead), WhatsApp to Beyers, 2026-12-22, answer 4. First raised in his feedback from the clickable demo, [issue #18](https://github.com/afrikaburn-open-source-contributors/ab-gas-app/issues/18), 2026-12-20
 Status: accepted
 Source: [`07-gas24.md`](../scope/07-gas24.md) §7.3, [`05-fuel-management.md`](../scope/05-fuel-management.md) §5.2
 Related: SCOPE-001, YEAR-001, RULE-004, ROLE-005, AUDIT-002, MONEY-003
@@ -17,8 +17,8 @@ Asked whether Gas24 should change prices with no one else approving, and whether
 ## Decision
 
 - **Gas24 enters its own prices on its price list in the app**, and the rest of the app uses them. Fuel Management no longer types them in.
-- **Gas24 sends its prices before ordering, and they are locked before ordering opens.** They don't change while ordering is open.
-- **Graeme's side can reject prices that are too expensive** before they are locked. This record takes his "we" as Fuel Management, which sets up the year.
+- **Gas24 sends its prices before ordering, and locks them before ordering opens.** They don't change while ordering is open.
+- **Prices that are too expensive can be rejected** before they are locked. Graeme wrote "we"; this record takes it as Fuel Management, which sets up the year (⚠ RQ9).
 
 ## Alternatives considered
 
@@ -26,11 +26,10 @@ Asked whether Gas24 should change prices with no one else approving, and whether
 
 ## Consequences
 
-- SCOPE-001, YEAR-001, RULE-004 and ROLE-005 change: Gas24 sets the prices, and Fuel Management accepts or rejects them before ordering opens.
+- SCOPE-001, YEAR-001, RULE-004, ROLE-005 and AUDIT-002 change: Gas24 sets and locks the prices, and Fuel Management can reject them.
 - Every price change still records who made it and when (AUDIT-002), and orders keep the prices they were submitted with (MONEY-003).
 - The pack's way of changing a price after ordering opens, by reopening setup, isn't needed.
 
 ## Follow-up
 
-- Who rejects a price list: Fuel Management, as this record assumes, or someone else Graeme meant by "we".
-- Whether Gas24 also sets the deposits, or Fuel Management still does.
+- Who can reject Gas24's prices, and who sets the deposits (⚠ RQ9).
