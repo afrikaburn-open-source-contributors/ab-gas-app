@@ -1,7 +1,7 @@
 # Decision 035: No credit carries over; every camp is refunded
 Date: 2026-12-22
 Recorded by: Beyers (maintainer)
-Decided by: Graeme (Container and Gas project lead), WhatsApp messages to Beyers, 2026-12-22, answering the questions raised on the feedback pull requests, answer 3. First raised in his feedback from the clickable demo, [issue #17](https://github.com/afrikaburn-open-source-contributors/ab-gas-app/issues/17), 2026-12-20
+Decided by: Graeme (Container and Gas project lead), WhatsApp to Beyers, 2026-12-22, answer 3. First raised in his feedback from the clickable demo, [issue #17](https://github.com/afrikaburn-open-source-contributors/ab-gas-app/issues/17), 2026-12-20
 Status: accepted
 Source: brief B4 and B5, open questions G12 and G17 ([`DECISIONS.md`](../scope/DECISIONS.md))
 Related: GOAL-005, SCOPE-007, ROLE-001, YEAR-002, YEAR-007, BRIEF-004, BRIEF-005, [decision 012](decision-012-accepted-only-sealed-full-cylinders-earn-a-gas-credit.md)
@@ -32,5 +32,4 @@ That goes against the brief, so it was put back to him: is it right that no cred
 
 ## Follow-up
 
-- The handling fee: 10% or 15% (G17), with Gas24.
-- What "charge for the transport" covers: the delivery charge already in the order ([`02-data-model.md`](../scope/02-data-model.md) pricing), or a further charge for taking the unused cylinder back.
+- The handling fee, 10% or 15%, and what "charge for the transport" covers: the delivery charge already in the order ([`02-data-model.md`](../scope/02-data-model.md) pricing), or a further charge for taking the unused cylinder back (⚠ G17).

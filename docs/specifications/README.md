@@ -63,7 +63,7 @@ granularity; split a milestone if its specification gets long.
 | M3 Lock and tags | Locking orders, cylinder records, tag print files, load manifests, spare tag packs | Gas24 needs tags weeks before the event |
 | M4 Operations (online) | Day board, printable release lists, delivery requests taken by Fuel Management, stock view, issues | Gives a working event even if offline slips |
 | M5 On-site (offline) | Crew app (receive, load, deliver, collect, sign-off), the camp's on-site view, offline queue and sync | The hardest part. The pack asks for a one-week spike early, alongside M1, shared with the Container App if S1 goes ahead (record it under `ENG-001`) |
-| M6 Close and money | Final collection, compound count, return to Gas24, statements, refunds, carry-forward credit, reports | Needed after the event, but before deposits are refunded |
+| M6 Close and money | Final collection, compound count, return to Gas24, statements, refunds, reports | Needed after the event, but before deposits are refunded |
 
 Source: [`../requirements/scope/README.md`](../requirements/scope/README.md) §Suggested build order.
 

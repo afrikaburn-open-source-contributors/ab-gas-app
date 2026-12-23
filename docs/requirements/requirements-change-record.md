@@ -87,14 +87,15 @@ Related: [decision 039](decisions-record/decision-039-accepted-every-cylinder-is
 
 ## 2026-12-23 — No credit carries over; every camp is refunded
 Recorded by: Beyers (maintainer)
-Decided by: Graeme (Container and Gas project lead), WhatsApp messages to Beyers, 2026-12-22, answering the questions raised on the feedback pull requests, answer 3
+Decided by: Graeme (Container and Gas project lead), WhatsApp to Beyers, 2026-12-22, answer 3
 Related: [decision 035](decisions-record/decision-035-accepted-no-credit-carries-over-every-camp-is-refunded.md), [decision 012](decisions-record/decision-012-accepted-only-sealed-full-cylinders-earn-a-gas-credit.md), G12, G17
 
 ### What changed
 - Removed BRIEF-005 (a refund or a credit carried to next year).
 - GOAL-005, SCOPE-007 and YEAR-007: deposits and refunds, with every refund closed out within the year; no credit.
 - ROLE-001 and YEAR-002: camps no longer set a refund preference.
-- BRIEF-004: unused sealed gas is refunded less a handling fee, plus a transport charge. The fee is 15% in the brief and 10% in Graeme's answer (⚠ G17).
+- BRIEF-004: unused sealed gas is refunded less a handling fee, and Gas24 charges for the transport. Both amounts are open (⚠ G17).
+- The list of terms at the top no longer includes credit.
 
 ### Why
 - Graeme's demo feedback ([issue #17](https://github.com/afrikaburn-open-source-contributors/ab-gas-app/issues/17)) asked for the credit option to go. Asked to confirm, he answered "yes to all. All refunds must be closed out per year".
