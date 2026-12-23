@@ -82,6 +82,7 @@ Source: [`README.md`](scope/README.md), [`01-overview.md`](scope/01-overview.md)
 
 - **SCOPE-016** **Each project's ERF number, camp code and address, from placement**: automatically from the Contributors App if possible, otherwise entered in the app by the theme camp wranglers (ROLE-010), or by the Camp Lead once placement gives them out ([decision 040](decisions-record/decision-040-accepted-the-erf-and-camp-code-come-from-placement.md)).
 - **SCOPE-017** **What the gas is for.** Each order says what its gas is for. Kitchen use is approved automatically; AfrikaBurn approves flame-effect orders after checking in with the project and confirming it has planned its gas sign-off ([decision 034](decisions-record/decision-034-accepted-afrikaburn-approves-each-order-by-what-its-gas-is-for.md)).
+- **SCOPE-018** **A gas safety plan for flame effects.** A project ordering gas for flame effects adds a plan to its order: a description of the gas system, photos and drawings, how the cylinders are protected from tampering, the gas-rated equipment, and the layout as a schematic. The AfrikaBurn approver (ROLE-009) sees it with the order ([decision 037](decisions-record/decision-037-accepted-flame-effects-need-a-gas-safety-plan.md)).
 
 # 3. Users and roles ❌
 
@@ -182,7 +183,7 @@ Source: [`09-non-functional.md`](scope/09-non-functional.md) §Access control
 
 Source: [`09-non-functional.md`](scope/09-non-functional.md) §Personal data
 
-- **PRIV-001** Collect only name, email and phone, plus sign-off images. No ID numbers. **No card details, ever.**
+- **PRIV-001** Collect only name, email and phone, plus sign-off images and, for flame effects, the gas safety plan's photos, drawings and schematic (SCOPE-018). No ID numbers. **No card details, ever.**
 - **PRIV-002** **Bank details:** only for an EFT refund, only at refund time, encrypted at rest, and deleted when the refund is marked paid or (**Proposed**) after 60 days. The audit log records that they were collected and deleted, never the details ([decision 005](decisions-record/decision-005-accepted-bank-details-only-at-refund-time.md)).
 - **PRIV-003** Phone numbers are stored in international format, from any country.
 - **PRIV-004** A phone number is visible to: the person, their camp's leads, Fuel Management, the crew (Camp Gas Leads only) and Gas24 (Camp Gas Lead only).

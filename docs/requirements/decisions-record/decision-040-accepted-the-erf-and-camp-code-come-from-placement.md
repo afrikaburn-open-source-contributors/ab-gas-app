@@ -4,7 +4,7 @@ Recorded by: Beyers (maintainer)
 Decided by: Graeme (Container and Gas project lead), WhatsApp to Beyers, 2026-12-22, answer 6. First raised in his feedback from the clickable demo, [issue #19](https://github.com/afrikaburn-open-source-contributors/ab-gas-app/issues/19), 2026-12-20
 Status: accepted
 Source: pack G19, S2 ([`DECISIONS.md`](../scope/DECISIONS.md))
-Related: SCOPE-009, SCOPE-013, SCOPE-016, ROLE-010, BRIEF-007, [decision 029](decision-029-superseded-the-app-waits-for-the-contributors-app-link.md), [decision 017](decision-017-accepted-every-kind-of-project-can-order-gas.md), [ENG-002](../../engineering-decisions/eng-002-accepted-sign-in-and-camp-data-from-the-contributors-app.md)
+Related: SCOPE-009, SCOPE-013, SCOPE-016, ROLE-010, BRIEF-007, [decision 037](decision-037-accepted-flame-effects-need-a-gas-safety-plan.md), [decision 029](decision-029-superseded-the-app-waits-for-the-contributors-app-link.md), [decision 017](decision-017-accepted-every-kind-of-project-can-order-gas.md), [ENG-002](../../engineering-decisions/eng-002-accepted-sign-in-and-camp-data-from-the-contributors-app.md)
 
 ## Context
 

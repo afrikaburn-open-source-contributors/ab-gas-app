@@ -35,4 +35,4 @@ None raised.
 ## Follow-up
 
 - Who approves, whether they can reduce or reject an order, and which uses besides a kitchen are approved automatically (⚠ RQ8).
-- How a flame-effect project's gas safety plan feeds the approval ([issue #20](https://github.com/afrikaburn-open-source-contributors/ab-gas-app/issues/20)).
+- How a flame-effect project's gas safety plan ([decision 037](decision-037-accepted-flame-effects-need-a-gas-safety-plan.md), SCOPE-018) feeds the approval.

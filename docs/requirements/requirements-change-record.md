@@ -18,6 +18,7 @@ Parent: [Requirements](requirements.md)
 | 2026-12-23 | No credit carries over; every camp is refunded | GOAL-005, SCOPE-007, ROLE-001, YEAR-002, YEAR-007, BRIEF-004, BRIEF-005 (removed) |
 | 2026-12-23 | The ERF and camp code come from placement | SCOPE-009, SCOPE-016 (added), ROLE-010 (added) |
 | 2026-12-23 | The 100 kg limit is a storage rule; AfrikaBurn approves orders by what the gas is for | GOAL-002 (removed), SCOPE-001, SCOPE-015 (removed), SCOPE-017 (added), YEAR-001, CON-003, BRIEF-002, SAFETY-001 (removed), ROLE-009, STRETCH-001 and STRETCH-002 (added) |
+| 2026-12-23 | Flame effects need a gas safety plan | SCOPE-018 (added), PRIV-001 |
 
 ## 2026-12-13 — First requirements from the v1.0 scope pack
 Recorded by: Beyers (maintainer)
@@ -154,3 +155,16 @@ Related: [decision 033](decisions-record/decision-033-accepted-the-100-kg-limit-
 ### Why
 - Graeme's demo feedback ([issue #16](https://github.com/afrikaburn-open-source-contributors/ab-gas-app/issues/16)) said a project orders the gas it needs and AfrikaBurn signs off orders. Asked to confirm, he answered yes to the first, and said the approval checks what the gas is for.
 - Messaging, scheduling and reminders are new features that the approval doesn't need, so they are stretch goals rather than V1's core.
+
+## 2026-12-23 — Flame effects need a gas safety plan
+Recorded by: Beyers (maintainer)
+Decided by: Graeme (Container and Gas project lead), WhatsApp to Beyers, 2026-12-22, answers 8 and 2
+Related: [decision 037](decisions-record/decision-037-accepted-flame-effects-need-a-gas-safety-plan.md), RQ10
+
+### What changed
+- Added SCOPE-018: a project ordering gas for flame effects adds a gas safety plan to its order, which the AfrikaBurn approver sees with the order.
+- PRIV-001: the app also collects the plan's photos, drawings and schematic.
+- RQ10 narrows to what counts besides flame effects, and whether the app records the fire safety officer's sign-off.
+
+### Why
+- Graeme's demo feedback ([issue #20](https://github.com/afrikaburn-open-source-contributors/ab-gas-app/issues/20)) asked for each camp to describe how it stores and uses its gas, with photos. Asked to confirm, he answered "Only when using special effects", and listed what the plan holds.
