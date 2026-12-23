@@ -25,7 +25,7 @@ Every requirement ID in [`requirements.md`](requirements.md), one row each. Gene
 
 | ID | Requirement |
 | --- | --- |
-| SCOPE-001 | Fuel Management setting up the year: products, prices, deposits, the 100 kg limit, delivery slots and cut-offs. |
+| SCOPE-001 | Fuel Management setting up the year: products, deposits, the 100 kg limit, delivery slots and cut-offs; Gas24 entering its own prices, which Fuel Management accepts or rejects ([decision 036](decisions-record/decision-036-accepted-gas24-keeps-its-own-prices-in-the-app.md)). |
 | SCOPE-002 | Camps ordering and paying Gas24 before the event. |
 | SCOPE-003 | Locking orders and producing the cylinder tags Gas24 prints. |
 | SCOPE-004 | Receiving Gas24's stock at the compound. |
@@ -51,7 +51,7 @@ Every requirement ID in [`requirements.md`](requirements.md), one row each. Gene
 | ROLE-002 | **Camp Gas Lead**: named by the camp; may be the Camp Lead. Phone, offline on site. Everything the Camp Lead can do for gas, plus receiving deliveries, and signing for handovers (on whose device: ⚠ RQ3). Has an account ([decision 014](decisions-record/decision-014-accepted-the-camp-gas-lead-has-an-account.md)). Graeme's answer names only the Camp Lead for changing the next day's numbers; whether the Camp Gas Lead can too is to confirm ([decision 015](decisions-record/decision-015-accepted-no-top-ups-the-order-is-held-at-the-compound-and-the-camp-sets-its-daily-numbers.md)). |
 | ROLE-003 | **Fuel Management admin**: AfrikaBurn staff or volunteers running gas. Desktop, online (not at the compound, which has no connection: [decision 023](decisions-record/decision-023-accepted-the-compound-has-no-connection-the-crew-syncs-at-the-central-wifi-box.md)). Setup, orders and demand, day board, stock, issues, event close, approving late changes. |
 | ROLE-004 | **Fuel Management crew**: the team driving the bakkies. Phone, **offline** most of the time. Receives Gas24's stock, loads, delivers, collects, records condition, gets sign-off, takes requests, syncs. |
-| ROLE-005 | **Gas24**: the supplier, an outside company, with two roles, **orders and tags** and **finance** (S4: **Proposed** in [`07-gas24.md`](scope/07-gas24.md) §7.1). Desktop, online. Confirms prices, sees orders, prints tags, marks payments, invoices, confirms returns, signs off statements, refunds. |
+| ROLE-005 | **Gas24**: the supplier, an outside company, with two roles, **orders and tags** and **finance** (S4: **Proposed** in [`07-gas24.md`](scope/07-gas24.md) §7.1). Desktop, online. Sets its prices, sees orders, prints tags, marks payments, invoices, confirms returns, signs off statements, refunds. |
 | ROLE-006 | **AfrikaBurn admin**: users and roles, and corrections with an audit trail. |
 | ROLE-007 | **Read-only staff**: people who can see everything except bank details (ACCESS-004) and change nothing, such as the project lead, administrators and AfrikaBurn staff ([decision 022](decisions-record/decision-022-accepted-afrikaburn-staff-get-read-only-and-finance-roles.md)). |
 | ROLE-008 | **AfrikaBurn finance**: a finance role held by the same kinds of people, the same as in the Container App, and separate from Gas24's finance role (ROLE-005). What it can see and change is still open ([decision 022](decisions-record/decision-022-accepted-afrikaburn-staff-get-read-only-and-finance-roles.md)). |
@@ -63,7 +63,7 @@ Every requirement ID in [`requirements.md`](requirements.md), one row each. Gene
 
 | ID | Requirement |
 | --- | --- |
-| YEAR-001 | **Setup:** Fuel Management sets products and deposits from Gas24's price list, the 100 kg limit, slots, cut-offs and dates, then opens ordering. Gas24 confirms the price list. (⚠ RQ9: [decision 036](decisions-record/decision-036-proposed-gas24-keeps-its-own-prices-in-the-app.md), proposed, has Gas24 enter and change its own prices.) |
+| YEAR-001 | **Setup:** Gas24 enters its prices and sends them before ordering; Fuel Management accepts them, or rejects them if too expensive, and sets products, deposits, the 100 kg limit, slots, cut-offs and dates, then locks the prices and opens ordering ([decision 036](decisions-record/decision-036-accepted-gas24-keeps-its-own-prices-in-the-app.md)). |
 | YEAR-002 | **Ordering:** camps enter details, the Camp Gas Lead and refund preference, order, plan deliveries and pay. Fuel Management watches orders and demand by slot. Gas24 marks payments and issues invoices. |
 | YEAR-003 | **Locked:** Fuel Management locks orders, approves changes and chases unpaid orders. Camps see their order and its tags and pay by the payment deadline. Gas24 prints tags, prepares cylinders and plans loads to the compound. |
 | YEAR-004 | **Compound:** Gas24 delivers to the compound; the crew receives the loads and scans them in against the manifest (⚠ RQ5: the tags have no QR code; each cylinder is tracked by its tag label, [decision 039](decisions-record/decision-039-accepted-every-cylinder-is-tracked-by-its-tag.md)). |
@@ -108,7 +108,7 @@ Every requirement ID in [`requirements.md`](requirements.md), one row each. Gene
 | RULE-001 | Every on-site number is shown **"as of [time]"**: nothing on site is real-time. The day board and stock view move only when a crew phone syncs (K1). |
 | RULE-002 | Signing on the crew's phone ([decision 006](decisions-record/decision-006-rejected-the-camp-gas-lead-signs-on-the-crew-s-phone.md)) was rejected. Graeme's answer has Fuel Management get the camp leads to sign "on thoer phone of [sic] a dedicated tablet"; whose device, and which lead, is ⚠ RQ3. |
 | RULE-003 | A typed name is not proof: a handover needs a signature, or a photo when the signer won't sign ([decision 006](decisions-record/decision-006-rejected-the-camp-gas-lead-signs-on-the-crew-s-phone.md)), plus the scanned cylinders (⚠ RQ5). |
-| RULE-004 | Gas24 confirms prices before ordering opens, and orders are snapshotted. |
+| RULE-004 | Gas24 sets its own prices and sends them before ordering; Fuel Management can reject them if too expensive, and they are locked before ordering opens. Orders are snapshotted ([decision 036](decisions-record/decision-036-accepted-gas24-keeps-its-own-prices-in-the-app.md)). |
 | RULE-005 | One order, one statement: deposits are settled against everything the camp owes. |
 | RULE-006 | Phone numbers from any country are accepted. |
 
