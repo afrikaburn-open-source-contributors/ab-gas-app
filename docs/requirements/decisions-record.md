@@ -25,7 +25,7 @@ replaced the working answer with a different rule, recorded as a new decision.
 | [003](decisions-record/decision-003-accepted-how-the-100-kg-limit-is-counted.md) | How the 100 kg limit is counted | accepted | 2026-11-25 | W1 |
 | [004](decisions-record/decision-004-accepted-tracked-payment-mode-first.md) | Tracked payment mode first | accepted | 2026-11-25 | W2 |
 | [005](decisions-record/decision-005-accepted-bank-details-only-at-refund-time.md) | Bank details only at refund time | accepted | 2026-11-25 | W3 |
-| [006](decisions-record/decision-006-rejected-the-camp-gas-lead-signs-on-the-crew-s-phone.md) | The Camp Gas Lead signs on the crew's phone | rejected | 2026-11-25 | W4 |
+| [006](decisions-record/decision-006-superseded-the-camp-gas-lead-signs-on-the-crew-s-phone.md) | The Camp Gas Lead signs on the crew's phone | superseded | 2026-11-25 | W4 |
 | [007](decisions-record/decision-007-accepted-tie-on-tags-printed-by-gas24-with-spares-and-no-qr-code.md) | Tie-on tags printed by Gas24, with spares and no QR code | accepted | 2026-11-25 | W5 |
 | [008](decisions-record/decision-008-rejected-top-ups-are-booked-ahead-against-a-cut-off.md) | Top-ups are booked ahead against a cut-off | rejected | 2026-11-25 | W6 |
 | [009](decisions-record/decision-009-superseded-a-swap-takes-no-new-deposit.md) | A swap takes no new deposit | superseded | 2026-11-25 | W7 |
@@ -51,6 +51,7 @@ replaced the working answer with a different rule, recorded as a new decision.
 | [029](decisions-record/decision-029-proposed-the-app-waits-for-the-contributors-app-link.md) | The app waits for the Contributors App link | proposed | 2026-12-14 | G19 |
 | [030](decisions-record/decision-030-proposed-key-dates-for-2027.md) | Key dates for 2027 | proposed | 2026-12-14 | G14 |
 | [031](decisions-record/decision-031-accepted-gas24-sends-every-camp-a-full-invoice-after-the-event.md) | Gas24 sends every camp a full invoice after the event | accepted | 2026-12-20 | — |
+| [032](decisions-record/decision-032-accepted-the-camp-gas-lead-signs-on-the-crew-s-device.md) | The Camp Gas Lead signs on the crew's device | accepted | 2026-12-22 | RQ3 |
 | [036](decisions-record/decision-036-accepted-gas24-keeps-its-own-prices-in-the-app.md) | Gas24 keeps its own prices in the app | accepted | 2026-12-22 | — |
 | [038](decisions-record/decision-038-accepted-what-each-cylinder-tag-shows.md) | What each cylinder tag shows | accepted | 2026-12-20 | B7 |
 | [039](decisions-record/decision-039-accepted-every-cylinder-is-tracked-by-its-tag.md) | Every cylinder is tracked by its tag | accepted | 2026-12-20 | — |
@@ -74,7 +75,6 @@ pack's [`DECISIONS.md`](scope/DECISIONS.md).
 | S1 | **One offline field app for Containers and Gas:** build the crew app as a view in the Container App's driver app? | The platform meeting (Ryan, Graeme, Stefan, Fin) | Recommended in [`background/platform-options.md`](scope/background/platform-options.md) | COST-004 |
 | S2 | **The shared spine:** what the Quagga Portal exposes (login, camps, ERFs, roles, supplier accounts) and by when. Fallback: import camps from a spreadsheet | Open; see G19 | Login and camp data: [ENG-002](../engineering-decisions/eng-002-accepted-sign-in-and-camp-data-from-the-contributors-app.md). What it exposes beyond that, and by when, is still open | SCOPE-009, COST-004 |
 | S4 | **Gas24's login:** a supplier account in the Quagga Portal's Suppliers app, with two roles: orders and tags, finance | Not named in the pack | **Proposed** in `07` §7.1 | ROLE-005 |
-| RQ3 | **Whose device the Camp Gas Lead signs on.** Graeme rejected the crew's phone ([decision 006](decisions-record/decision-006-rejected-the-camp-gas-lead-signs-on-the-crew-s-phone.md)): Fuel Management has the camp leads sign "on thoer phone of [sic] a dedicated tablet". Raised in this repository | Fuel Management / product owners | — | RULE-002, ROLE-002 |
 | RQ4 | **Can an order change after it is placed?** Graeme's note on form 1, 1.4: amounts can't be changed once ordered. BRIEF-006 lets orders change until the lock date. Raised in this repository | Product owners | — | BRIEF-006 |
 | RQ5 | **What the crew scans.** Tags have no QR code ([decision 007](decisions-record/decision-007-accepted-tie-on-tags-printed-by-gas24-with-spares-and-no-qr-code.md)), but the pack has the crew scan cylinders at loading, at handover and at the compound. Raised in this repository. Partly answered by [decision 039](decisions-record/decision-039-accepted-every-cylinder-is-tracked-by-its-tag.md): each cylinder is tracked by its tag label; how the crew records it is still open | Gas24 + Fuel Management | — | YEAR-004, RULE-003, OFFLINE-013, PERF-003 |
 | RQ6 | **Extra Gas24 stock given to a camp:** the camp signs, Fuel Management adds it, and Gas24 invoices it separately. Graeme wants this confirmed with Gas24 and discussed in a meeting ([decision 015](decisions-record/decision-015-accepted-no-top-ups-the-order-is-held-at-the-compound-and-the-camp-sets-its-daily-numbers.md)) | Gas24 / product owners | — | RULE-005 |
@@ -88,7 +88,5 @@ on-site requests, where handovers are confirmed, cylinder size):
 [`DECISIONS.md`](scope/DECISIONS.md) §Where the older docs disagree. Those departures are
 part of the pack's requirements, except where Graeme's answers of 2026-12-14 changed
 them: on-site requests went with the top-ups ([decision 015](decisions-record/decision-015-accepted-no-top-ups-the-order-is-held-at-the-compound-and-the-camp-sets-its-daily-numbers.md)),
-handovers are no longer confirmed on the crew's phone
-([decision 006](decisions-record/decision-006-rejected-the-camp-gas-lead-signs-on-the-crew-s-phone.md),
-⚠ RQ3), and the numbering for top-up spares has no top-ups left to serve
+and the numbering for top-up spares has no top-ups left to serve
 ([decision 007](decisions-record/decision-007-accepted-tie-on-tags-printed-by-gas24-with-spares-and-no-qr-code.md)).

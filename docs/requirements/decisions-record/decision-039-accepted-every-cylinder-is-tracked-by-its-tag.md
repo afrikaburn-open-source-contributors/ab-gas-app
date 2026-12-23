@@ -24,9 +24,8 @@ None raised.
 
 - GOAL-003 now says cylinders are tracked by their tag label. The pack already tracks each cylinder and works offline (CON-001, OFFLINE-002, OFFLINE-004); this confirms it.
 - RQ5 is partly answered: the crew records each cylinder by its tag label. How they record it quickly without a QR code (typing it, or picking it from a list) is still open.
-- Whose device records the signing: RQ3 ([issue #15](https://github.com/afrikaburn-open-source-contributors/ab-gas-app/issues/15)).
+- The signing is recorded on the crew's phone or tablet ([decision 032](decision-032-accepted-the-camp-gas-lead-signs-on-the-crew-s-device.md)).
 
 ## Follow-up
 
-- Question 5 to Graeme (RQ3): whose device "the gas leads terminal" means.
 - How the crew records a tag label without a QR code (RQ5), with Gas24 and Fuel Management.
