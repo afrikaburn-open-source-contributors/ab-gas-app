@@ -13,7 +13,7 @@ Parent: [Requirements](requirements.md)
 | 2026-12-21 | Gas24 sends every camp a full invoice after the event | YEAR-007 |
 | 2026-12-21 | What each cylinder tag shows | BRIEF-007 |
 | 2026-12-21 | Every cylinder is tracked by its tag | GOAL-003, YEAR-004 |
-| 2026-12-23 | The ERF and camp code come from placement | SCOPE-009 |
+| 2026-12-23 | The ERF and camp code come from placement | SCOPE-009, SCOPE-016 (added), ROLE-010 (added) |
 
 ## 2026-12-13 — First requirements from the v1.0 scope pack
 Recorded by: Beyers (maintainer)
@@ -87,11 +87,14 @@ Related: [decision 039](decisions-record/decision-039-accepted-every-cylinder-is
 
 ## 2026-12-23 — The ERF and camp code come from placement
 Recorded by: Beyers (maintainer)
-Decided by: Graeme (Container and Gas project lead), WhatsApp messages to Beyers, 2026-12-22, answering the questions raised on the feedback pull requests, answer 6
+Decided by: Graeme (Container and Gas project lead), WhatsApp to Beyers, 2026-12-22, answer 6
 Related: [decision 040](decisions-record/decision-040-accepted-the-erf-and-camp-code-come-from-placement.md), [decision 029](decisions-record/decision-029-superseded-the-app-waits-for-the-contributors-app-link.md) (superseded), G19, S2
 
 ### What changed
-- SCOPE-009: each project's ERF number, camp code and address come from placement, automatically from the Contributors App if possible, otherwise entered by the theme camp wranglers or the project lead. G19 is closed.
+- Added SCOPE-016: each project's ERF number, camp code and address come from placement, automatically from the Contributors App if possible, otherwise entered by the theme camp wranglers or the Camp Lead. G19 is closed.
+- Added ROLE-010, the theme camp wrangler, who enters them by hand.
+- SCOPE-009: registration and placement themselves stay out of V1; it now points to SCOPE-016.
+- New open question RQ11: whether placement is done before tags are printed.
 
 ### Why
-- Graeme's demo feedback ([issue #19](https://github.com/afrikaburn-open-source-contributors/ab-gas-app/issues/19)) asked for the ERF and camp code to arrive from placement. Asked to confirm, he answered yes, ideally automatically, otherwise entered by the wranglers or the project lead.
+- Graeme's demo feedback ([issue #19](https://github.com/afrikaburn-open-source-contributors/ab-gas-app/issues/19)) asked for the ERF and camp code to arrive from placement. Asked to confirm, he answered yes, ideally automatically, otherwise entered by the wranglers or the Camp Lead.

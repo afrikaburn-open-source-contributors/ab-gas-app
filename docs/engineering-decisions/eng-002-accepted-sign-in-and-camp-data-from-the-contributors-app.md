@@ -53,7 +53,7 @@ The Container App takes the same approach, recorded from its side as its own ENG
 - Risks:
   - **Timing.** The Contributors App's own record of its integration with the Container
     App (its Decision 016, proposed) does not yet treat it as 2027 work. What this app
-    does if the link isn't ready in time: the theme camp wranglers or the project lead
+    does if the link isn't ready in time: the theme camp wranglers or the Camp Lead
     enter each project's ERF, camp code and address by hand
     ([decision 040](../requirements/decisions-record/decision-040-accepted-the-erf-and-camp-code-come-from-placement.md)).
   - **Coverage.** Every kind of project may order gas
