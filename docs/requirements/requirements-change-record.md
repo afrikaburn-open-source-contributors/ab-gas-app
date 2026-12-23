@@ -15,6 +15,7 @@ Parent: [Requirements](requirements.md)
 | 2026-12-21 | Every cylinder is tracked by its tag | GOAL-003, YEAR-004 |
 | 2026-12-23 | The Camp Gas Lead signs on the crew's device | ROLE-002, RULE-002, RULE-003 |
 | 2026-12-23 | Gas24 keeps its own prices in the app | SCOPE-001, YEAR-001, RULE-004, ROLE-005, AUDIT-002 |
+| 2026-12-23 | No credit carries over; every camp is refunded | GOAL-005, SCOPE-007, ROLE-001, YEAR-002, YEAR-007, BRIEF-004, BRIEF-005 (removed) |
 
 ## 2026-12-13 — First requirements from the v1.0 scope pack
 Recorded by: Beyers (maintainer)
@@ -108,3 +109,18 @@ Related: [decision 036](decisions-record/decision-036-accepted-gas24-keeps-its-o
 
 ### Why
 - Graeme's demo feedback ([issue #18](https://github.com/afrikaburn-open-source-contributors/ab-gas-app/issues/18)) asked for Gas24 to change its prices in the app. Asked who approves and whether prices can change, he answered that they are Gas24's prices, "we can reject them if they too expensive", and Gas24 will "lock them before ordering takes place".
+
+## 2026-12-23 — No credit carries over; every camp is refunded
+Recorded by: Beyers (maintainer)
+Decided by: Graeme (Container and Gas project lead), WhatsApp to Beyers, 2026-12-22, answer 3
+Related: [decision 035](decisions-record/decision-035-accepted-no-credit-carries-over-every-camp-is-refunded.md), [decision 012](decisions-record/decision-012-accepted-only-sealed-full-cylinders-earn-a-gas-credit.md), G12, G17
+
+### What changed
+- Removed BRIEF-005 (a refund or a credit carried to next year).
+- GOAL-005, SCOPE-007 and YEAR-007: deposits and refunds, with every refund closed out within the year; no credit.
+- ROLE-001 and YEAR-002: camps no longer set a refund preference.
+- BRIEF-004: unused sealed gas is refunded less a handling fee, and Gas24 charges for the transport. Both amounts are open (⚠ G17).
+- The list of terms at the top no longer includes credit.
+
+### Why
+- Graeme's demo feedback ([issue #17](https://github.com/afrikaburn-open-source-contributors/ab-gas-app/issues/17)) asked for the credit option to go. Asked to confirm, he answered "yes to all. All refunds must be closed out per year".
