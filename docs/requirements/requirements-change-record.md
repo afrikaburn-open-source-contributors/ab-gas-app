@@ -13,7 +13,7 @@ Parent: [Requirements](requirements.md)
 | 2026-12-21 | Gas24 sends every camp a full invoice after the event | YEAR-007 |
 | 2026-12-21 | What each cylinder tag shows | BRIEF-007 |
 | 2026-12-21 | Every cylinder is tracked by its tag | GOAL-003, YEAR-004 |
-| 2026-12-21 | Signing on the crew's device, proposed: flagged, meaning unchanged | ROLE-002, RULE-002 |
+| 2026-12-23 | The Camp Gas Lead signs on the crew's device | ROLE-002, RULE-002 |
 
 ## 2026-12-13 — First requirements from the v1.0 scope pack
 Recorded by: Beyers (maintainer)
@@ -85,13 +85,13 @@ Related: [decision 039](decisions-record/decision-039-accepted-every-cylinder-is
 ### Why
 - Graeme's feedback asks for every cylinder's whereabouts to be kept by its label, offline at the camp. It confirms GOAL-003 and partly answers RQ5.
 
-## 2026-12-21 — Signing on the crew's device, proposed
+## 2026-12-23 — The Camp Gas Lead signs on the crew's device
 Recorded by: Beyers (maintainer)
-Decided by: no change of intent; flags a proposed decision
-Related: [decision 032](decisions-record/decision-032-proposed-the-camp-gas-lead-signs-on-the-crew-s-device.md), [decision 006](decisions-record/decision-006-rejected-the-camp-gas-lead-signs-on-the-crew-s-phone.md), RQ3
+Decided by: Graeme (Container and Gas project lead), WhatsApp messages to Beyers, 2026-12-22, answering the questions raised on the feedback pull requests, answer 5
+Related: [decision 032](decisions-record/decision-032-accepted-the-camp-gas-lead-signs-on-the-crew-s-device.md), [decision 006](decisions-record/decision-006-rejected-the-camp-gas-lead-signs-on-the-crew-s-phone.md), RQ3
 
 ### What changed
-- ROLE-002 and RULE-002 now point to [decision 032](decisions-record/decision-032-proposed-the-camp-gas-lead-signs-on-the-crew-s-device.md), which proposes that the Camp Gas Lead signs on the crew's phone or tablet. Their meaning is unchanged until Graeme confirms it.
+- ROLE-002 and RULE-002: the Camp Gas Lead always signs on the Fuel Management crew's phone or tablet, never their own. RQ3 is closed.
 
 ### Why
-- Graeme's demo feedback ([issue #15](https://github.com/afrikaburn-open-source-contributors/ab-gas-app/issues/15)) answers RQ3, but it reverses his answer to decision 006, so it waits on his confirmation.
+- Graeme's demo feedback ([issue #15](https://github.com/afrikaburn-open-source-contributors/ab-gas-app/issues/15)) put signing on the crew's device, reversing his answer to decision 006. Asked to confirm, he answered "yes alway [sic] the delivery gas phone or tabet [sic]".

@@ -21,6 +21,10 @@ Recorded 2026-12-15 by Beyers (maintainer).
 - Graeme answered **No**: Fuel Management has the camp leads sign "on thoer phone of [sic] a dedicated tablet". Whose device, and which lead, is open (⚠ RQ3).
 - He agreed that **a photo can replace a refused signature**.
 
+## Later decision
+
+On 2026-12-22 Graeme answered that the Camp Gas Lead always signs on the crew's phone or tablet ([decision 032](decision-032-accepted-the-camp-gas-lead-signs-on-the-crew-s-device.md)). RQ3 is closed.
+
 ## Alternatives considered
 
 Sign-off in the camp's own app, as the brief describes.
