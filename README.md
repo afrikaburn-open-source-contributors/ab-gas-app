@@ -3,7 +3,7 @@
 An app to run central gas supply to AfrikaBurn camps. Camps order and pay Gas24
 before the event, and Gas24 tags every cylinder. AfrikaBurn's Fuel Management team
 delivers and collects cylinders on site with offline tools (there is no
-signal), and every camp gets a final statement covering deposits, credits and
+signal), and every camp gets a final statement covering deposits and
 refunds. No camp may hold more than 100 kg of gas at any time.
 
 **Status: requirements and decisions.** There is no app code yet. A throwaway clickable
