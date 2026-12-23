@@ -4,7 +4,7 @@ Recorded by: Beyers (maintainer)
 Decided by: Graeme (Container and Gas project lead), WhatsApp to Beyers, 2026-12-22, answer 2. First raised in his feedback from the clickable demo, [issue #16](https://github.com/afrikaburn-open-source-contributors/ab-gas-app/issues/16), 2026-12-20
 Status: accepted
 Source: not in the pack
-Related: ROLE-009, SCOPE-013, SCOPE-016, STRETCH-001, STRETCH-002, YEAR-002, [decision 025](decision-025-accepted-afrikaburn-approves-gas-purchases.md), [decision 033](decision-033-accepted-the-100-kg-limit-is-a-storage-rule-not-an-order-limit.md)
+Related: ROLE-009, SCOPE-013, SCOPE-017, STRETCH-001, STRETCH-002, YEAR-002, [decision 025](decision-025-accepted-afrikaburn-approves-gas-purchases.md), [decision 033](decision-033-accepted-the-100-kg-limit-is-a-storage-rule-not-an-order-limit.md)
 
 ## Context
 
@@ -27,7 +27,7 @@ None raised.
 
 ## Consequences
 
-- ROLE-009 changes and SCOPE-016 is added: each order says what its gas is for. STRETCH-001 and STRETCH-002 are added.
+- ROLE-009 changes and SCOPE-017 is added: each order says what its gas is for. STRETCH-001 and STRETCH-002 are added.
 - With no 100 kg order limit ([decision 033](decision-033-accepted-the-100-kg-limit-is-a-storage-rule-not-an-order-limit.md)), this approval is the check on what a project orders.
 - Messaging and scheduling are outside V1 as stretch goals, so they don't stretch SCOPE-013 (email and in-app banners only) for now.
 - Risks: Graeme gave this as his understanding. AfrikaBurn's approvers haven't confirmed it.
