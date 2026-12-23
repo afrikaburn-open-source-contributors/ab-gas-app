@@ -67,7 +67,7 @@ Source: [`README.md`](scope/README.md), [`01-overview.md`](scope/01-overview.md)
 **Not in V1:**
 
 - **SCOPE-008** Taking money. Gas24 takes it (BRIEF-001); the app records it.
-- **SCOPE-009** Camp registration and placement. The camp and its ERF come from the shared camp registry (⚠ G19).
+- **SCOPE-009** Camp registration and placement themselves. The app takes their results: each project's ERF number, camp code and address (SCOPE-016).
 - **SCOPE-010** Containers, water and ice.
 - **SCOPE-011** ~~Camps' own cylinders, unless ⚠ G6 decides they count towards the limit.~~ (Removed — see change record 2026-12-15)
 - **SCOPE-012** Refilling and top-ups on site. A camp orders all its gas before the event, and the order is delivered in its daily numbers ([decision 015](decisions-record/decision-015-accepted-no-top-ups-the-order-is-held-at-the-compound-and-the-camp-sets-its-daily-numbers.md)).
@@ -77,6 +77,10 @@ Source: [`README.md`](scope/README.md), [`01-overview.md`](scope/01-overview.md)
 **In V1, added 2026-12-15:**
 
 - **SCOPE-015** Camps' own cylinders: declared when ordering, and counted towards the 100 kg limit ([decision 003](decisions-record/decision-003-accepted-how-the-100-kg-limit-is-counted.md)).
+
+**In V1, added 2026-12-23:**
+
+- **SCOPE-016** **Each project's ERF number, camp code and address, from placement**: automatically from the Contributors App if possible, otherwise entered in the app by the theme camp wranglers (ROLE-010), or by the Camp Lead once placement gives them out ([decision 040](decisions-record/decision-040-accepted-the-erf-and-camp-code-come-from-placement.md)).
 
 # 3. Users and roles ❌
 
@@ -91,6 +95,7 @@ Source: [`01-overview.md`](scope/01-overview.md) §Users and roles
 - **ROLE-007** **Read-only staff**: people who can see everything except bank details (ACCESS-004) and change nothing, such as the project lead, administrators and AfrikaBurn staff ([decision 022](decisions-record/decision-022-accepted-afrikaburn-staff-get-read-only-and-finance-roles.md)).
 - **ROLE-008** **AfrikaBurn finance**: a finance role held by the same kinds of people, the same as in the Container App, and separate from Gas24's finance role (ROLE-005). What it can see and change is still open ([decision 022](decisions-record/decision-022-accepted-afrikaburn-staff-get-read-only-and-finance-roles.md)).
 - **ROLE-009** **AfrikaBurn approver**: approves gas purchases ([decision 025](decisions-record/decision-025-accepted-afrikaburn-approves-gas-purchases.md)). What the approval covers is still open.
+- **ROLE-010** **Theme camp wrangler**: AfrikaBurn's placement team. Desktop, online. Enters each project's ERF number, camp code and address when they don't arrive from the Contributors App, when an email asks them to ([decision 040](decisions-record/decision-040-accepted-the-erf-and-camp-code-come-from-placement.md)).
 
 # 4. The year ❌
 
