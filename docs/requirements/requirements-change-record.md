@@ -13,7 +13,7 @@ Parent: [Requirements](requirements.md)
 | 2026-12-21 | Gas24 sends every camp a full invoice after the event | YEAR-007 |
 | 2026-12-21 | What each cylinder tag shows | BRIEF-007 |
 | 2026-12-21 | Every cylinder is tracked by its tag | GOAL-003, YEAR-004 |
-| 2026-12-21 | Gas safety plan with every order, proposed: flagged, meaning unchanged | SCOPE-002, PRIV-001 |
+| 2026-12-23 | Flame effects need a gas safety plan | SCOPE-016 (added), PRIV-001 |
 
 ## 2026-12-13 — First requirements from the v1.0 scope pack
 Recorded by: Beyers (maintainer)
@@ -85,13 +85,14 @@ Related: [decision 039](decisions-record/decision-039-accepted-every-cylinder-is
 ### Why
 - Graeme's feedback asks for every cylinder's whereabouts to be kept by its label, offline at the camp. It confirms GOAL-003 and partly answers RQ5.
 
-## 2026-12-21 — Gas safety plan with every order, proposed
+## 2026-12-23 — Flame effects need a gas safety plan
 Recorded by: Beyers (maintainer)
-Decided by: no change of intent; flags a proposed decision
-Related: [decision 037](decisions-record/decision-037-proposed-every-order-includes-a-gas-safety-plan.md), RQ10, G19
+Decided by: Graeme (Container and Gas project lead), WhatsApp messages to Beyers, 2026-12-22, answering the questions raised on the feedback pull requests, answers 8 and 2
+Related: [decision 037](decisions-record/decision-037-accepted-flame-effects-need-a-gas-safety-plan.md), RQ10
 
 ### What changed
-- SCOPE-002 and PRIV-001 now point to [decision 037](decisions-record/decision-037-proposed-every-order-includes-a-gas-safety-plan.md), which proposes that every order includes a gas safety plan with photos, and that AfrikaBurn sees each project's address. Their meaning is unchanged until Graeme answers RQ10.
+- Added SCOPE-016: a project ordering gas for flame or other special effects adds a gas safety plan to its order, which AfrikaBurn sees, with the project's address, before approving.
+- PRIV-001: the app also collects the plan's photos, drawings and schematic. RQ10 is closed.
 
 ### Why
-- Graeme's demo feedback ([issue #20](https://github.com/afrikaburn-open-source-contributors/ab-gas-app/issues/20)) asks for both. The plan is new scope, and its photos are personal data the app doesn't collect today.
+- Graeme's demo feedback ([issue #20](https://github.com/afrikaburn-open-source-contributors/ab-gas-app/issues/20)) asked for each camp to describe how it stores and uses its gas, with photos. Asked to confirm, he answered "Only when using special effects", and listed what the plan holds.
