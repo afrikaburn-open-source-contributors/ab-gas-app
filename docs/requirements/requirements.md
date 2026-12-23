@@ -133,8 +133,8 @@ Source: [`DECISIONS.md`](scope/DECISIONS.md) §Requirements from the brief (B1�
 Source: [`01-overview.md`](scope/01-overview.md) §Lessons carried over from the Container App
 
 - **RULE-001** Every on-site number is shown **"as of [time]"**: nothing on site is real-time. The day board and stock view move only when a crew phone syncs (K1).
-- **RULE-002** The Camp Gas Lead always signs for each handover on the Fuel Management crew's phone or tablet, offline at the camp, never on their own phone ([decision 032](decisions-record/decision-032-accepted-the-camp-gas-lead-signs-on-the-crew-s-device.md)). Graeme had first rejected the crew's phone ([decision 006](decisions-record/decision-006-rejected-the-camp-gas-lead-signs-on-the-crew-s-phone.md)).
-- **RULE-003** A typed name is not proof: a handover needs a signature, or a photo when the signer won't sign ([decision 006](decisions-record/decision-006-rejected-the-camp-gas-lead-signs-on-the-crew-s-phone.md)), plus the scanned cylinders (⚠ RQ5).
+- **RULE-002** The Camp Gas Lead always signs for each handover on the Fuel Management crew's phone or tablet, offline at the camp, never on their own phone ([decision 032](decisions-record/decision-032-accepted-the-camp-gas-lead-signs-on-the-crew-s-device.md)).
+- **RULE-003** A typed name is not proof: a handover needs a signature, or a photo when the signer won't sign ([decision 032](decisions-record/decision-032-accepted-the-camp-gas-lead-signs-on-the-crew-s-device.md)), plus the scanned cylinders (⚠ RQ5).
 - **RULE-004** Gas24 confirms prices before ordering opens, and orders are snapshotted.
 - **RULE-005** One order, one statement: deposits are settled against everything the camp owes.
 - **RULE-006** Phone numbers from any country are accepted.

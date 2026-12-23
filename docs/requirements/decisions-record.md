@@ -25,7 +25,7 @@ replaced the working answer with a different rule, recorded as a new decision.
 | [003](decisions-record/decision-003-accepted-how-the-100-kg-limit-is-counted.md) | How the 100 kg limit is counted | accepted | 2026-11-25 | W1 |
 | [004](decisions-record/decision-004-accepted-tracked-payment-mode-first.md) | Tracked payment mode first | accepted | 2026-11-25 | W2 |
 | [005](decisions-record/decision-005-accepted-bank-details-only-at-refund-time.md) | Bank details only at refund time | accepted | 2026-11-25 | W3 |
-| [006](decisions-record/decision-006-rejected-the-camp-gas-lead-signs-on-the-crew-s-phone.md) | The Camp Gas Lead signs on the crew's phone | rejected | 2026-11-25 | W4 |
+| [006](decisions-record/decision-006-superseded-the-camp-gas-lead-signs-on-the-crew-s-phone.md) | The Camp Gas Lead signs on the crew's phone | superseded | 2026-11-25 | W4 |
 | [007](decisions-record/decision-007-accepted-tie-on-tags-printed-by-gas24-with-spares-and-no-qr-code.md) | Tie-on tags printed by Gas24, with spares and no QR code | accepted | 2026-11-25 | W5 |
 | [008](decisions-record/decision-008-rejected-top-ups-are-booked-ahead-against-a-cut-off.md) | Top-ups are booked ahead against a cut-off | rejected | 2026-11-25 | W6 |
 | [009](decisions-record/decision-009-superseded-a-swap-takes-no-new-deposit.md) | A swap takes no new deposit | superseded | 2026-11-25 | W7 |
@@ -51,9 +51,9 @@ replaced the working answer with a different rule, recorded as a new decision.
 | [029](decisions-record/decision-029-proposed-the-app-waits-for-the-contributors-app-link.md) | The app waits for the Contributors App link | proposed | 2026-12-14 | G19 |
 | [030](decisions-record/decision-030-proposed-key-dates-for-2027.md) | Key dates for 2027 | proposed | 2026-12-14 | G14 |
 | [031](decisions-record/decision-031-accepted-gas24-sends-every-camp-a-full-invoice-after-the-event.md) | Gas24 sends every camp a full invoice after the event | accepted | 2026-12-20 | — |
+| [032](decisions-record/decision-032-accepted-the-camp-gas-lead-signs-on-the-crew-s-device.md) | The Camp Gas Lead signs on the crew's device | accepted | 2026-12-22 | RQ3 |
 | [038](decisions-record/decision-038-accepted-what-each-cylinder-tag-shows.md) | What each cylinder tag shows | accepted | 2026-12-20 | B7 |
 | [039](decisions-record/decision-039-accepted-every-cylinder-is-tracked-by-its-tag.md) | Every cylinder is tracked by its tag | accepted | 2026-12-20 | — |
-| [032](decisions-record/decision-032-accepted-the-camp-gas-lead-signs-on-the-crew-s-device.md) | The Camp Gas Lead signs on the crew's device | accepted | 2026-12-22 | RQ3 |
 
 ## Open questions
 
@@ -86,6 +86,5 @@ on-site requests, where handovers are confirmed, cylinder size):
 [`DECISIONS.md`](scope/DECISIONS.md) §Where the older docs disagree. Those departures are
 part of the pack's requirements, except where Graeme's answers of 2026-12-14 changed
 them: on-site requests went with the top-ups ([decision 015](decisions-record/decision-015-accepted-no-top-ups-the-order-is-held-at-the-compound-and-the-camp-sets-its-daily-numbers.md)),
-handovers are confirmed on the crew's phone or tablet again
-([decision 032](decisions-record/decision-032-accepted-the-camp-gas-lead-signs-on-the-crew-s-device.md)), and the numbering for top-up spares has no top-ups left to serve
+and the numbering for top-up spares has no top-ups left to serve
 ([decision 007](decisions-record/decision-007-accepted-tie-on-tags-printed-by-gas24-with-spares-and-no-qr-code.md)).
