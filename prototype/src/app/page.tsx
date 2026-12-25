@@ -17,9 +17,9 @@ export default function Intro() {
       <section className="flex flex-col gap-2">
         <h1 className="m-0 text-3xl font-bold" style={{ fontFamily: "var(--font-display)" }}>AfrikaBurn Gas: clickable demo</h1>
         <p className="m-0 max-w-3xl">
-          Click through the gas app as each person who uses it. It follows the decisions record and Graeme's product
-          answers of 14 Dec 2026, not the scope pack's older wireframes: there are no top-ups and no QR codes, and no camp
-          can hold more than 100 kg. Everything is sample data. There is no real sign-in, nothing you do in a journey is saved
+          Click through the gas app as each person who uses it. It follows the decisions record, including
+          Graeme's answers up to 22 Dec 2026, not the scope pack's older wireframes: camps order as much as they need, say
+          what it's for, and get refunds instead of credit. There are no top-ups and no QR codes. Everything is sample data. There is no real sign-in, nothing you do in a journey is saved
           anywhere but this browser, and no email or payment ever goes out. Only feedback you choose to send with the
           Feedback button leaves the browser, and it becomes a public GitHub issue.
         </p>
@@ -56,6 +56,10 @@ export default function Intro() {
         <p className="m-0">
           This is a prototype, not the app. It shows how the journeys could feel so product owners can react to them. Where it
           has to fill a gap it marks it as proposed, and open product questions are tagged in the screens.
+        </p>
+        <p className="m-0">
+          Look for the signposts. Each asks what should happen where nobody has decided yet, and says what the demo does for now.
+          Choose <b>Answer this</b> to send your answer. The Open questions panel lists them all.
         </p>
         <p className="m-0">Start with <Link href="/camp/sign-in" className="font-semibold" style={{ color: "var(--demo-acc)" }}>signing in as a Camp Lead</Link> and ordering Camp 404's gas.</p>
       </section>

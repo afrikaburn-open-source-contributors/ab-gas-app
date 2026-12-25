@@ -44,7 +44,7 @@ function RecordPayment({ o, onClose }: { o: Order; onClose: () => void }) {
 }
 
 export default function Gas24Orders() {
-  const { state, toast } = useStore();
+  const { state } = useStore();
   const [paying, setPaying] = useState<string | null>(null);
   const e = state.edition;
 
@@ -68,6 +68,7 @@ export default function Gas24Orders() {
       cells: [
         <span key="c"><b>{camp.name}</b><br /><Code code={o.ref} /></span>,
         <span key="l">{lead.name}<br /><span className="gx-hint">{lead.email}</span></span>,
+        <span key="g">{o.gasLead.name}<br /><span className="gx-hint">{o.gasLead.phone}</span></span>,
         countsText(e, o.lines),
         <span key="d" className="gx-num">{rand(orderDue(state, o))}</span>,
         <span key="p" className="gx-num">{rand(paid(o))}{last ? <><br /><span className="gx-hint">{last.method}, {last.date}</span></> : null}</span>,
@@ -77,7 +78,6 @@ export default function Gas24Orders() {
         <span key="x" className="gx-stack" style={{ gap: 4, whiteSpace: "nowrap" }}>
           {o.approval === "approved" && left > 0 ? <TextLink onClick={() => setPaying(o.ref)}>Record a payment</TextLink> : null}
           {o.approval === "pending" ? <span className="gx-hint">Pay after approval</span> : null}
-          {o.approval !== "declined" ? <TextLink onClick={() => toast(`Gas24 uploads its own invoice for ${o.ref}, with VAT. In this demo nothing uploads.`)}>Upload invoice</TextLink> : null}
         </span>,
       ],
     };
@@ -99,14 +99,14 @@ export default function Gas24Orders() {
               <h3>Every order</h3>
               <span className="gx-hint">{blocked ? `${blocked} can't be tagged yet.` : "Every order can be tagged."} <Q code="G13" /></span>
             </div>
-            <Table head={["Camp", "Camp Lead", "Order", "Total due", "Paid", "Approval", "Payment", "Tags", ""]} rows={rows} />
+            <Table head={["Camp", "Camp Lead", "Camp Gas Lead", "Order", "Total due", "Paid", "Approval", "Payment", "Tags", ""]} rows={rows} />
           </Card>
         </>
       ) : (
         <Card>
           <Empty>
             No orders yet. {state.phase === "setup"
-              ? <>Ordering opens on {e.orderingOpens}, once you&apos;ve confirmed this year&apos;s prices. <TextLink href="/gas24/prices">Go to prices</TextLink></>
+              ? <>Ordering opens on {e.orderingOpens}, once this year&apos;s prices are locked. <TextLink href="/gas24/prices">Go to prices</TextLink></>
               : `Orders arrive here as camps place them, until ${e.orderingCloses}.`}
           </Empty>
         </Card>
@@ -117,10 +117,10 @@ export default function Gas24Orders() {
           <b>Tracked payments for now.</b> Until Gas24&apos;s gateway API is confirmed, camps pay Gas24 by EFT with their order reference, and you record each payment here. The Camp Lead gets an email once an order is paid in full.
         </QBox>
         <QBox code="G13">
-          <b>No tags until approved and paid.</b> AfrikaBurn approves each order first, then the camp pays by {e.paymentDeadline}. Unpaid orders get no tags and no deliveries (decision 011). Fuel Management can let a named camp go ahead, with a reason.
+          <b>No tags until approved and paid.</b> Kitchen gas is approved automatically and AfrikaBurn approves the rest. Then the camp pays by {e.paymentDeadline}. Unpaid orders get no tags and no deliveries (decision 011). Fuel Management can let a named camp go ahead, with a reason.
         </QBox>
         <QBox code="G2">
-          <b>Your own invoices.</b> You upload your own invoice for each order, with VAT (decision 018). The app doesn&apos;t make one.
+          <b>Your own invoices.</b> After the event you give every camp a full invoice, with VAT, on the Returns page (decisions 018 and 031). The app doesn&apos;t make one.
         </QBox>
       </div>
     </Console>

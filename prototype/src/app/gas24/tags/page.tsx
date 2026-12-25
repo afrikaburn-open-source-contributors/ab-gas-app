@@ -1,12 +1,32 @@
 "use client";
 
+import { Fragment } from "react";
 import { Console } from "@/components/frames.tsx";
 import { ApprovalChip, PayChip } from "@/components/gas.tsx";
 import { Gas24Note, notClearedReason, tagFile } from "@/components/supplier.tsx";
-import { Banner, Btn, Card, Chip, Code, Empty, Icon, Q, Table, Timeline } from "@/components/ui.tsx";
-import { campOf, countOf, isPaid, kgOf, product } from "@/lib/model.ts";
+import { Banner, Btn, Card, Chip, Code, Empty, Icon, Q, Signpost, Table, Timeline } from "@/components/ui.tsx";
+import { campOf, countOf, isPaid, kgOf, product, tagFields } from "@/lib/model.ts";
 import { useStore } from "@/lib/store.tsx";
-import type { Counts } from "@/lib/types.ts";
+import type { Counts, Cylinder, Order } from "@/lib/types.ts";
+
+/** One tag as it prints, with its seven fields (038), and the short form the crew reads. */
+function TagPreview({ o }: { o: Order }) {
+  const { state } = useStore();
+  const e = state.edition;
+  const first = e.products.find((p) => (o.lines[p.id] ?? 0) > 0);
+  if (!first) return null;
+  const c: Cylinder = { id: "preview", campId: o.campId, product: first.id, n: 1, of: countOf(o.lines), spare: false, state: "ordered", moves: [] };
+  const fields = tagFields(state, c);
+  const v = Object.fromEntries(fields);
+  return (
+    <div className="gx-stack" style={{ gap: 6 }}>
+      <dl className="tag-face" aria-label="The first tag, as it prints">
+        {fields.map(([k, value]) => <Fragment key={k}><dt>{k}</dt><dd className={k === "Bottle code" ? "big" : undefined}>{value}</dd></Fragment>)}
+      </dl>
+      <p className="gx-hint">In one line: {v["Bottle code"]} – {v["Camp address"]} – {v["Camp ERF"]} – {v.Gas} – {v.Size} – {v["Gas Lead"]}</p>
+    </div>
+  );
+}
 
 export default function Gas24Tags() {
   const { state, dispatch, toast } = useStore();
@@ -49,7 +69,8 @@ export default function Gas24Tags() {
               <span className="gx-row"><h3>{camp.name}</h3><Code code={o.ref} /></span>
               <span className="gx-row"><ApprovalChip o={o} /><PayChip s={state} o={o} />{file.printed ? <Chip tone="success">Tags printed</Chip> : null}</span>
             </div>
-            <p className="gx-hint">
+            {camp.placement ? <TagPreview o={o} /> : <Banner tone="warning" title={`${camp.name} isn't placed yet.`}>Its tags need an ERF, a camp code and an address. A theme camp wrangler enters them. <Q code="RQ11" /></Banner>}
+            {camp.placement ? <><p className="gx-hint">
               {file.printed ? `Printed: ${total} tags and ${file.spares.length} spares.` : `Not printed yet. These are the numbers the ${total} tags and ${file.spares.length} spares will carry.`}
             </p>
             {e.products.filter((p) => file.tags.some((t) => t.product === p.id)).map((p) => (
@@ -61,7 +82,7 @@ export default function Gas24Tags() {
             <div className="gx-row" style={{ gap: 8 }}>
               <span className="gx-label" style={{ minWidth: 110 }}>Spares</span>
               {file.spares.map((t) => <Code key={t} code={t} />)}
-            </div>
+            </div></> : null}
             {o.override && !isPaid(state, o) ? <p className="gx-hint">Fuel Management let this order go ahead unpaid: {o.override}</p> : null}
             {file.printed ? null : (
               <div>
@@ -69,12 +90,14 @@ export default function Gas24Tags() {
                   dispatch({ type: "PRINT_TAGS", ref: o.ref });
                   toast(`Printed ${total} tags and ${file.spares.length} spares for ${camp.name}. In this demo nothing prints.`);
                 }}><Icon name="print" />Print tags</Btn>
-                {why ? <span className="gx-btn-reason">{why} <Q code={o.approval === "pending" ? "AB" : "G13"} /></span> : null}
+                {why ? <span className="gx-btn-reason">{why} <Q code={o.approval === "pending" ? "AB" : camp.placement ? "G13" : "RQ11"} /></span> : null}
               </div>
             )}
           </Card>
         );
       })}
+
+      {orders.length ? <div className="grid2"><Signpost id="tags-alternative" /><Signpost id="tags-lead" /><Signpost id="tags-spares" /></div> : null}
 
       <Card className="gx-stack">
         <div className="gx-spread"><h3>Fuel Management&apos;s spare pool</h3><span className="gx-row"><Code code="FM 1" /> to <Code code={`FM ${e.sparePool}`} /></span></div>

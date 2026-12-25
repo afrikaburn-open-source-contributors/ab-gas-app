@@ -12,13 +12,18 @@
 
    A "Proposed" tag (ui.tsx `Q`) opens the same panel through `askForDecision`: the product
    owner says whether the app should do what the demo proposes, and the issue is labelled
-   needs-decision. */
+   needs-decision.
+
+   A signpost (ui.tsx `Signpost`) opens it through `askForAnswer`: the requirements don't say
+   what should happen there, and the product owner does. The answer is sent as `missing`, so
+   the record the Firebase rules check stays the same. */
 
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import { stamp } from "@/lib/format.ts";
 import { browserSummary, clip, describeElement, draftProblems, FEEDBACK_KINDS, fitWithin, LIMITS, MAX_SCREENSHOT_BYTES, newRecordId, proposalText, proposalTitle, VERDICTS, type FeedbackContext, type FeedbackDraft, type PickedElement, type Verdict } from "@/lib/feedback.ts";
 import { isConfigured } from "@/lib/feedback-config.ts";
+import { SIGNPOSTS, type SignpostId } from "@/lib/signposts.ts";
 import { SCENARIOS } from "@/lib/scenarios.ts";
 import { useStore } from "@/lib/store.tsx";
 
@@ -26,6 +31,7 @@ type Mode = "idle" | "picking" | "writing" | "capturing";
 
 const NAME_KEY = "ab-gas-feedback-name";
 const DECIDE_EVENT = "ab-gas:decide";
+const ANSWER_EVENT = "ab-gas:answer";
 
 const EMPTY: FeedbackDraft = { kind: "bug", title: "", note: "", name: "", verdict: "" };
 
@@ -96,6 +102,11 @@ export function askForDecision(button: Element) {
   window.dispatchEvent(new CustomEvent(DECIDE_EVENT, { detail: button }));
 }
 
+/** Open the feedback panel to answer the question a signpost asks. */
+export function askForAnswer(button: Element, id: SignpostId) {
+  window.dispatchEvent(new CustomEvent(ANSWER_EVENT, { detail: { button, id } }));
+}
+
 /** Redraw a picture: at most MAX_SCREENSHOT_SIDE on its longest side and MAX_SCREENSHOT_BYTES
  *  in size. Only pixels survive, so a photo's EXIF data (where and when it was taken, the
  *  phone) is left behind. PNG keeps a screenshot sharp; a photo becomes JPEG. */
@@ -125,6 +136,7 @@ const ROLE_BY_PATH: [string, string][] = [
   ["/fuel", "Fuel Management"],
   ["/gas24", "Gas24"],
   ["/afrikaburn", "AfrikaBurn staff"],
+  ["/placement", "Theme camp wrangler"],
 ];
 
 function roleFor(path: string): string {
@@ -191,6 +203,9 @@ export function Feedback() {
   const [box, setBox] = useState<DOMRect | null>(null);
   const [draft, setDraft] = useState<FeedbackDraft>(EMPTY);
   const [proposal, setProposal] = useState<string>("");
+  /** The signpost being answered, if any. */
+  const [asked, setAsked] = useState<SignpostId | null>(null);
+  const askedRef = useRef(false);
   const [image, setImage] = useState<Blob | null>(null);
   const [preview, setPreview] = useState<string | null>(null);
   const [problems, setProblems] = useState<string[]>([]);
@@ -210,7 +225,10 @@ export function Feedback() {
   const stop = useCallback((sent = false) => {
     setMode("idle");
     setProposal("");
-    setDraft((d) => (sent || d.kind === "proposal" ? { ...EMPTY, name: d.name } : d));
+    const answering = askedRef.current;
+    askedRef.current = false;
+    setAsked(null);
+    setDraft((d) => (sent || answering || d.kind === "proposal" ? { ...EMPTY, name: d.name } : d));
     if (sent) {
       recordId.current = null;
       attempted.current = false;
@@ -244,8 +262,26 @@ export function Feedback() {
       setHover(null);
       setMode("writing");
     };
+    const onAnswer = (e: Event) => {
+      const { button, id } = (e as CustomEvent<{ button: HTMLElement; id: SignpostId }>).detail;
+      returnTo.current = button;
+      recordId.current = null;
+      attempted.current = false;
+      setImage(null);
+      setProposal("");
+      askedRef.current = true;
+      setAsked(id);
+      setDraft((d) => ({ ...EMPTY, name: d.name, kind: "missing", title: SIGNPOSTS[id].title }));
+      setPicked(button.closest(".gx-signpost"));
+      setHover(null);
+      setMode("writing");
+    };
     window.addEventListener(DECIDE_EVENT, onDecide);
-    return () => window.removeEventListener(DECIDE_EVENT, onDecide);
+    window.addEventListener(ANSWER_EVENT, onAnswer);
+    return () => {
+      window.removeEventListener(DECIDE_EVENT, onDecide);
+      window.removeEventListener(ANSWER_EVENT, onAnswer);
+    };
   }, []);
 
   // Picking: outline what is under the pointer, take the click, never let it reach the app.
@@ -368,6 +404,7 @@ export function Feedback() {
       // For a proposal, the issue quotes exactly the words the panel showed.
       element = describeElement(picked, draft.kind === "proposal" ? proposal : (picked as HTMLElement).innerText ?? "");
       if (draft.kind === "proposal") element.text = clip(proposal, LIMITS.text);
+      if (asked) element.text = clip(`Signpost ${asked}: ${SIGNPOSTS[asked].question}`, LIMITS.text);
     }
     return {
       page: pathname + (typeof window === "undefined" ? "" : window.location.search),
@@ -414,7 +451,7 @@ export function Feedback() {
 
   const onSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    const found = draftProblems(draft);
+    const found = draftProblems(draft).map((p) => (asked && p === "Say what is wrong or missing." ? "Write your answer first." : p));
     setProblems(found);
     if (found.length) return;
     setSending(true);
@@ -427,7 +464,7 @@ export function Feedback() {
       const kind = draft.kind;
       keepName(draft.name.trim());
       stop(true);
-      const sent = kind === "proposal"
+      const sent = kind === "proposal" || asked
         ? "Thank you. Your answer was sent and will appear as a GitHub issue for the maintainers to confirm with you."
         : "Thank you. Your feedback was sent and will appear as a GitHub issue in a minute or two.";
       toast(screenshot === "failed" ? `${sent} The screenshot didn't upload, so the issue will go without it.` : sent);
@@ -467,14 +504,15 @@ export function Feedback() {
         <div className="demo-panel" data-feedback-ui onClick={(e) => { if (e.target === e.currentTarget) stop(); }}>
           <form ref={formRef} className="demo-panel-in fb-form" role="dialog" aria-modal="true" aria-labelledby="fb-title" onSubmit={onSubmit} noValidate>
             <div className="demo-spread">
-              <h2 id="fb-title">{draft.kind === "proposal" ? "Should the app do this?" : "Feedback on this screen"}</h2>
+              <h2 id="fb-title">{draft.kind === "proposal" ? "Should the app do this?" : asked ? "What should happen here?" : "Feedback on this screen"}</h2>
               <button type="button" className="demo-btn" onClick={() => stop()}>Close</button>
             </div>
             {draft.kind === "proposal" && (
               <blockquote className="fb-proposal">{proposal || "This screen shows something the scope pack only proposed."}</blockquote>
             )}
+            {asked && <blockquote className="fb-proposal">{SIGNPOSTS[asked].question}{SIGNPOSTS[asked].now ? <span className="demo-muted">For now: {SIGNPOSTS[asked].now}</span> : null}</blockquote>}
             <p className="demo-muted">
-              {draft.kind === "proposal" ? <>The scope pack proposed this; it needs a yes or no from the product owners. </> : picked ? <>About: <b>{pickedName(picked)}</b>. </> : <>About the whole page. </>}
+              {asked ? <>The requirements don&apos;t say yet, so your answer helps decide. </> : draft.kind === "proposal" ? <>The scope pack proposed this; it needs a yes or no from the product owners. </> : picked ? <>About: <b>{pickedName(picked)}</b>. </> : <>About the whole page. </>}
               This becomes a <b>public</b> issue on the project&apos;s GitHub. Added for you: the page, the person you&apos;re playing, the moment of the year, what you picked, and your browser and window size (such as &ldquo;Chrome 131 on macOS, 1280×800&rdquo;).
             </p>
 
@@ -487,7 +525,7 @@ export function Feedback() {
                   <label key={v}><input type="radio" name="verdict" value={v} checked={draft.verdict === v} onChange={() => setDraft({ ...draft, verdict: v })} /> {VERDICTS[v]}</label>
                 ))}
               </fieldset>
-            ) : (
+            ) : asked ? null : (
               <fieldset className="fb-kind">
                 <legend>What kind of feedback?</legend>
                 {(Object.keys(FEEDBACK_KINDS) as (keyof typeof FEEDBACK_KINDS)[]).map((k) => (
@@ -500,7 +538,7 @@ export function Feedback() {
               <input ref={titleRef} value={draft.title} maxLength={120} onChange={(e) => setDraft({ ...draft, title: e.target.value })} placeholder={draft.kind === "bug" ? "The Pay button does nothing" : "Fuel Management needs to see who paid by EFT"} />
             </label>
 
-            <label className="fb-field">{draft.kind === "bug" ? "What happened, and what did you expect?" : draft.kind === "missing" ? "What is missing, and who needs it?" : <>Why, or what should change? <span className="demo-muted">Optional.</span></>}
+            <label className="fb-field">{draft.kind === "bug" ? "What happened, and what did you expect?" : asked ? "What should happen, and why?" : draft.kind === "missing" ? "What is missing, and who needs it?" : <>Why, or what should change? <span className="demo-muted">Optional.</span></>}
               <textarea rows={6} value={draft.note} maxLength={4000} onChange={(e) => setDraft({ ...draft, note: e.target.value })} />
             </label>
 
@@ -531,7 +569,7 @@ export function Feedback() {
 
             <div className="fb-actions">
               <button type="submit" className="demo-btn fb-send" disabled={sending || configured === false}>{sending ? "Sending…" : "Send feedback"}</button>
-              {draft.kind !== "proposal" && <button type="button" className="demo-btn" onClick={() => setMode("picking")}>Pick something else</button>}
+              {draft.kind !== "proposal" && !asked && <button type="button" className="demo-btn" onClick={() => setMode("picking")}>Pick something else</button>}
             </div>
           </form>
         </div>

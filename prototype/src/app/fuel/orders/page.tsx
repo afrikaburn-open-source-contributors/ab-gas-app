@@ -5,7 +5,7 @@ import { Console } from "@/components/frames.tsx";
 import { ApprovalChip, PayChip } from "@/components/gas.tsx";
 import { Banner, Btn, Card, Chip, Code, Dialog, Field, Q, Table, TextLink } from "@/components/ui.tsx";
 import { rand } from "@/lib/format.ts";
-import { campOf, countOf, countsText, isPaid, kgOf, orderDue, orderFor, ownKg, paid, planPeakKg } from "@/lib/model.ts";
+import { campOf, countOf, countsText, isPaid, kgOf, orderDue, orderFor, paid, placeText, usesText } from "@/lib/model.ts";
 import { useStore } from "@/lib/store.tsx";
 
 type Open = { kind: "close" } | { kind: "override"; ref: string } | null;
@@ -17,21 +17,20 @@ export default function FuelOrders() {
 
   const rows = state.camps.map((camp) => {
     const o = orderFor(state, camp.id);
+    const name = <span key="n"><b>{camp.name}</b><br /><span className="gx-hint">{camp.kind}</span></span>;
     if (!o) {
-      return { key: camp.id, cells: [<b key="n">{camp.name}</b>, camp.kind, <span key="r" className="muted">No order</span>, "", "", "", "", "", "", "", ""] };
+      return { key: camp.id, cells: [name, <span key="r" className="muted">No order</span>, "", "", placeText(camp), "", "", "", ""] };
     }
-    const peak = planPeakKg(e, o.own, o.plan);
     const canLetThrough = o.approval === "approved" && !isPaid(state, o) && !o.override;
     return {
       key: camp.id,
       cells: [
-        <b key="n">{camp.name}</b>,
-        camp.kind,
+        name,
         <Code key="r" code={o.ref} />,
-        <span key="c">{countsText(e, o.lines)}<br /><span className="gx-hint">{countOf(o.lines)} cylinders</span></span>,
+        <span key="c" style={{ display: "block", minWidth: 110 }}>{countsText(e, o.lines)}<br /><span className="gx-hint">{countOf(o.lines)} cylinders</span></span>,
         <span key="k" className="gx-num">{kgOf(e, o.lines)} kg</span>,
-        <span key="o" className="gx-num">{o.own.length ? `${ownKg(o.own)} kg` : "None"}</span>,
-        <span key="p" className="gx-num">{peak} of {e.limitKg} kg</span>,
+        usesText(o.uses, o.useNote),
+        camp.placement ? placeText(camp) : <Chip key="p" tone="warning">Not placed yet</Chip>,
         <ApprovalChip key="a" o={o} />,
         <span key="pay" className="gx-stack" style={{ gap: 2 }}>
           <PayChip s={state} o={o} />
@@ -56,11 +55,11 @@ export default function FuelOrders() {
 
       <Card className="gx-stack">
         <div className="gx-spread"><h3>Every project</h3><span className="gx-row"><Q code="AB" /><Q code="G13" /></span></div>
-        <Table head={["Project", "Kind", "Order", "Cylinders", "Ordered", "Own", "Most at once", "Approval", "Payment", "Tags", ""]} rows={rows} />
+        <Table head={["Project", "Order", "Cylinders", "Ordered", "For", "ERF and address", "Approval", "Payment", "Tags", ""]} rows={rows} />
         <p className="gx-hint">
-          Most at once is the planned peak at the camp, its own cylinders included, if the camp hands back each visit&apos;s cylinders on the next. It can&apos;t go over {e.limitKg} kg. <Q code="G6" />
+          There is no limit on an order. Your gas team makes sure no more than 100 kg is stored together at a camp. <Q code="G6" />
         </p>
-        <p className="gx-hint">Gas24 prints tags, and the crew delivers, only once AfrikaBurn has approved and the camp has paid, or Fuel Management has let it through.</p>
+        <p className="gx-hint">Gas24 prints tags, and the crew delivers, only once the order is approved and paid, or Fuel Management has let it through.</p>
       </Card>
     </Console>
   );

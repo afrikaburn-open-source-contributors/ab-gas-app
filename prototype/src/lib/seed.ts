@@ -4,7 +4,7 @@
 
 import type { Camp, Edition, Person, Product, State } from "./types.ts";
 
-export const STORAGE_KEY = "ab-gas-demo-v1";
+export const STORAGE_KEY = "ab-gas-demo-v2";
 
 export const PRODUCTS: Product[] = [
   { id: "lpg9", label: "LPG 9 kg", short: "LPG 9", kg: 9, gas: 32_000, deposit: 45_000 },
@@ -19,10 +19,8 @@ export const DAYS = ["Fri 23 Apr", "Sat 24 Apr", "Sun 25 Apr", "Mon 26 Apr", "Tu
 export const EDITION: Edition = {
   year: 2027,
   products: PRODUCTS,
-  pricesConfirmed: false,
+  prices: "draft",
   deliveryCharge: 6_000,
-  creditFeePct: 15,
-  limitKg: 100,
   orderingOpens: "Mon 1 Mar",
   orderingCloses: "Tue 13 Apr",
   paymentDeadline: "Tue 13 Apr",
@@ -46,18 +44,29 @@ export const PEOPLE: Record<string, Person> = {
   ss: { id: "ss", name: "Stofpad Saloon lead", email: "stofpad@example.com", phone: "+27 00 000 0015" },
 };
 
+/** No project is placed yet when the year starts: the ERF, camp code and address come later (040). */
 export const CAMPS: Camp[] = [
-  { id: "camp-404", name: "Camp 404", code: "DHA", kind: "Theme camp", erf: "C-14", leadId: "alice", credit: 0 },
-  { id: "karoo-kombuis", name: "Karoo Kombuis", code: "KK", kind: "Theme camp", erf: "B-07", leadId: "kk", credit: 54_400 },
-  { id: "dust-bunnies", name: "Dust Bunnies", code: "DB", kind: "Theme camp", erf: "D-22", leadId: "db", credit: 0 },
-  { id: "long-drop-inn", name: "The Long Drop Inn", code: "LDI", kind: "Theme camp", erf: "A-03", leadId: "ldi", credit: 0 },
-  { id: "vuurvlieg", name: "Vuurvlieg Collective", code: "VVC", kind: "Artwork", erf: "Deep playa 4", leadId: "vvc", credit: 0 },
-  { id: "stofpad-saloon", name: "Stofpad Saloon", code: "SS", kind: "Mutant vehicle", erf: "MV-11", leadId: "ss", credit: 0 },
+  { id: "camp-404", name: "Camp 404", kind: "Theme camp", leadId: "alice" },
+  { id: "karoo-kombuis", name: "Karoo Kombuis", kind: "Theme camp", leadId: "kk" },
+  { id: "dust-bunnies", name: "Dust Bunnies", kind: "Theme camp", leadId: "db" },
+  { id: "long-drop-inn", name: "The Long Drop Inn", kind: "Theme camp", leadId: "ldi" },
+  { id: "vuurvlieg", name: "Vuurvlieg Collective", kind: "Artwork", leadId: "vvc" },
+  { id: "stofpad-saloon", name: "Stofpad Saloon", kind: "Mutant vehicle", leadId: "ss" },
 ];
+
+/** What placement gives each project, used by the moments after placement. */
+export const PLACED: Record<string, { erf: string; code: string; address: string }> = {
+  "camp-404": { erf: "DHA005", code: "DHA", address: "8ish & F" },
+  "karoo-kombuis": { erf: "KK002", code: "KK", address: "4 & C" },
+  "dust-bunnies": { erf: "DB011", code: "DB", address: "6ish & D" },
+  "long-drop-inn": { erf: "LDI003", code: "LDI", address: "9 & B" },
+  vuurvlieg: { erf: "VVC004", code: "VVC", address: "Binnekring, 7" },
+  "stofpad-saloon": { erf: "SS007", code: "SS", address: "3 & E" },
+};
 
 export function seed(): State {
   return {
-    version: 1,
+    version: 2,
     scenario: "setup",
     clock: { day: "Mon 15 Feb", minutes: 9 * 60 },
     phase: "setup",
@@ -77,6 +86,6 @@ export function seed(): State {
     activeCampId: "camp-404",
     log: [],
     seq: 1,
-    demo: { auth: false, theme: "light", signOn: "tablet" },
+    demo: { auth: false, theme: "light", signposts: true, feePct: 15 },
   };
 }

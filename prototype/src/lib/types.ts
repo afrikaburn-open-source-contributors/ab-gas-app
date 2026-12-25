@@ -1,7 +1,9 @@
 /* The demo's data model. A simplified copy of the scope pack's data model
-   (docs/requirements/scope/02-data-model.md), changed where Graeme's answers of 14 Dec 2026
-   changed the rules: no top-ups (decision 015), own cylinders count (003), the limit blocks
-   everywhere (019), tie-on tags with no QR code (007), AfrikaBurn approves purchases (025). */
+   (docs/requirements/scope/02-data-model.md), changed where the decision records changed the
+   rules: no top-ups (015), tie-on tags with no QR code (007), signing on the crew's device (032),
+   no order limit (033), approval by what the gas is for (034), refunds only (035), Gas24's own
+   prices (036), gas safety plans (037), the seven fields on a tag (038), every cylinder tracked
+   by its tag (039), and the ERF, camp code and address from placement (040). */
 
 export type ProductId = "lpg9" | "lpg19" | "pro9" | "pro19";
 
@@ -18,17 +20,19 @@ export interface Product {
 
 export type Phase = "setup" | "ordering" | "locked" | "operations" | "settling" | "closed";
 
+/** Gas24's prices: being written, sent to Fuel Management, turned down by it, or locked (036). */
+export type PriceState = "draft" | "sent" | "rejected" | "locked";
+
 export type Slot = "am" | "pm";
 
 export interface Edition {
   year: number;
   products: Product[];
-  pricesConfirmed: boolean;
+  prices: PriceState;
+  /** Why Fuel Management turned the prices down. */
+  priceNote?: string;
   /** Per full cylinder delivered, in cents. */
   deliveryCharge: number;
-  /** Taken from the gas credit for a sealed-full cylinder (decision 012, G17). */
-  creditFeePct: number;
-  limitKg: number;
   orderingOpens: string;
   orderingCloses: string;
   paymentDeadline: string;
@@ -51,24 +55,39 @@ export interface Person {
   phone: string;
 }
 
-/** A camp as the Contributors App holds it (ENG-002). The Gas App reads it, never copies it. */
+/** Where a project stands, from placement (decision 040). */
+export interface Placement {
+  erf: string;
+  code: string;
+  address: string;
+  from: "contributors" | "wrangler" | "lead";
+  at: string;
+  /** A Camp Lead's own entry waits for a wrangler to check it. */
+  checked: boolean;
+}
+
+/** A camp as the Contributors App holds it (ENG-002). */
 export interface Camp {
   id: string;
   name: string;
-  code: string;
   kind: ProjectKind;
-  erf: string;
   leadId: string;
-  /** Credit carried from 2026 at Gas24 (G12 open), in cents. */
-  credit: number;
+  /** Missing until the project is placed. */
+  placement?: Placement;
 }
 
-/** A camp's own cylinder, declared when ordering. It counts toward 100 kg (decision 003). */
-export interface OwnCylinder {
-  id: string;
-  label: string;
-  kg: number;
-  qty: number;
+/** What the gas is for (decision 034). Kitchen gas is approved automatically. */
+export type GasUse = "kitchen" | "water" | "flame" | "other";
+
+/** The gas safety plan a flame-effect project adds to its order (decision 037). The demo
+ *  counts pictures; nothing is uploaded. */
+export interface SafetyPlan {
+  system: string;
+  protection: string;
+  equipment: string;
+  photos: number;
+  drawings: number;
+  schematic: boolean;
 }
 
 /** How many full cylinders of each product arrive on one visit. */
@@ -94,10 +113,11 @@ export interface Order {
   campId: string;
   placedAt: string;
   lines: Counts;
-  own: OwnCylinder[];
+  uses: GasUse[];
+  useNote: string;
+  safety?: SafetyPlan;
   plan: PlanRow[];
   gasLead: { name: string; email: string; phone: string; self: boolean };
-  refundPref: "refund" | "credit";
   approval: Approval;
   approvedBy?: string;
   approvalNote?: string;
@@ -106,6 +126,11 @@ export interface Order {
   override?: string;
   tagsPrinted: boolean;
   changes: OrderChange[];
+  /** Gas24's own full invoice after the event (decisions 018 and 031). */
+  invoice?: { at: string };
+  /** Gas24 signs off the statement, then refunds it outside the app and records it (035). */
+  signedOff?: { at: string; amount: number; lines: { label: string; amount: number }[] };
+  refund?: { at: string; reference: string };
 }
 
 export interface OrderChange {
@@ -133,8 +158,8 @@ export interface Cylinder {
   spare: boolean;
   state: CylState;
   seal?: Seal;
-  deliveredAt?: string;
-  collectedAt?: string;
+  /** Every move, oldest first (decision 039). */
+  moves: { at: string; what: string }[];
 }
 
 export interface HandoverRecord {
@@ -145,7 +170,8 @@ export interface HandoverRecord {
   delivered: string[];
   collected: { id: string; seal: Seal }[];
   signedBy: string;
-  signedOn: "tablet" | "camp phone";
+  /** Always taken on the crew's phone or tablet (decision 032). A photo when the signer won't sign. */
+  proof: "signature" | "photo";
   at: string;
   /** Recorded on the crew phone; true once that phone has synced at the wifi box. */
   synced: boolean;
@@ -155,7 +181,7 @@ export interface Exception {
   id: string;
   campId: string;
   at: string;
-  kind: "over_limit" | "missed" | "no_empties" | "count";
+  kind: "missed" | "access" | "damaged" | "leak" | "count" | "other";
   note: string;
   resolved?: string;
 }
@@ -213,21 +239,22 @@ export interface LogEntry {
   what: string;
 }
 
-export type DraftStep = "products" | "own" | "plan" | "contact" | "review";
+export type DraftStep = "products" | "use" | "plan" | "contact" | "review";
 
 export interface Draft {
   campId: string;
   step: DraftStep;
   lines: Counts;
-  own: OwnCylinder[];
+  uses: GasUse[];
+  useNote: string;
+  safety: SafetyPlan;
   plan: PlanRow[];
   gasLead: { name: string; email: string; phone: string; self: boolean };
-  refundPref: "refund" | "credit";
   terms: boolean;
 }
 
 export interface State {
-  version: 1;
+  version: 2;
   scenario: string;
   clock: Clock;
   phase: Phase;
@@ -248,5 +275,5 @@ export interface State {
   draft?: Draft;
   log: LogEntry[];
   seq: number;
-  demo: { auth: boolean; theme: "light" | "dark" | "onsite"; signOn: "tablet" | "camp phone" };
+  demo: { auth: boolean; theme: "light" | "dark" | "onsite"; signposts: boolean; feePct: 10 | 15 };
 }

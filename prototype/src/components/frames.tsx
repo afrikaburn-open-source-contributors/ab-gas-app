@@ -95,14 +95,14 @@ export const PHASES: { id: Phase; label: string }[] = [
   { id: "closed", label: "Closed" },
 ];
 
-export type ConsoleKind = "fuel" | "gas24" | "ab";
+export type ConsoleKind = "fuel" | "gas24" | "ab" | "placement";
 
 const RAILS: Record<ConsoleKind, { name: string; who: string; groups: [string, [string, string][]][] }> = {
   fuel: {
     name: "Fuel Management", who: "Kim van Zyl, Fuel Management",
     groups: [
       ["Plan", [["Setup", "/fuel/setup"], ["Orders", "/fuel/orders"]]],
-      ["Run", [["Stock", "/fuel/stock"], ["Run plan", "/fuel/runs"], ["Close", "/fuel/close"]]],
+      ["Run", [["Stock", "/fuel/stock"], ["Cylinders", "/fuel/cylinders"], ["Run plan", "/fuel/runs"], ["Close", "/fuel/close"]]],
       ["Records", [["Activity", "/fuel"]]],
     ],
   },
@@ -116,6 +116,10 @@ const RAILS: Record<ConsoleKind, { name: string; who: string; groups: [string, [
   ab: {
     name: "AfrikaBurn", who: "AfrikaBurn staff",
     groups: [["Gas", [["Approvals", "/afrikaburn"]]]],
+  },
+  placement: {
+    name: "Placement", who: "Theme camp wrangler",
+    groups: [["Projects", [["Placement", "/placement"]]]],
   },
 };
 

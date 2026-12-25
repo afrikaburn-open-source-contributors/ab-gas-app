@@ -2,18 +2,19 @@
 
 import { useState } from "react";
 import { Console } from "@/components/frames.tsx";
-import { StatementTable, Stepper } from "@/components/gas.tsx";
+import { FeeSwitch, StatementTable, Stepper } from "@/components/gas.tsx";
 import { Gas24Note, leadOf } from "@/components/supplier.tsx";
-import { Banner, Btn, Card, Chip, Code, Photo, Q, Stat, Timeline } from "@/components/ui.tsx";
+import { Banner, Btn, Card, Chip, Code, Dialog, Field, Photo, Q, Signpost, Stat, Timeline } from "@/components/ui.tsx";
 import { rand } from "@/lib/format.ts";
-import { campOf, product, statement } from "@/lib/model.ts";
+import { campOf, paid, product, statement } from "@/lib/model.ts";
 import { useStore } from "@/lib/store.tsx";
-import type { ProductId, ReturnCount } from "@/lib/types.ts";
+import type { Order, ProductId, ReturnCount } from "@/lib/types.ts";
 
 type Edit = Partial<Pick<ReturnCount, "counted" | "photos" | "note">>;
 
 export default function Gas24Returns() {
   const { state, dispatch, toast } = useStore();
+  const [refunding, setRefunding] = useState<string | null>(null);
   const e = state.edition;
   // Only what Gas24 has changed lives here; the rest comes from the returns as sent.
   const [edits, setEdits] = useState<Partial<Record<ProductId, Edit>>>({});
@@ -30,7 +31,7 @@ export default function Gas24Returns() {
             { state: "now", title: `Final collection, ${e.finalCollection}`, small: "Fuel Management collects the last cylinders from the camps and chases any still out." },
             { state: "todo", title: "Fuel Management sends every cylinder back to you", small: "Empty, part used and sealed full, plus any that never left the compound." },
             { state: "todo", title: "You count what came back, by product", small: "Note any difference, with photos. Differences are settled case by case." },
-            { state: "todo", title: "You settle each camp's statement", small: `Deposits back for every cylinder returned, and gas credit for sealed full ones, less ${e.creditFeePct}%.` },
+            { state: "todo", title: "You sign off each statement and refund it", small: "Deposits back for every cylinder returned, and gas back for sealed full ones, less the handling fee. Then you add your full invoice." },
           ]} />
           {out ? <p className="gx-hint">{out} tagged {out === 1 ? "cylinder is" : "cylinders are"} out with Fuel Management or the camps now.</p> : null}
           <p className="gx-hint">A camp can also bring a cylinder back to you itself, at any time, for its deposit. <Q code="G10" /> <Q code="G11" /></p>
@@ -46,10 +47,12 @@ export default function Gas24Returns() {
   const missing = differ.filter((r) => !r.note.trim() || r.photos === 0);
   const expected = rows.reduce((a, r) => a + r.expected, 0);
   const counted = rows.reduce((a, r) => a + r.counted, 0);
-  const orders = state.orders.filter((o) => o.approval === "approved");
+  const orders = state.orders.filter((o) => paid(o) > 0 || o.tagsPrinted);
+  const closedOut = orders.filter((o) => o.refund).length;
+  const target = state.orders.find((o) => o.ref === refunding);
 
   return (
-    <Console kind="gas24" tab="Returns">
+    <Console kind="gas24" tab="Returns" dialog={target ? <RefundDialog key={target.ref} o={target} onClose={() => setRefunding(null)} /> : null}>
       <Gas24Note />
       <div className="gx-tally">
         <Stat v={expected} k="cylinders sent back" />
@@ -112,12 +115,13 @@ export default function Gas24Returns() {
       {confirmed ? (
         <>
           <div className="gx-spread">
-            <h2>Statements</h2>
-            <span className="gx-row"><Q code="G17" text="15% fee" /><Q code="G12" text="credit" /></span>
+            <h2>Statements and refunds</h2>
+            <span className="gx-hint">{closedOut} of {orders.length} refunded</span>
           </div>
           <p className="muted">
-            What each camp gets back: deposits for every cylinder returned, and gas credit for each sealed full one, less {e.creditFeePct}%. You settle it with the camp: the app shows what&apos;s owed and how the Camp Lead wants it. <Q code="P" />
+            Sign off each statement and it can&apos;t change. Then refund the camp the way it paid, and add your full invoice. Every refund is closed out before the year is. <Q code="G12" />
           </p>
+          <FeeSwitch />
           <div className="grid2">
             {orders.map((o) => {
               const camp = campOf(state, o.campId);
@@ -125,21 +129,47 @@ export default function Gas24Returns() {
               const back = statement(state, o).back;
               return (
                 <Card key={o.ref} className="gx-stack">
-                  <div className="gx-spread"><span className="gx-row"><h3>{camp.name}</h3><Code code={o.ref} /></span><b className="gx-num">{rand(back)}</b></div>
+                  <div className="gx-spread"><span className="gx-row"><h3>{camp.name}</h3><Code code={o.ref} /></span>
+                    <Chip tone={o.refund ? "success" : o.signedOff ? "warning" : undefined}>{o.refund ? "Refunded" : o.signedOff ? "Refund due" : "To sign off"}</Chip></div>
                   <p className="gx-hint">{lead.name}, {lead.email}</p>
                   <StatementTable s={state} o={o} />
-                  <p>
-                    {o.refundPref === "refund" ? "Wants it refunded." : "Wants it kept as credit at Gas24 for next year."}{" "}
-                    {o.refundPref === "credit" ? <Q code="G12" /> : null}
-                  </p>
+                  {o.signedOff ? <p className="gx-hint">Signed off {o.signedOff.at}.{o.refund ? ` Refunded ${o.refund.at}, reference ${o.refund.reference}.` : ""}</p> : null}
+                  <div className="gx-row">
+                    {o.signedOff ? null : <Btn onClick={() => { dispatch({ type: "SIGN_OFF", ref: o.ref }); toast(`Signed off ${camp.name}'s statement. The Camp Lead gets an email.`); }}>Sign off {rand(back)}</Btn>}
+                    {o.signedOff && !o.refund ? <Btn onClick={() => setRefunding(o.ref)}>Mark refund as paid</Btn> : null}
+                    {o.invoice ? <span className="gx-hint">Your invoice was added {o.invoice.at}.</span>
+                      : state.phase === "settling" ? <Btn variant="secondary" onClick={() => { dispatch({ type: "UPLOAD_INVOICE", ref: o.ref }); toast("Added your invoice. In this demo nothing uploads."); }}>Upload full invoice</Btn> : null}
+                  </div>
                 </Card>
               );
             })}
           </div>
+          <Signpost id="invoice-differs" />
         </>
       ) : (
-        <p className="gx-hint">Each camp&apos;s statement follows once you confirm the count.</p>
+        <><p className="gx-hint">Each camp&apos;s statement follows once you confirm the count.</p><Signpost id="invoice-differs" /></>
       )}
     </Console>
+  );
+}
+
+function RefundDialog({ o, onClose }: { o: Order; onClose: () => void }) {
+  const { state, dispatch, toast } = useStore();
+  const [reference, setReference] = useState("");
+  const camp = campOf(state, o.campId);
+  const method = o.payments[0]?.method;
+  return (
+    <Dialog title={`Refund ${camp.name}`} onClose={onClose} actions={<>
+      <Btn variant="ghost" onClick={onClose}>Cancel</Btn>
+      <Btn disabled={!reference.trim()} onClick={() => {
+        dispatch({ type: "REFUNDED", ref: o.ref, reference: reference.trim() });
+        toast(`Recorded ${camp.name}'s refund. The Camp Lead gets an email.`);
+        onClose();
+      }}>Record refund</Btn>
+    </>}>
+      <p>{rand(o.signedOff?.amount ?? 0)} back to {camp.name}, {method === "Gateway" ? "to the card it paid with" : "by EFT"}. The app only records it: you make the payment yourself. <Q code="G1" /></p>
+      {method === "Gateway" ? null : <p className="gx-hint">Ask the Camp Lead for bank details yourself. Don&apos;t type them here.</p>}
+      <Field label="Your refund reference" value={reference} onChange={setReference} placeholder={`${o.ref} refund`} />
+    </Dialog>
   );
 }
