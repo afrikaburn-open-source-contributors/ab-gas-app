@@ -102,7 +102,8 @@ export default function Gas24Prices() {
           <span className="gx-btn-reason">{invalid ? "Fix the amount marked above first." : e.prices === "sent" ? "Sent. You can lock them now." : "Send them before you lock them."}</span>
         </div>
       )}
-      <div className="grid2"><Signpost id="prices-accept" /><Signpost id="prices-wrong" /></div>
+      <Signpost id="prices-accept" />
+      <Signpost id="prices-wrong" />
     </Console>
   );
 }

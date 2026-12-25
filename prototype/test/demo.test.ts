@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { rand } from "../src/lib/format.ts";
-import { placePopover } from "../src/lib/popover.ts";
+import { placeNote, placePopover } from "../src/lib/popover.ts";
 import { reducer, withQueue, withinOrder, type Action } from "../src/lib/reducer.ts";
 import { buildScenario, SCENARIOS } from "../src/lib/scenarios.ts";
 import { EDITION, seed } from "../src/lib/seed.ts";
@@ -202,7 +202,7 @@ test("every signpost is on a screen, and points to a moment that exists", () => 
   const app = join(import.meta.dirname, "../src/app");
   for (const [id, sp] of Object.entries(SIGNPOSTS)) {
     const page = readFileSync(join(app, sp.href.split("?")[0], "page.tsx"), "utf8");
-    assert.ok(page.includes(`<Signpost id="${id}" />`), `${id} isn't on ${sp.href}`);
+    assert.ok(page.includes(`<Signpost id="${id}"`), `${id} isn't on ${sp.href}`);
     assert.ok(SCENARIOS.some((x) => x.id === sp.scenario), id);
   }
   const used = files(app).flatMap((f) => [...readFileSync(f, "utf8").matchAll(/<Signpost id="([^"]+)"/g)].map((m) => m[1]));
@@ -230,4 +230,15 @@ test("a question popover stays inside the window", () => {
   assert.deepEqual(placePopover({ left: 10, top: 700, bottom: 720 }, pop, view), { left: 10, top: 496 });
   // A tag at the left edge keeps a margin.
   assert.equal(placePopover({ left: 0, top: 100, bottom: 120 }, pop, view).left, 8);
+});
+
+test("a signpost's note stays inside the window, with its arrow on the pin", () => {
+  const view = { width: 400, height: 800 };
+  const note = { width: 320, height: 200 };
+  // A pin near the right edge: the note moves left to fit, and its arrow follows the pin.
+  assert.deepEqual(placeNote({ left: 330, right: 390, top: 100, bottom: 130 }, note, view), { left: 72, top: 140, side: "below", arrow: 288 });
+  // A pin near the bottom: the note opens above it.
+  assert.deepEqual(placeNote({ left: 170, right: 230, top: 700, bottom: 730 }, note, view), { left: 40, top: 490, side: "above", arrow: 160 });
+  // A pin at the left edge: the note keeps a margin, and the arrow stays off its rounded corner.
+  assert.deepEqual(placeNote({ left: 0, right: 20, top: 100, bottom: 130 }, note, view), { left: 8, top: 140, side: "below", arrow: 16 });
 });

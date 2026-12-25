@@ -58,7 +58,8 @@ export default function FuelStock() {
           {crewSync ? `As of the crew phone's last sync, ${crewSync}.` : "The crew phone hasn't synced yet."} Nothing on site is live: a handover shows here once the crew syncs at the wifi box.
         </p>
       </Card>
-      <div className="grid2"><Signpost id="storage-kg" /><Signpost id="stock-extra" /></div>
+      <Signpost id="storage-kg" />
+      <Signpost id="stock-extra" />
     </Console>
   );
 }

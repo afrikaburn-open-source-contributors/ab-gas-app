@@ -57,12 +57,10 @@ export default function PlacementPage() {
         <h3>Every project</h3>
         <Table head={["Project", "ERF", "Camp code", "Address", "Where it came from", "Gas", ""]} rows={rows} />
       </Card>
-      <div className="grid2">
-        <Signpost id="placement-late" />
-        <Signpost id="placement-check" />
-        <Signpost id="placement-moved" />
-        <Signpost id="placement-art" />
-      </div>
+      <Signpost id="placement-late" />
+      <Signpost id="placement-check" />
+      <Signpost id="placement-moved" />
+      <Signpost id="placement-art" />
     </Console>
   );
 }

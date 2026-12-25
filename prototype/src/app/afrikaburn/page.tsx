@@ -107,7 +107,7 @@ export default function Approvals() {
       {waiting.length && state.phase !== "ordering" ? (
         <Banner tone="warning" title="Ordering has closed.">These orders still need a decision before Gas24 can tag them.</Banner>
       ) : null}
-      <div className="grid2"><Signpost id="approval-who" /><Signpost id="order-declined" /></div>
+      <div className="grid2"><Signpost id="approval-who" at="none" /><Signpost id="order-declined" at="none" /></div>
       <h2>Waiting for you{waiting.length ? `: ${waiting.length}` : ""}</h2>
       {waiting.length
         ? waiting.map(card)

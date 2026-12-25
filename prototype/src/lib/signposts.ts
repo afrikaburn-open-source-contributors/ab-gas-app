@@ -4,7 +4,11 @@
 
    A signpost is a question, never a decision. `now` says what the demo does meanwhile. `code`
    points to the open question in the decisions record, when there is one; the rest were found
-   while building the demo. Remove a signpost when a decision record answers it. */
+   while building the demo. Remove a signpost when a decision record answers it.
+
+   On a screen, put `<Signpost id="…" />` straight after what it asks about: it pins itself to
+   that element's corner as a demo note (components/ui.tsx). `at="parent"` pins it to the element
+   it sits in instead, and `at="none"` shows it on its own, for a question about the whole screen. */
 
 export interface Signpost {
   /** The screen it's on, and the moment to see it from. */
