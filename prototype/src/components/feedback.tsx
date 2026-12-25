@@ -108,9 +108,10 @@ export function askForDecision(button: Element) {
   window.dispatchEvent(new CustomEvent(DECIDE_EVENT, { detail: button }));
 }
 
-/** Open the feedback panel to answer the question a signpost asks. */
-export function askForAnswer(button: Element, id: SignpostId) {
-  window.dispatchEvent(new CustomEvent(ANSWER_EVENT, { detail: { button, id } }));
+/** Open the feedback panel to answer the question a signpost asks. `about` is what the signpost
+ *  points at, outlined while the panel is open; focus goes back to `button` when it closes. */
+export function askForAnswer(button: HTMLElement, id: SignpostId, about: Element) {
+  window.dispatchEvent(new CustomEvent(ANSWER_EVENT, { detail: { button, id, about } }));
 }
 
 /** Redraw a picture: at most MAX_SCREENSHOT_SIDE on its longest side and MAX_SCREENSHOT_BYTES
@@ -133,7 +134,7 @@ async function redraw(source: CanvasImageSource, width: number, height: number, 
 }
 
 /** The demo's own controls are not what anyone is giving feedback on. */
-const IGNORE = "[data-feedback-ui], .demo-bar, .demo-toast";
+const IGNORE = "[data-feedback-ui], [data-demo-note], .demo-bar, .demo-toast";
 
 const ROLE_BY_PATH: [string, string][] = [
   ["/camp", "Camp Lead"],
@@ -269,7 +270,7 @@ export function Feedback() {
       setMode("writing");
     };
     const onAnswer = (e: Event) => {
-      const { button, id } = (e as CustomEvent<{ button: HTMLElement; id: SignpostId }>).detail;
+      const { button, id, about } = (e as CustomEvent<{ button: HTMLElement; id: SignpostId; about: Element }>).detail;
       returnTo.current = button;
       recordId.current = null;
       attempted.current = false;
@@ -278,7 +279,7 @@ export function Feedback() {
       askedRef.current = true;
       setAsked(id);
       setDraft((d) => ({ ...EMPTY, name: d.name, kind: "missing", title: SIGNPOSTS[id].title }));
-      setPicked(button.closest(".gx-signpost"));
+      setPicked(about);
       setHover(null);
       setMode("writing");
     };

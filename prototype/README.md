@@ -50,9 +50,12 @@ The bar at the top of every screen lets you:
   (`G7`, `RQ3`), and where the demo fills a gap itself the tag says **Proposed**. The handling
   fee has a switch to try 10% and 15%. A switch is not an answer;
 - **follow the signposts**. Where the requirements don't say what should happen, a
-  signpost on the screen asks, says what the demo does for now, and takes your answer
-  through the Feedback panel. The open questions panel lists them all, and **Hide
-  signposts** in the bar clears them from the screens. They live in
+  purple **? Question** pin sits on the corner of the part of the screen it asks about. It
+  is a demo note, drawn over the app in a colour the app never uses, so nobody takes it for
+  a feature. Open it to see the question and what the demo does for now, with the part it is
+  about outlined, then **Answer this** to answer through the Feedback panel. A question about
+  a whole screen shows as a pin of its own. The open questions panel lists them all, and
+  **Hide signposts** in the bar clears them from the screens. They live in
   [`src/lib/signposts.ts`](src/lib/signposts.ts): remove one when a decision record
   answers it.
 

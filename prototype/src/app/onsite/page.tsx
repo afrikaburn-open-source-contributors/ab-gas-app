@@ -143,7 +143,7 @@ export default function GasLeadHome() {
             Changes wait on this phone until you reach the wifi box. Each day&apos;s numbers close at {e.cutoff} the day before
             {tomorrow && pastCutoff ? `, so ${tomorrow} has closed` : ""}: after that, Fuel Management decides. There are no top-ups, so you can only move what you ordered between days. <Q code="G8" /> <Q code="G7" />
           </p>
-          <Signpost id="camp-numbers" />
+          <Signpost id="camp-numbers" at="parent" />
         </Card>
       ) : null}
 

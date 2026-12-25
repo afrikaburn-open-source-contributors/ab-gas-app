@@ -97,7 +97,7 @@ export default function Gas24Tags() {
         );
       })}
 
-      {orders.length ? <div className="grid2"><Signpost id="tags-alternative" /><Signpost id="tags-lead" /><Signpost id="tags-spares" /></div> : null}
+      {orders.length ? <div className="grid2"><Signpost id="tags-alternative" at="none" /><Signpost id="tags-lead" at="none" /><Signpost id="tags-spares" at="none" /></div> : null}
 
       <Card className="gx-stack">
         <div className="gx-spread"><h3>Fuel Management&apos;s spare pool</h3><span className="gx-row"><Code code="FM 1" /> to <Code code={`FM ${e.sparePool}`} /></span></div>

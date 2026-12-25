@@ -157,3 +157,41 @@ p.fb-problem { padding-left: 12px; }
 @media print { .paper-col { padding: 0; } .paper { border: 0; padding: 0; } }
 .gx .choice-wrap { position: relative; }
 .gx .choice-wrap > .choice-tag { position: absolute; top: 10px; right: 12px; }
+
+/* ---------- demo notes: the signposts (components/ui.tsx `Signpost`), not part of the app ----------
+   A layer over the screens, in the demo's own type and in a colour the app never uses, so nobody
+   takes a question for a feature. A pin sits on the corner of what it asks about; the note floats
+   above the page with an arrow to the pin, and a dashed outline marks what it is about. */
+:root { --note: #6A2BD6; --note-hover: #561FB5; --note-on: #FFFFFF; --note-bg: #1A1230; --note-text: #F3EFFC; --note-muted: #CBBFEA; }
+:root[data-theme="dark"] { --note: #9B6CFF; --note-hover: #B08BFF; --note-on: #140D26; --note-bg: #F5F1FE; --note-text: #1A1230; --note-muted: #4B3D72; }
+.sp-anchor { position: absolute; width: 0; height: 0; }
+.sp-anchor--screen { position: static; display: block; width: auto; height: auto; }
+.sp-float { position: absolute; z-index: 30; }
+.sp-pin { position: relative; display: inline-flex; align-items: center; gap: 6px; min-height: 30px; margin: 0; padding: 0 11px 0 4px; border: 2px solid var(--note-on); border-radius: 999px; background: var(--note); color: var(--note-on); font: 700 12.5px/1.2 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; letter-spacing: .02em; white-space: nowrap; cursor: pointer; box-shadow: 0 3px 10px #0006, 0 0 0 1px #0003; }
+.sp-pin::after { content: ""; position: absolute; inset: -8px -4px; } /* a 44px target on a phone */
+.sp-pin:hover, .sp-pin[aria-expanded="true"] { background: var(--note-hover); }
+.sp-pin:focus-visible { outline: 3px solid var(--note); outline-offset: 2px; }
+.sp-pin-mark { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 20px; height: 20px; border-radius: 50%; background: var(--note-on); color: var(--note); font-size: 13px; font-weight: 800; }
+.sp-anchor--screen .sp-pin { min-height: 40px; padding: 6px 14px 6px 6px; white-space: normal; text-align: left; }
+.sp-anchor--screen .sp-pin::after { display: none; }
+.sp-target { position: fixed; z-index: 29; pointer-events: none; border: 2px dashed var(--note); border-radius: 10px; background: color-mix(in srgb, var(--note) 7%, transparent); }
+.sp-note-wrap { position: fixed; z-index: 45; width: min(340px, calc(100vw - 16px)); }
+.sp-note { max-height: calc(100vh - 40px); overflow: auto; display: flex; flex-direction: column; gap: 8px; padding: 10px 14px 14px; border: 2px solid var(--note); border-radius: 12px; background: var(--note-bg); color: var(--note-text); box-shadow: 0 16px 40px #0007; font: 400 14px/20px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.sp-note:focus { outline: none; }
+.sp-note:focus-visible { outline: 3px solid var(--note); outline-offset: 2px; }
+.sp-note p { margin: 0; }
+.sp-note-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.sp-note-kind { color: var(--note-muted); font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.sp-note-close { width: 32px; height: 32px; margin-right: -8px; border: 0; border-radius: 8px; background: transparent; color: var(--note-text); font-size: 22px; line-height: 1; cursor: pointer; }
+.sp-note-close:hover { background: color-mix(in srgb, var(--note) 30%, transparent); }
+.sp-note-title { font-size: 15.5px; line-height: 21px; }
+.sp-note-code { display: inline-block; margin-left: 8px; padding: 0 6px; border-radius: 4px; background: var(--note); color: var(--note-on); font-size: 11.5px; font-weight: 700; vertical-align: 2px; }
+.sp-note-now { color: var(--note-muted); }
+.sp-note-now b { color: var(--note-text); }
+.sp-note-answer { align-self: flex-start; min-height: 40px; margin-top: 2px; padding: 0 16px; border: 0; border-radius: 999px; background: var(--note); color: var(--note-on); font-weight: 700; font-size: 14px; cursor: pointer; }
+.sp-note-answer:hover { background: var(--note-hover); }
+.sp-note button:focus-visible { outline: 3px solid var(--note-muted); outline-offset: 2px; }
+.sp-arrow { position: absolute; left: calc(var(--arrow, 50%) - 8px); width: 16px; height: 16px; background: var(--note-bg); border: 2px solid var(--note); transform: rotate(45deg); }
+.sp-note-wrap--below .sp-arrow { top: -7px; border-right-color: transparent; border-bottom-color: transparent; }
+.sp-note-wrap--above .sp-arrow { bottom: -7px; border-left-color: transparent; border-top-color: transparent; }
+@media print { .sp-anchor, .sp-note-wrap, .sp-target { display: none !important; } }

@@ -150,7 +150,7 @@ export default function FuelClose() {
           {returns?.confirmed && owed.length ? (
             <Table head={["Refund still open", "Where it is"]} rows={owed.map((o) => ({ key: o.ref, cells: [campOf(state, o.campId).name, o.signedOff ? "Signed off, not paid yet" : "Waiting for Gas24's sign-off"] }))} />
           ) : null}
-          <Signpost id="refund-deadline" />
+          <Signpost id="refund-deadline" at="parent" />
           {phase === "closed" ? <p className="gx-hint">The year is closed. Statements are with the Camp Leads.</p> : null}
         </Card>
       </div>

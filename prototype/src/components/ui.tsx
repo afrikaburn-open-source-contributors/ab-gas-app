@@ -3,8 +3,9 @@
 /* Building blocks from the wireframes (screens-common.js), as React components on the design system's gx-* classes. */
 
 import Link from "next/link";
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode, useId } from "react";
-import { placePopover } from "@/lib/popover.ts";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type ReactNode, useId } from "react";
+import { createPortal } from "react-dom";
+import { placeNote, placePopover } from "@/lib/popover.ts";
 import { QUESTIONS, Q_STATUS_LABEL } from "@/lib/questions.ts";
 import { SIGNPOSTS, type SignpostId } from "@/lib/signposts.ts";
 import { useStore } from "@/lib/store.tsx";
@@ -300,19 +301,180 @@ export function QBox({ code, children }: { code: string; children: ReactNode }) 
   return <div className="gx-qbox"><Q code={code} text={QUESTIONS[code]?.title} /><div>{children}</div></div>;
 }
 
-/** A place where the requirements don't say what should happen (lib/signposts.ts). Asks the
- *  product owners, and opens the feedback panel for the answer. The demo bar can hide them. */
-export function Signpost({ id }: { id: SignpostId }) {
+/** What a signpost points at: the element just before it (the default), the element it sits in,
+ *  or nothing, for a question about the whole screen. */
+export type SignpostAt = "previous" | "parent" | "none";
+
+const PIN_GAP = 6;
+
+function signpostTarget(anchor: Element, at: SignpostAt): HTMLElement | null {
+  if (at === "none") return null;
+  if (at === "previous") {
+    let el = anchor.previousElementSibling;
+    while (el && (el.classList.contains("sp-anchor") || el.getClientRects().length === 0)) el = el.previousElementSibling;
+    if (el instanceof HTMLElement) return el;
+  }
+  return anchor.parentElement;
+}
+
+/** Signposts on the same element sit side by side: this is how many come before this one. */
+function stackIndex(anchor: HTMLElement, target: HTMLElement): number {
+  let n = 0;
+  for (const other of Array.from(document.querySelectorAll<HTMLElement>(".sp-anchor[data-at]"))) {
+    if (other === anchor) break;
+    if (signpostTarget(other, other.dataset.at as SignpostAt) === target) n++;
+  }
+  return n;
+}
+
+const same = (a: { left: number; top: number } | null, b: { left: number; top: number }) => !!a && a.left === b.left && a.top === b.top;
+
+/** A place where the requirements don't say what should happen (lib/signposts.ts). It is drawn as
+ *  a demo note over the app, never as part of it: a pin on the corner of what it asks about, which
+ *  opens a floating note with an arrow, outlines that element, and offers to take the answer in
+ *  the feedback panel. The demo bar can hide them all. */
+export function Signpost({ id, at = "previous" }: { id: SignpostId; at?: SignpostAt }) {
   const { state } = useStore();
-  if (!state.demo.signposts) return null;
+  const show = state.demo.signposts;
   const s = SIGNPOSTS[id];
+  const noteId = useId();
+  const anchor = useRef<HTMLSpanElement>(null);
+  const pin = useRef<HTMLButtonElement>(null);
+  const note = useRef<HTMLDivElement>(null);
+  const [target, setTarget] = useState<HTMLElement | null>(null);
+  const [spot, setSpot] = useState<{ left: number; top: number } | null>(null);
+  const [open, setOpen] = useState(false);
+  const [lit, setLit] = useState(false);
+  const [place, setPlace] = useState<ReturnType<typeof placeNote> | null>(null);
+  const [box, setBox] = useState<{ left: number; top: number; width: number; height: number } | null>(null);
+
+  // Put the pin on the top-right corner of what it points at. Both scroll with the page.
+  const measure = () => {
+    const a = anchor.current;
+    const p = pin.current;
+    if (!a || !p || at === "none") return;
+    const t = signpostTarget(a, at);
+    setTarget((prev) => (prev === t ? prev : t));
+    if (!t) return;
+    const tr = t.getBoundingClientRect();
+    const ar = a.getBoundingClientRect();
+    const w = p.offsetWidth;
+    const next = { left: Math.round(tr.right - ar.left - w - 8 - stackIndex(a, t) * (w + PIN_GAP)), top: Math.round(tr.top - ar.top - p.offsetHeight / 2) };
+    setSpot((prev) => (same(prev, next) ? prev : next));
+  };
+  useLayoutEffect(measure);
+  useEffect(() => {
+    if (!show || at === "none") return;
+    const ro = new ResizeObserver(() => measure());
+    const parent = anchor.current?.parentElement;
+    if (parent) ro.observe(parent);
+    if (target) ro.observe(target);
+    window.addEventListener("resize", measure);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", measure);
+    };
+  }, [show, at, target]);
+
+  // The note and the outline are fixed to the window, so the phone or console frame can't clip them.
+  const follow = () => {
+    if (open && pin.current && note.current) {
+      const n = note.current.getBoundingClientRect();
+      const next = placeNote(pin.current.getBoundingClientRect(), { width: n.width, height: n.height }, { width: window.innerWidth, height: window.innerHeight });
+      setPlace((prev) => (prev && same(prev, next) && prev.arrow === next.arrow && prev.side === next.side ? prev : next));
+    }
+    if ((open || lit) && target?.isConnected) {
+      const r = target.getBoundingClientRect();
+      setBox({ left: r.left - 4, top: r.top - 4, width: r.width + 8, height: r.height + 8 });
+    } else setBox(null);
+  };
+  useLayoutEffect(follow, [open, lit, target]);
+  useEffect(() => {
+    if (!open && !lit) return;
+    window.addEventListener("scroll", follow, true);
+    window.addEventListener("resize", follow);
+    return () => {
+      window.removeEventListener("scroll", follow, true);
+      window.removeEventListener("resize", follow);
+    };
+  }, [open, lit, target]);
+
+  // Move focus into the note once it is placed (it is hidden until then, and can't take focus).
+  const placed = !!place;
+  useEffect(() => { if (open && placed) note.current?.focus({ preventScroll: true }); }, [open, placed]);
+
+  useEffect(() => {
+    if (!open) return;
+    const close = (refocus: boolean) => {
+      setOpen(false);
+      setPlace(null);
+      if (refocus) pin.current?.focus();
+    };
+    const onDown = (e: PointerEvent) => {
+      const t = e.target as Node;
+      if (!pin.current?.contains(t) && !note.current?.contains(t)) close(false);
+    };
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") close(true); };
+    document.addEventListener("pointerdown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  useEffect(() => { if (!show) setOpen(false); }, [show]);
+
+  if (!show) return null;
+
+  const closeNote = () => { setOpen(false); setPlace(null); pin.current?.focus(); };
+  // Tab past either end of the note goes back to the pin, so keyboard users don't lose their place.
+  const onNoteKey = (e: ReactKeyboardEvent) => {
+    if (e.key !== "Tab" || !note.current) return;
+    const items = Array.from(note.current.querySelectorAll<HTMLElement>("button"));
+    const edge = e.shiftKey ? items[0] : items[items.length - 1];
+    if (document.activeElement === edge || document.activeElement === note.current) {
+      e.preventDefault();
+      closeNote();
+    }
+  };
+
+  const pinButton = (
+    <button ref={pin} type="button" className="sp-pin" data-demo-note aria-expanded={open} aria-controls={open ? noteId : undefined}
+      aria-label={`Demo note, open question: ${s.title}`}
+      onClick={() => { setOpen(!open); setPlace(null); }}
+      onPointerEnter={() => setLit(true)} onPointerLeave={() => setLit(false)} onFocus={() => setLit(true)} onBlur={() => setLit(false)}>
+      <span className="sp-pin-mark" aria-hidden="true">?</span>
+      <span>{at === "none" ? <>Open question: {s.title}</> : "Question"}</span>
+    </button>
+  );
+
   return (
-    <aside className="gx-signpost" aria-label={`What should happen here? ${s.title}`}>
-      <span className="gx-signpost-top"><Icon name="flag" size={16} /><b>What should happen here?</b>{s.code ? <span>{s.code}</span> : null}</span>
-      <span>{s.question}</span>
-      {s.now ? <span className="gx-hint">For now: {s.now}</span> : null}
-      <button type="button" onClick={(e) => askForAnswer(e.currentTarget, id)}>Answer this</button>
-    </aside>
+    <span ref={anchor} className={at === "none" ? "sp-anchor sp-anchor--screen" : "sp-anchor"} data-at={at}>
+      {at === "none" ? pinButton : <span className="sp-float" style={spot ? { left: spot.left, top: spot.top } : { visibility: "hidden" }}>{pinButton}</span>}
+      {box ? createPortal(<div className="sp-target" aria-hidden="true" style={box} />, document.body) : null}
+      {open ? createPortal(
+        <div className={`sp-note-wrap sp-note-wrap--${place?.side ?? "below"}`} data-demo-note
+          style={place ? ({ left: place.left, top: place.top, "--arrow": `${place.arrow}px` } as CSSProperties) : { left: 0, top: 0, visibility: "hidden" }}>
+          <span className="sp-arrow" aria-hidden="true" />
+          <div ref={note} id={noteId} className="sp-note" role="dialog" aria-labelledby={`${noteId}-t`} tabIndex={-1} onKeyDown={onNoteKey}>
+            <div className="sp-note-head">
+              <span className="sp-note-kind">Demo note · not part of the app</span>
+              <button type="button" className="sp-note-close" aria-label="Close this note" onClick={closeNote}>×</button>
+            </div>
+            <b id={`${noteId}-t`} className="sp-note-title">{s.title}{s.code ? <span className="sp-note-code">{s.code}</span> : null}</b>
+            <p>{s.question}</p>
+            {s.now ? <p className="sp-note-now"><b>For now:</b> {s.now}</p> : null}
+            <button type="button" className="sp-note-answer" onClick={() => {
+              setOpen(false);
+              setPlace(null);
+              if (pin.current) askForAnswer(pin.current, id, target ?? pin.current);
+            }}>Answer this</button>
+          </div>
+        </div>,
+        document.body,
+      ) : null}
+    </span>
   );
 }
 

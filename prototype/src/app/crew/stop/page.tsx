@@ -162,8 +162,8 @@ export default function CrewStop() {
           </>
         )}
         <TextLink onClick={() => { setRefused(!refused); setSigned(false); setPhoto(false); }}>{refused ? "They will sign after all" : "They won't sign: take a photo instead"}</TextLink>
-        <Signpost id="stop-signer" />
-        <Signpost id="stop-photo" />
+        <Signpost id="stop-signer" at="parent" />
+        <Signpost id="stop-photo" at="parent" />
       </Card>
 
       <div>

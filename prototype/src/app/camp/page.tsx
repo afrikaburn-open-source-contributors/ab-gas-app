@@ -64,8 +64,8 @@ export default function CampHome() {
           toast(`Paid Gas24 ${rand(owing)} by card. In this demo no money moves.`);
         }}>Pay Gas24 {rand(owing)}</Btn>}
         {isPaid(state, o) ? null : <p className="gx-hint">Payment goes to Gas24, not AfrikaBurn. Until Gas24&apos;s gateway is ready, Gas24 marks EFT payments by hand. Use {o.ref} as your reference. <Q code="G1" /></p>}
-        <Signpost id="order-reference" />
-        <Signpost id="order-changes" />
+        <Signpost id="order-reference" at="parent" />
+        <Signpost id="order-changes" at="parent" />
       </Card>
 
       <PlacementCard key={camp.id} />
