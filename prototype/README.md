@@ -66,6 +66,11 @@ key `ab-gas-demo-v2`). Open a second tab to play two people at once: the tabs sh
 same data. **Reset** in the bar starts the moment over, and **Night** switches the Camp
 Lead's phone and the desktop consoles to the dark theme.
 
+On a phone, the bar's controls fold away behind a **Demo controls** button, which shows who
+you are and the moment, so the screen under them has room. They fold again when you pick a
+role, a journey or a signpost, and stay open or folded when you reload (`localStorage`, key
+`ab-gas-demo-controls`). On wider screens the bar shows everything, as before.
+
 ## Giving feedback
 
 **Feedback** in the bar lets a product owner point at anything on a screen and say what is
