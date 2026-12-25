@@ -19,7 +19,8 @@
    the record the Firebase rules check stays the same. */
 
 import { usePathname } from "next/navigation";
-import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import { stamp } from "@/lib/format.ts";
 import { browserSummary, clip, describeElement, draftProblems, FEEDBACK_KINDS, fitWithin, LIMITS, MAX_SCREENSHOT_BYTES, newRecordId, proposalText, proposalTitle, VERDICTS, type FeedbackContext, type FeedbackDraft, type PickedElement, type Verdict } from "@/lib/feedback.ts";
 import { isConfigured } from "@/lib/feedback-config.ts";
@@ -28,6 +29,11 @@ import { SCENARIOS } from "@/lib/scenarios.ts";
 import { useStore } from "@/lib/store.tsx";
 
 type Mode = "idle" | "picking" | "writing" | "capturing";
+
+/* The outline, the hint and the form sit on the page itself, not inside the demo bar, so they
+   still show when the bar's controls are folded away on a phone (demo-bar.tsx). They only open
+   after a click, so `document` is always there. */
+const onPage = (node: ReactNode) => createPortal(node, document.body);
 
 const NAME_KEY = "ab-gas-feedback-name";
 const DECIDE_EVENT = "ab-gas:decide";
@@ -488,9 +494,9 @@ export function Feedback() {
         Feedback
       </button>
 
-      {outline && <div className="fb-outline" aria-hidden="true" style={{ top: outline.top, left: outline.left, width: outline.width, height: outline.height }} />}
+      {outline && onPage(<div className="fb-outline" aria-hidden="true" style={{ top: outline.top, left: outline.left, width: outline.width, height: outline.height }} />)}
 
-      {mode === "picking" && (
+      {mode === "picking" && onPage(
         <div className="fb-hint" data-feedback-ui role="status">
           <span><b>Point at what your feedback is about</b> and click it. Keyboard: Tab to it and press Enter. Esc cancels.</span>
           <span className="fb-hint-actions">
@@ -500,7 +506,7 @@ export function Feedback() {
         </div>
       )}
 
-      {mode === "writing" && (
+      {mode === "writing" && onPage(
         <div className="demo-panel" data-feedback-ui onClick={(e) => { if (e.target === e.currentTarget) stop(); }}>
           <form ref={formRef} className="demo-panel-in fb-form" role="dialog" aria-modal="true" aria-labelledby="fb-title" onSubmit={onSubmit} noValidate>
             <div className="demo-spread">

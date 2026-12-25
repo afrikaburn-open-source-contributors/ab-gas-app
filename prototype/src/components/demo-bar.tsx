@@ -1,11 +1,12 @@
 "use client";
 
 /* The demo's own controls, kept visually apart from the app: who you are, which moment of the year,
-   the clock, the guide, the open questions and the emails the app would have sent. */
+   the clock, the guide, the open questions and the emails the app would have sent.
+   On a phone the controls fold away behind one button, so the screen under them has room. */
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { stamp } from "@/lib/format.ts";
 import { ROLES } from "@/lib/journeys.ts";
 import { QUESTIONS, Q_STATUS_LABEL } from "@/lib/questions.ts";
@@ -15,6 +16,10 @@ import { useGo, useStore } from "@/lib/store.tsx";
 import { Feedback } from "./feedback.tsx";
 
 type Panel = "guide" | "questions" | "emails" | null;
+
+/* Whether the controls are open on a phone. Kept apart from the demo's data, so starting a
+   moment or resetting doesn't fold them. On wider screens they always show (globals.css). */
+const CONTROLS_KEY = "ab-gas-demo-controls";
 
 const ROLE_LINKS: [string, string, string][] = [
   ["lead", "Camp Lead", "/camp"],
@@ -38,6 +43,24 @@ export function DemoBar() {
   const go = useGo();
   const role = roleOf(pathname);
   const scenario = SCENARIOS.find((x) => x.id === state.scenario);
+  const [open, setOpenState] = useState(false);
+
+  useEffect(() => {
+    try {
+      if (window.localStorage.getItem(CONTROLS_KEY) === "1") setOpenState(true);
+    } catch {
+      /* no storage: start folded */
+    }
+  }, []);
+
+  const setOpen = (next: boolean) => {
+    setOpenState(next);
+    try {
+      window.localStorage.setItem(CONTROLS_KEY, next ? "1" : "0");
+    } catch {
+      /* no storage: the choice lasts until the page reloads */
+    }
+  };
 
   const switchTo = (id: string) => {
     loadScenario(id);
@@ -46,10 +69,15 @@ export function DemoBar() {
 
   return (
     <>
-      <header className="demo-bar">
+      <header className={open ? "demo-bar is-open" : "demo-bar"}>
         <Link href="/" className="demo-brand"><span className="gx-emblem t-light">AB</span><span><b>Gas</b><small>Clickable demo, not the real app</small></span></Link>
+        <button type="button" className="demo-btn demo-toggle" aria-expanded={open} aria-controls="demo-controls" onClick={() => setOpen(!open)}>
+          <span className="demo-toggle-text"><b>Demo controls</b><small>{ROLE_LINKS.find(([id]) => id === role)?.[1] ?? "Start page"} · {scenario?.label}</small></span>
+          <span className="demo-toggle-icon" aria-hidden="true">{open ? "▴" : "▾"}</span>
+        </button>
+        <div id="demo-controls" className="demo-more">
         <nav className="demo-roles" aria-label="Who you are">
-          {ROLE_LINKS.map(([id, label, href]) => <Link key={id} href={href} aria-current={role === id ? "page" : undefined}>{label}</Link>)}
+          {ROLE_LINKS.map(([id, label, href]) => <Link key={id} href={href} aria-current={role === id ? "page" : undefined} onClick={() => setOpen(false)}>{label}</Link>)}
         </nav>
         <div className="demo-moment">
           <label htmlFor="moment">Moment</label>
@@ -67,6 +95,7 @@ export function DemoBar() {
           <button type="button" className="demo-btn" onClick={() => dispatch({ type: "SET_SIGNPOSTS", show: !state.demo.signposts })}>{state.demo.signposts ? "Hide signposts" : "Show signposts"}</button>
           <button type="button" className="demo-btn" onClick={() => dispatch({ type: "SET_THEME", theme: state.demo.theme === "dark" ? "light" : "dark" })}>{state.demo.theme === "dark" ? "Day" : "Night"}</button>
           <button type="button" className="demo-btn" onClick={() => { loadScenario(state.scenario); toast(`Reset to the start of "${scenario?.label}".`); }}>Reset</button>
+        </div>
         </div>
       </header>
 
@@ -90,6 +119,7 @@ export function DemoBar() {
                           <button type="button" onClick={() => {
                             if (state.scenario !== j.scenario) loadScenario(j.scenario);
                             setPanel(null);
+                            setOpen(false);
                             go(j.start);
                           }}>
                             <b>{j.title}</b> <span className="demo-ref">{j.ref}</span>
@@ -116,6 +146,7 @@ export function DemoBar() {
                         if (state.scenario !== s.scenario) loadScenario(s.scenario);
                         dispatch({ type: "SET_SIGNPOSTS", show: true });
                         setPanel(null);
+                        setOpen(false);
                         go(s.href);
                       }}>
                         <b>{s.title}</b>

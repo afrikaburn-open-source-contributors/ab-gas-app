@@ -35,6 +35,21 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .demo-btn { min-height: 36px; padding: 0 10px; border-radius: 8px; border: 1px solid var(--demo-line); background: var(--demo-panel); font-weight: 600; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
 .demo-btn[aria-expanded="true"] { background: var(--demo-ink); color: var(--demo-panel); }
 .demo-count { min-width: 20px; padding: 0 5px; border-radius: 999px; background: var(--demo-acc); color: var(--demo-panel); font-size: 12px; text-align: center; }
+/* On a phone the controls fold behind one button (components/demo-bar.tsx). On wider screens the
+   wrapper drops out of the layout, so the bar is laid out exactly as before and the button hides. */
+.demo-more { display: contents; }
+.demo-toggle { display: none; }
+@media (max-width: 720px) {
+  .demo-bar { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 10px; padding: 6px 10px; }
+  .demo-brand { min-width: 0; }
+  .demo-toggle { display: inline-flex; min-height: 44px; max-width: 56vw; text-align: left; }
+  .demo-toggle-text { display: flex; flex-direction: column; min-width: 0; line-height: 1.2; }
+  .demo-toggle-text small { font-weight: 400; color: var(--demo-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .demo-toggle[aria-expanded="true"] .demo-toggle-text small { color: inherit; }
+  .demo-more { grid-column: 1 / -1; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; max-height: calc(100dvh - 72px); overflow-y: auto; padding: 4px 0 6px; }
+  .demo-bar:not(.is-open) .demo-more { display: none; }
+  .demo-actions { margin-left: 0; }
+}
 .demo-panel { position: fixed; inset: 0; background: #0006; z-index: 60; display: flex; justify-content: flex-end; }
 .demo-panel-in { width: min(560px, 100%); height: 100%; overflow: auto; background: var(--demo-panel); padding: 18px; }
 .demo-panel-in h2 { margin: 0; font-size: 19px; }
